@@ -10,7 +10,7 @@
 <p align="center">
   <a href="https://github.com/qorion-net/lotfi/actions/workflows/ci.yml"><img alt="CI" src="https://github.com/qorion-net/lotfi/actions/workflows/ci.yml/badge.svg"></a>
   <a href="https://www.nuget.org/packages/Lotfi"><img alt="NuGet" src="https://img.shields.io/nuget/v/Lotfi.svg"></a>
-  <a href="LICENSE"><img alt="License: MIT" src="https://img.shields.io/github/license/qorion-net/lotfi.svg"></a>
+  <a href="LICENSE"><img alt="License: MIT" src="https://img.shields.io/badge/license-MIT-blue.svg"></a>
 </p>
 
 <p align="center">English · <a href="README.pl.md">Polski</a></p>

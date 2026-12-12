@@ -12,8 +12,14 @@ and FuzzyLite (`.fll`) and MATLAB (`.fis`) models as assets. Mono and IL2CPP, no
 
 ## Install
 
-The package includes the Lotfi core as a prebuilt `netstandard2.1` assembly. The `upm` branch and the release
-tarballs are created by the release workflow, so these options work from the first release on.
+The package includes the Lotfi core as a prebuilt `netstandard2.1` assembly.
+
+**OpenUPM.** With the [OpenUPM CLI](https://openupm.com/docs/getting-started-cli.html), run this in the project
+folder:
+
+```text
+openupm add net.qorion.lotfi
+```
 
 **Git URL.** In **Window › Package Manager**, choose **+ › Add package from git URL…** and enter:
 
