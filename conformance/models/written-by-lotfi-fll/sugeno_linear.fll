@@ -1,0 +1,48 @@
+Engine: sugeno_linear
+InputVariable: x1
+  enabled: true
+  range: 0 10
+  lock-range: false
+  term: small Trapezoid 0 0 2 4
+  term: large Trapezoid 6 8 10 10
+InputVariable: x2
+  enabled: true
+  range: -5 5
+  lock-range: false
+  term: neg Trapezoid -5 -5 -1 1
+  term: pos Trapezoid -1 1 5 5
+OutputVariable: y_avg
+  enabled: true
+  range: -100 100
+  lock-range: false
+  aggregation: UnboundedSum
+  defuzzifier: WeightedAverage
+  default: nan
+  lock-previous: false
+  term: plane_a Linear 2 -1.5 5
+  term: plane_b Linear 0.5 3 -10
+  term: plane_c Linear -1 0.25 0
+  term: flat Linear 0 0 7
+OutputVariable: y_sum
+  enabled: true
+  range: -20 20
+  lock-range: true
+  aggregation: UnboundedSum
+  defuzzifier: WeightedSum
+  default: 0
+  lock-previous: false
+  term: plane_a Linear 2 -1.5 5
+  term: plane_b Linear 0.5 3 -10
+  term: plane_c Linear -1 0.25 0
+  term: flat Linear 0 0 7
+RuleBlock: sugeno
+  enabled: true
+  conjunction: AlgebraicProduct
+  disjunction: AlgebraicSum
+  implication: AlgebraicProduct
+  activation: General
+  rule: if x1 is small and x2 is neg then y_avg is plane_a and y_sum is plane_a
+  rule: if x1 is small and x2 is pos then y_avg is plane_b and y_sum is plane_b
+  rule: if x1 is large and x2 is neg then y_avg is plane_c and y_sum is plane_c
+  rule: if x1 is large and x2 is pos then y_avg is flat and y_sum is flat
+  rule: if x1 is large or x2 is pos then y_avg is plane_a and y_sum is plane_a with 0.4

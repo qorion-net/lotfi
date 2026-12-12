@@ -1,0 +1,47 @@
+# Normalise line endings: LF in the repository, native checkout for nothing special.
+* text=auto eol=lf
+
+# Windows command scripts need CRLF; PowerShell scripts run with LF on every platform
+*.cmd  text eol=crlf
+*.bat  text eol=crlf
+*.ps1  text eol=lf
+*.sln  text eol=crlf
+*.slnx text eol=lf
+
+# Unity metadata must stay LF
+*.meta text eol=lf
+*.asmdef text eol=lf
+*.unity text eol=lf
+*.prefab text eol=lf
+*.asset text eol=lf
+
+# Shell scripts must be LF
+*.sh text eol=lf
+
+# Binary files
+*.png  binary
+*.jpg  binary
+*.jpeg binary
+*.gif  binary
+*.ico  binary
+*.webp binary
+*.nupkg binary
+*.snupkg binary
+*.dll  binary
+*.pdb  binary
+*.so   binary
+*.a    binary
+*.lib  binary
+*.uasset binary
+*.umap binary
+
+# Linguist: generated goldens and docs should not dominate language statistics
+conformance/golden/**   linguist-generated=true linguist-language=JSON
+conformance/models/**   linguist-vendored=false
+*.fll linguist-detectable=false
+*.fis linguist-detectable=false
+docs/** linguist-documentation=true
+assets/** linguist-generated=true
+*.svg linguist-generated=true
+unreal/Lotfi/Source/Lotfi/Public/lotfi/** linguist-language=C++
+*.h linguist-language=C++

@@ -1,0 +1,25 @@
+version: 2
+updates:
+  # The library has no dependencies: these are the test, benchmark and tooling packages.
+  - package-ecosystem: nuget
+    directory: "/"
+    schedule:
+      interval: monthly
+    groups:
+      nuget-minor-and-patch:
+        update-types: ["minor", "patch"]
+    ignore:
+      # xunit stays on 3.x: 4.x needs Microsoft.Testing.Platform v2 (see Directory.Packages.props).
+      - dependency-name: "xunit.v3"
+        update-types: ["version-update:semver-major"]
+      - dependency-name: "xunit.runner.visualstudio"
+        update-types: ["version-update:semver-major"]
+    open-pull-requests-limit: 3
+  - package-ecosystem: github-actions
+    directory: "/"
+    schedule:
+      interval: monthly
+    groups:
+      github-actions:
+        patterns: ["*"]
+    open-pull-requests-limit: 3

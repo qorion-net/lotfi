@@ -1,0 +1,66 @@
+Engine: product_sum
+InputVariable: load
+  enabled: true
+  range: 0 100
+  lock-range: false
+  term: light Trapezoid -inf -inf 20 45
+  term: normal Triangle 25 50 75
+  term: heavy Trapezoid 55 80 inf inf
+InputVariable: heat
+  enabled: true
+  range: 0 50
+  lock-range: true
+  term: cool Ramp 30 0
+  term: hot Ramp 15 45
+OutputVariable: fan_centroid
+  enabled: true
+  range: 0 100
+  lock-range: false
+  aggregation: UnboundedSum
+  # lotfi: integration Exact
+  defuzzifier: Centroid 1000
+  default: nan
+  lock-previous: false
+  term: idle Triangle 0 10 30
+  term: low Trapezoid 15 30 40 55
+  term: high Triangle 45 70 90
+  term: max Trapezoid 80 95 100 100
+OutputVariable: fan_bisector
+  enabled: true
+  range: 0 100
+  lock-range: false
+  aggregation: UnboundedSum
+  # lotfi: integration Exact
+  defuzzifier: Bisector 1000
+  default: nan
+  lock-previous: false
+  term: idle Triangle 0 10 30
+  term: low Trapezoid 15 30 40 55
+  term: high Triangle 45 70 90
+  term: max Trapezoid 80 95 100 100
+OutputVariable: fan_mom
+  enabled: true
+  range: 0 100
+  lock-range: false
+  aggregation: UnboundedSum
+  # lotfi: integration Exact
+  defuzzifier: MeanOfMaximum 1000
+  default: nan
+  lock-previous: false
+  term: idle Triangle 0 10 30
+  term: low Trapezoid 15 30 40 55
+  term: high Triangle 45 70 90
+  term: max Trapezoid 80 95 100 100
+RuleBlock: mamdani
+  enabled: true
+  conjunction: Minimum
+  disjunction: Maximum
+  implication: AlgebraicProduct
+  activation: General
+  rule: if load is light and heat is cool then fan_centroid is idle and fan_bisector is idle and fan_mom is idle
+  rule: if load is light and heat is hot then fan_centroid is low and fan_bisector is low and fan_mom is low
+  rule: if load is normal then fan_centroid is low and fan_bisector is low and fan_mom is low with 0.8
+  rule: if load is normal and heat is hot then fan_centroid is high and fan_bisector is high and fan_mom is high
+  rule: if load is heavy or heat is very hot then fan_centroid is high and fan_bisector is high and fan_mom is high
+  rule: if load is heavy and heat is hot then fan_centroid is max and fan_bisector is max and fan_mom is max
+  rule: if load is somewhat heavy then fan_centroid is max and fan_bisector is max and fan_mom is max with 0.5

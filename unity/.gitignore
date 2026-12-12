@@ -1,0 +1,18 @@
+# The core assembly ships inside the package but is build output of build-package.ps1: never commit it.
+# Its .meta files (Lotfi.dll.meta, Lotfi.xml.meta) are committed, because their GUIDs must stay stable.
+/net.qorion.lotfi/Runtime/Plugins/Lotfi.dll
+/net.qorion.lotfi/Runtime/Plugins/Lotfi.xml
+/net.qorion.lotfi/Runtime/Plugins/Lotfi.pdb
+
+# Default output folder of build-package.ps1 (staged package and tarball).
+/dist/
+
+# The test project's copy of the package samples, made by SampleSetup.ImportNpcBrain like Package Manager › Import.
+/TestProject/Assets/Samples/
+/TestProject/Assets/Samples.meta
+
+# The repository's root .gitignore ignores "*~" (editor backup files) and "/unity/**/*.csproj" (projects that Unity
+# generates). Unity packages use folders ending with "~", and the compile check consists of hand-written projects.
+!/net.qorion.lotfi/Samples~/
+!/net.qorion.lotfi/Documentation~/
+!/CompileCheck/**/*.csproj

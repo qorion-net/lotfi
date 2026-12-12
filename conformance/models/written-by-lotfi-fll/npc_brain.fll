@@ -1,0 +1,68 @@
+Engine: npc_brain
+InputVariable: distance
+  enabled: true
+  range: 0 50
+  lock-range: false
+  term: near Trapezoid 0 0 5 15
+  term: medium Triangle 8 20 32
+  term: far Trapezoid 25 40 50 50
+InputVariable: health
+  enabled: true
+  range: 0 100
+  lock-range: false
+  term: critical Trapezoid 0 0 15 35
+  term: wounded Triangle 20 45 70
+  term: healthy Trapezoid 55 80 100 100
+InputVariable: ammo
+  enabled: true
+  range: 0 30
+  lock-range: false
+  term: empty Ramp 6 0
+  term: plenty Ramp 8 24
+OutputVariable: attack
+  enabled: true
+  range: 0 1
+  lock-range: false
+  aggregation: Maximum
+  defuzzifier: Centroid 400
+  default: 0
+  lock-previous: false
+  term: hold Triangle 0 0.15 0.4
+  term: skirmish Triangle 0.3 0.55 0.8
+  term: assault Trapezoid 0.65 0.85 1 1
+OutputVariable: flee
+  enabled: true
+  range: 0 1
+  lock-range: false
+  aggregation: BoundedSum
+  defuzzifier: Bisector 300
+  default: nan
+  lock-previous: false
+  term: calm Triangle 0 0.1 0.35
+  term: nervous Triangle 0.25 0.5 0.75
+  term: panic Triangle 0.6 0.9 1
+OutputVariable: shout
+  enabled: true
+  range: 0 1
+  lock-range: true
+  aggregation: Maximum
+  defuzzifier: LargestOfMaximum 200
+  default: 0
+  lock-previous: false
+  term: whisper Rectangle 0 0.3
+  term: speak Rectangle 0.3 0.7
+  term: yell Rectangle 0.7 1
+RuleBlock: mamdani
+  enabled: true
+  conjunction: Minimum
+  disjunction: Maximum
+  implication: Minimum
+  activation: General
+  rule: if distance is near and health is healthy and ammo is plenty then attack is assault and shout is yell
+  rule: if distance is medium and (health is healthy or health is wounded) then attack is skirmish
+  rule: if distance is far and ammo is not empty then attack is hold with 0.8
+  rule: if health is very critical then flee is panic and shout is yell
+  rule: if health is wounded and ammo is empty then flee is nervous
+  rule: if distance is near and health is somewhat critical then flee is panic with 0.9
+  rule: if distance is far and health is not critical then flee is calm and shout is whisper
+  rule: if distance is medium and ammo is empty then flee is nervous and shout is speak

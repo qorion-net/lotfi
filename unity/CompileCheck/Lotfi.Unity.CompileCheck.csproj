@@ -1,0 +1,26 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <!--
+    Entry point of the Unity compile check (no sources of its own). It builds one project per assembly definition of
+    the package and its sample against Unity reference assemblies from NuGet:
+
+      dotnet build unity/CompileCheck/Lotfi.Unity.CompileCheck.csproj                       (Editor profile)
+      dotnet build unity/CompileCheck/Lotfi.Unity.CompileCheck.csproj -p:UnityProfile=Player (runtime assemblies only)
+
+    See UnityCompileCheck.props for what each profile compiles against.
+  -->
+  <Import Project="UnityCompileCheck.props" />
+
+  <ItemGroup>
+    <ProjectReference Include="Lotfi.Unity\Lotfi.Unity.csproj" />
+    <ProjectReference Include="Lotfi.Samples.NpcBrain.Simulation\Lotfi.Samples.NpcBrain.Simulation.csproj" />
+    <ProjectReference Include="Lotfi.Samples.NpcBrain\Lotfi.Samples.NpcBrain.csproj" />
+  </ItemGroup>
+
+  <ItemGroup Condition="'$(UnityProfile)' == 'Editor'">
+    <ProjectReference Include="Lotfi.Unity.Editor\Lotfi.Unity.Editor.csproj" />
+    <ProjectReference Include="Lotfi.Unity.ModelEditor\Lotfi.Unity.ModelEditor.csproj" />
+    <ProjectReference Include="Lotfi.Samples.NpcBrain.Editor\Lotfi.Samples.NpcBrain.Editor.csproj" />
+  </ItemGroup>
+
+</Project>

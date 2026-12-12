@@ -1,0 +1,12 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <!-- Mirrors Editor/Lotfi.Unity.Editor.asmdef (Editor only; references: Lotfi.Unity, precompiled Lotfi.dll). Editor/ModelEditor has its own asmdef. -->
+  <Import Project="..\UnityCompileCheck.props" />
+
+  <ItemGroup>
+    <Compile Include="$(UnityPackageRoot)Editor\**\*.cs" Exclude="$(UnityPackageRoot)Editor\ModelEditor\**\*.cs" />
+    <ProjectReference Include="$(LotfiProject)" />
+    <ProjectReference Include="..\Lotfi.Unity\Lotfi.Unity.csproj" />
+  </ItemGroup>
+
+</Project>

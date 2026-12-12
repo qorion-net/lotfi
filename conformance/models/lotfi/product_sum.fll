@@ -1,0 +1,75 @@
+# Lotfi conformance model (original): AlgebraicProduct implication with UnboundedSum aggregation, evaluated exactly.
+# The aggregated set is a sum of scaled terms and can exceed 1; three outputs share the terms and differ in defuzzifier.
+Engine: product_sum
+description: Exact Mamdani with product implication and unbounded sum aggregation.
+InputVariable: load
+  description: machine load in percent
+  enabled: true
+  range: 0.000 100.000
+  lock-range: false
+  term: light Trapezoid -inf -inf 20.000 45.000
+  term: normal Triangle 25.000 50.000 75.000
+  term: heavy Trapezoid 55.000 80.000 inf inf
+InputVariable: heat
+  description: temperature rise in kelvin
+  enabled: true
+  range: 0.000 50.000
+  lock-range: true
+  term: cool Ramp 30.000 0.000
+  term: hot Ramp 15.000 45.000
+OutputVariable: fan_centroid
+  description: fan duty, centroid
+  enabled: true
+  range: 0.000 100.000
+  lock-range: false
+  aggregation: UnboundedSum
+  # lotfi: integration Exact
+  defuzzifier: Centroid
+  default: nan
+  lock-previous: false
+  term: idle Triangle 0.000 10.000 30.000
+  term: low Trapezoid 15.000 30.000 40.000 55.000
+  term: high Triangle 45.000 70.000 90.000
+  term: max Trapezoid 80.000 95.000 100.000 100.000
+OutputVariable: fan_bisector
+  description: fan duty, bisector
+  enabled: true
+  range: 0.000 100.000
+  lock-range: false
+  aggregation: UnboundedSum
+  # lotfi: integration Exact
+  defuzzifier: Bisector
+  default: nan
+  lock-previous: false
+  term: idle Triangle 0.000 10.000 30.000
+  term: low Trapezoid 15.000 30.000 40.000 55.000
+  term: high Triangle 45.000 70.000 90.000
+  term: max Trapezoid 80.000 95.000 100.000 100.000
+OutputVariable: fan_mom
+  description: fan duty, mean of maxima
+  enabled: true
+  range: 0.000 100.000
+  lock-range: false
+  aggregation: UnboundedSum
+  # lotfi: integration Exact
+  defuzzifier: MeanOfMaximum
+  default: nan
+  lock-previous: false
+  term: idle Triangle 0.000 10.000 30.000
+  term: low Trapezoid 15.000 30.000 40.000 55.000
+  term: high Triangle 45.000 70.000 90.000
+  term: max Trapezoid 80.000 95.000 100.000 100.000
+RuleBlock: rules
+  description:
+  enabled: true
+  conjunction: Minimum
+  disjunction: Maximum
+  implication: AlgebraicProduct
+  activation: General
+  rule: if load is light and heat is cool then fan_centroid is idle and fan_bisector is idle and fan_mom is idle
+  rule: if load is light and heat is hot then fan_centroid is low and fan_bisector is low and fan_mom is low
+  rule: if load is normal then fan_centroid is low and fan_bisector is low and fan_mom is low with 0.8
+  rule: if load is normal and heat is hot then fan_centroid is high and fan_bisector is high and fan_mom is high
+  rule: if load is heavy or heat is very hot then fan_centroid is high and fan_bisector is high and fan_mom is high
+  rule: if load is heavy and heat is hot then fan_centroid is max and fan_bisector is max and fan_mom is max
+  rule: if load is somewhat heavy then fan_centroid is max and fan_bisector is max and fan_mom is max with 0.5

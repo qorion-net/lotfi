@@ -1,0 +1,103 @@
+# Lotfi conformance model (original): edge cases of the exact Mamdani pipeline (Minimum / Maximum).
+#   twin        two plateaus of equal height separated by a gap: the mean of maxima is length-weighted over both
+#   gap         a set symmetric about a zero-membership gap: every point of the gap bisects the area; Lotfi returns
+#               the gap midpoint
+#   cut         terms that extend beyond the output range are cut at the range ends
+#   degenerate  a zero-width Triangle and a zero-height Triangle have no area: the default (7) applies
+#   clamped     no rule fires around x = 5: the default 150 is clamped to the range by lock-range
+Engine: edge_cases
+description: Plateau ties, gaps, cut terms, zero-area sets and clamped defaults.
+InputVariable: x
+  description: the only input
+  enabled: true
+  range: 0.000 10.000
+  lock-range: false
+  term: left Ramp 5.000 0.000
+  term: right Ramp 5.000 10.000
+  term: centre Triangle 4.000 5.000 6.000
+  term: always Rectangle -1.000 11.000
+OutputVariable: twin
+  description: mean of two equal plateaus
+  enabled: true
+  range: 0.000 100.000
+  lock-range: false
+  aggregation: Maximum
+  # lotfi: integration Exact
+  defuzzifier: MeanOfMaximum
+  default: nan
+  lock-previous: false
+  term: a Trapezoid 10.000 20.000 30.000 40.000
+  term: b Trapezoid 60.000 70.000 80.000 90.000
+OutputVariable: gap
+  description: bisector of a set with a gap
+  enabled: true
+  range: 0.000 100.000
+  lock-range: false
+  aggregation: Maximum
+  # lotfi: integration Exact
+  defuzzifier: Bisector
+  default: nan
+  lock-previous: false
+  term: lo Triangle 0.000 10.000 20.000
+  term: hi Triangle 80.000 90.000 100.000
+OutputVariable: cut
+  description: terms cut by the range
+  enabled: true
+  range: 0.000 100.000
+  lock-range: false
+  aggregation: Maximum
+  # lotfi: integration Exact
+  defuzzifier: Centroid
+  default: nan
+  lock-previous: false
+  term: below Triangle -20.000 0.000 20.000
+  term: above Triangle 80.000 100.000 120.000
+  term: wide Trapezoid -50.000 -50.000 150.000 150.000
+OutputVariable: degenerate
+  description: sets without area fall back to the default
+  enabled: true
+  range: 0.000 100.000
+  lock-range: false
+  aggregation: Maximum
+  # lotfi: integration Exact
+  defuzzifier: Centroid
+  default: 7.000
+  lock-previous: false
+  term: point Triangle 50.000 50.000 50.000
+  term: flat Triangle 20.000 30.000 40.000 0.000
+  term: normal Triangle 60.000 70.000 80.000
+OutputVariable: clamped
+  description: largest of maxima, default clamped by lock-range
+  enabled: true
+  range: 0.000 100.000
+  lock-range: true
+  aggregation: Maximum
+  # lotfi: integration Exact
+  defuzzifier: LargestOfMaximum
+  default: 150.000
+  lock-previous: false
+  term: top Rectangle 40.000 60.000
+  term: low_end Triangle 0.000 0.000 30.000
+RuleBlock: rules
+  description:
+  enabled: true
+  conjunction: Minimum
+  disjunction: Maximum
+  implication: Minimum
+  activation: General
+  rule: if x is left then twin is a
+  rule: if x is right then twin is b
+  rule: if x is centre then twin is a
+  rule: if x is centre then twin is b
+  rule: if x is always then gap is lo with 0.5
+  rule: if x is always then gap is hi with 0.5
+  rule: if x is left then gap is lo
+  rule: if x is right then gap is hi
+  rule: if x is left then cut is below
+  rule: if x is right then cut is above
+  rule: if x is centre then cut is wide with 0.25
+  rule: if x is left then degenerate is point
+  rule: if x is centre then degenerate is flat
+  rule: if x is right then degenerate is normal with 0.5
+  rule: if x is right then clamped is top
+  rule: if x is very left then clamped is low_end

@@ -1,0 +1,41 @@
+[System]
+Name='directives'
+Type='mamdani'
+Version=2.0
+NumInputs=2
+NumOutputs=1
+NumRules=2
+AndMethod='min'
+OrMethod='max'
+ImpMethod='min'
+AggMethod='max'
+DefuzzMethod='centroid'
+
+[Input1]
+Name='x'
+Range=[0 10]
+% lotfi: out-of-range Clamp
+NumMFs=2
+MF1='low':'linzmf',[0 10]
+MF2='high':'linsmf',[0 10]
+
+[Input2]
+Name='y'
+Range=[0 1]
+% lotfi: out-of-range Throw
+NumMFs=1
+MF1='wide':'trimf',[-1 0.5 2]
+
+[Output1]
+Name='z'
+Range=[0 50]
+% lotfi: integration Riemann 1001
+% lotfi: default 7
+% lotfi: clamp-to-range true
+NumMFs=2
+MF1='small':'trimf',[0 10 25]
+MF2='large':'trimf',[20 40 50]
+
+[Rules]
+1 1, 1 (1) : 1
+2 0, 2 (1) : 1

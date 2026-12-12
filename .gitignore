@@ -1,0 +1,111 @@
+# --- .NET ---
+[Bb]in/
+[Oo]bj/
+[Aa]rtifacts/
+artifacts-*/
+*.nupkg
+*.snupkg
+*.user
+*.suo
+*.userprefs
+*.rsuser
+*.cache
+*.log
+*.binlog
+*.trx
+TestResults/
+[Tt]est[Rr]esult*/
+coverage*.xml
+coverage/
+*.coverage
+*.coveragexml
+project.lock.json
+.nuget/
+publish/
+
+# --- BenchmarkDotNet ---
+BenchmarkDotNet.Artifacts/
+**/BenchmarkDotNet.Artifacts/
+
+# --- Visual Studio ---
+.vs/
+*.VC.db
+*.VC.VC.opendb
+*.sln.docstates
+_ReSharper*/
+*.DotSettings.user
+_UpgradeReport_Files/
+
+# --- JetBrains Rider ---
+.idea/
+*.sln.iml
+
+# --- VS Code (keep shared config) ---
+.vscode/*
+!.vscode/settings.json
+!.vscode/tasks.json
+!.vscode/launch.json
+!.vscode/extensions.json
+*.code-workspace
+
+# --- Python / uv ---
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+.uv-cache/
+.pytest_cache/
+.ruff_cache/
+.mypy_cache/
+*.egg-info/
+
+# --- Node (docs tooling) ---
+node_modules/
+
+# --- C++ / CMake ---
+/cpp/build/
+/cpp/build-*/
+/cpp/out/
+**/cmake-build-*/
+CMakeCache.txt
+CMakeFiles/
+CMakeUserPresets.json
+compile_commands.json
+/cpp/Testing/
+
+# --- Unity (scoped to /unity so it cannot hide source folders elsewhere) ---
+/unity/**/[Ll]ibrary/
+/unity/**/[Tt]emp/
+/unity/**/[Ll]ogs/
+/unity/**/[Uu]ser[Ss]ettings/
+/unity/**/[Oo]bj/
+/unity/**/[Bb]uilds/
+/unity/**/[Mm]emoryCaptures/
+/unity/**/[Rr]ecordings/
+/unity/**/*.csproj
+/unity/**/*.sln
+/unity/**/*.unityproj
+/unity/**/sysinfo.txt
+/unity/**/crashlytics-build.properties
+
+# --- Unreal Engine (scoped to /unreal) ---
+/unreal/**/Binaries/
+/unreal/**/Intermediate/
+/unreal/**/Saved/
+/unreal/**/DerivedDataCache/
+/unreal/**/.vs/
+*.opensdf
+*.sdf
+*.VC.db
+
+# --- OS junk ---
+.DS_Store
+.AppleDouble
+.LSOverride
+._*
+Thumbs.db
+ehthumbs.db
+Desktop.ini
+$RECYCLE.BIN/
+*~
+*.swp

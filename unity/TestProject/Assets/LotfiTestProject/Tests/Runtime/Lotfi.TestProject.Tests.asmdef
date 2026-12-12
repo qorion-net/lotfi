@@ -1,0 +1,24 @@
+{
+    "name": "Lotfi.TestProject.Tests",
+    "rootNamespace": "Lotfi.TestProject.Tests",
+    "references": [
+        "Lotfi.Unity",
+        "Lotfi.TestProject",
+        "UnityEngine.TestRunner",
+        "UnityEditor.TestRunner"
+    ],
+    "includePlatforms": [],
+    "excludePlatforms": [],
+    "allowUnsafeCode": false,
+    "overrideReferences": true,
+    "precompiledReferences": [
+        "Lotfi.dll",
+        "nunit.framework.dll"
+    ],
+    "autoReferenced": false,
+    "defineConstraints": [
+        "UNITY_INCLUDE_TESTS"
+    ],
+    "versionDefines": [],
+    "noEngineReferences": false
+}

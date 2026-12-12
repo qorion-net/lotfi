@@ -1,0 +1,55 @@
+[System]
+Name='mw_sugeno'
+Type='sugeno'
+Version=2.0
+NumInputs=2
+NumOutputs=2
+NumRules=8
+AndMethod='min'
+OrMethod='max'
+ImpMethod='prod'
+AggMethod='sum'
+DefuzzMethod='wtaver'
+
+[Input1]
+Name='speed'
+Range=[0 120]
+NumMFs=3
+MF1='slow':'trapmf',[0 0 30 60]
+MF2='cruise':'gaussmf',[15 75]
+MF3='fast':'sigmf',[0.15 95]
+
+[Input2]
+Name='grade'
+Range=[-10 10]
+NumMFs=3
+MF1='down':'linzmf',[-8 0]
+MF2='flat':'trimf',[-4 0 4]
+MF3='up':'linsmf',[0 8]
+
+[Output1]
+Name='throttle'
+Range=[0 1]
+NumMFs=4
+MF1='off':'constant',[0]
+MF2='light':'linear',[0.002 0.01 0.1]
+MF3='half':'constant',[0.5]
+MF4='full':'linear',[0.00333333333333333 0.02 0.3]
+
+[Output2]
+Name='brake'
+Range=[-0.25 1]
+NumMFs=3
+MF1='none':'constant',[0]
+MF2='soft':'constant',[0.3]
+MF3='hard':'linear',[0.004 -0.03 0]
+
+[Rules]
+1 2, 2 1 (1) : 1
+1 3, 4 1 (1) : 1
+2 2, 3 1 (1) : 1
+2 1, 1 2 (0.8) : 1
+3 0, 1 3 (1) : 1
+-1 1, 0 2 (0.333333333333333) : 1
+0 3, 4 0 (0.6) : 2
+3 -2, 2 3 (1) : 2

@@ -1,0 +1,26 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <!--
+    Conformance tooling, never shipped: writes the lotfi-*.json golden files (the C# reference pinning the C++ port) and
+    conformance/REPORT.md from an actual run. It compiles the conformance harness of tests/Lotfi.Conformance.Tests, so
+    the report and the tests use the same code.
+  -->
+  <PropertyGroup>
+    <TargetFramework>net10.0</TargetFramework>
+    <OutputType>Exe</OutputType>
+    <RootNamespace>Lotfi.Conformance</RootNamespace>
+    <ImplicitUsings>disable</ImplicitUsings>
+    <IsPackable>false</IsPackable>
+    <InvariantGlobalization>true</InvariantGlobalization>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\..\..\src\Lotfi\Lotfi.csproj" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <Compile Include="..\..\..\tests\Lotfi.Conformance.Tests\Harness\*.cs" LinkBase="Harness" />
+    <AssemblyMetadata Include="ConformanceSource" Value="$([System.IO.Path]::GetFullPath('$(MSBuildThisFileDirectory)..\..'))" />
+  </ItemGroup>
+
+</Project>

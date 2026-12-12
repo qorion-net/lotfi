@@ -1,0 +1,55 @@
+[System]
+Name='mw_mamdani'
+Type='mamdani'
+Version=2.0
+NumInputs=2
+NumOutputs=2
+NumRules=7
+AndMethod='prod'
+OrMethod='probor'
+ImpMethod='prod'
+AggMethod='sum'
+DefuzzMethod='centroid'
+
+[Input1]
+Name='pressure'
+Range=[0 1]
+NumMFs=3
+MF1='low':'zmf',[0.1 0.45]
+MF2='nominal':'gaussmf',[0.14142135623731 0.5]
+MF3='high':'linsmf',[0.55 0.95]
+
+[Input2]
+Name='flow'
+Range=[-3 7]
+NumMFs=4
+MF1='reverse':'trapmf',[-3 -3 -1 0.5]
+MF2='steady':'gbellmf',[1.5 2.5 2]
+MF3='surge':'pimf',[3 5 6.28318530717959 7.5]
+MF4='dip':'dsigmf',[4 -1 4 0.333333333333333]
+
+[Output1]
+Name='valve'
+Range=[0 100]
+NumMFs=4
+MF1='shut':'trimf',[0 0 33.3333333333333]
+MF2='part':'gauss2mf',[8 40 12 60]
+MF3='wide':'linsmf',[55 100]
+MF4='cracked':'psigmf',[0.5 20 -0.5 45]
+
+[Output2]
+Name='alarm'
+Range=[-1 1]
+NumMFs=3
+MF1='quiet':'linzmf',[-0.8 0]
+MF2='loud':'smf',[-0.2 0.9]
+MF3='beep':'sigmf',[12 0.314159265358979]
+
+[Rules]
+1 0, 1 1 (1) : 1
+2 2, 2 1 (0.123456789012346) : 1
+3 0, 3 2 (1) : 1
+-2 3, 3 2 (0.75) : 2
+0 1, 1 0 (0.666666666666667) : 1
+3 -1, 0 3 (1) : 1
+1 4, 4 0 (1) : 2

@@ -1,0 +1,95 @@
+# Lotfi conformance model (original): BoundedDifference (Lukasiewicz) implication with BoundedSum aggregation,
+# evaluated exactly. Output terms include an infinite shoulder, a Rectangle with height (jumps), a Discrete term, a
+# Triangle with a vertical edge and a Triangle that extends beyond the range. A rule with a small activation implies
+# an empty set under BoundedDifference, so the output default (-1, outside the range) shows up.
+Engine: lukasiewicz
+description: Exact Mamdani with Lukasiewicz implication and bounded sum aggregation.
+InputVariable: pressure
+  description: line pressure in bar
+  enabled: true
+  range: 0.000 10.000
+  lock-range: false
+  term: low Trapezoid -inf -inf 2.000 5.000
+  term: mid Triangle 2.000 5.000 8.000
+  term: high Trapezoid 5.000 8.000 inf inf
+InputVariable: flow
+  description: relative flow
+  enabled: true
+  range: 0.000 1.000
+  lock-range: true
+  term: weak Ramp 0.600 0.000
+  term: strong Ramp 0.400 1.000
+OutputVariable: valve_centroid
+  description: valve opening, centroid
+  enabled: true
+  range: 0.000 100.000
+  lock-range: false
+  aggregation: BoundedSum
+  # lotfi: integration Exact
+  defuzzifier: Centroid
+  default: -1.000
+  lock-previous: false
+  term: shut Trapezoid -inf -inf 10.000 30.000
+  term: notch Rectangle 20.000 35.000 0.900
+  term: half Discrete 30.000 0.000 45.000 1.000 55.000 1.000 70.000 0.000
+  term: wide Triangle 60.000 60.000 85.000
+  term: open Triangle 75.000 100.000 125.000
+OutputVariable: valve_bisector
+  description: valve opening, bisector
+  enabled: true
+  range: 0.000 100.000
+  lock-range: false
+  aggregation: BoundedSum
+  # lotfi: integration Exact
+  defuzzifier: Bisector
+  default: -1.000
+  lock-previous: false
+  term: shut Trapezoid -inf -inf 10.000 30.000
+  term: notch Rectangle 20.000 35.000 0.900
+  term: half Discrete 30.000 0.000 45.000 1.000 55.000 1.000 70.000 0.000
+  term: wide Triangle 60.000 60.000 85.000
+  term: open Triangle 75.000 100.000 125.000
+OutputVariable: valve_som
+  description: valve opening, smallest of maxima
+  enabled: true
+  range: 0.000 100.000
+  lock-range: false
+  aggregation: BoundedSum
+  # lotfi: integration Exact
+  defuzzifier: SmallestOfMaximum
+  default: -1.000
+  lock-previous: false
+  term: shut Trapezoid -inf -inf 10.000 30.000
+  term: notch Rectangle 20.000 35.000 0.900
+  term: half Discrete 30.000 0.000 45.000 1.000 55.000 1.000 70.000 0.000
+  term: wide Triangle 60.000 60.000 85.000
+  term: open Triangle 75.000 100.000 125.000
+OutputVariable: valve_lom
+  description: valve opening, largest of maxima
+  enabled: true
+  range: 0.000 100.000
+  lock-range: false
+  aggregation: BoundedSum
+  # lotfi: integration Exact
+  defuzzifier: LargestOfMaximum
+  default: -1.000
+  lock-previous: false
+  term: shut Trapezoid -inf -inf 10.000 30.000
+  term: notch Rectangle 20.000 35.000 0.900
+  term: half Discrete 30.000 0.000 45.000 1.000 55.000 1.000 70.000 0.000
+  term: wide Triangle 60.000 60.000 85.000
+  term: open Triangle 75.000 100.000 125.000
+RuleBlock: rules
+  description:
+  enabled: true
+  conjunction: AlgebraicProduct
+  disjunction: AlgebraicSum
+  implication: BoundedDifference
+  activation: General
+  rule: if pressure is low then valve_centroid is shut and valve_bisector is shut and valve_som is shut and valve_lom is shut
+  rule: if pressure is low and flow is strong then valve_centroid is notch and valve_bisector is notch and valve_som is notch and valve_lom is notch with 0.9
+  rule: if pressure is mid then valve_centroid is half and valve_bisector is half and valve_som is half and valve_lom is half
+  rule: if pressure is mid and flow is weak then valve_centroid is notch and valve_bisector is notch and valve_som is notch and valve_lom is notch
+  rule: if pressure is high or flow is strong then valve_centroid is wide and valve_bisector is wide and valve_som is wide and valve_lom is wide with 0.8
+  rule: if pressure is high and flow is strong then valve_centroid is open and valve_bisector is open and valve_som is open and valve_lom is open
+  rule: if pressure is not low and flow is somewhat weak then valve_centroid is half and valve_bisector is half and valve_som is half and valve_lom is half with 0.6

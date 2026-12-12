@@ -1,0 +1,29 @@
+Engine: tsukamoto_smooth
+InputVariable: x
+  enabled: true
+  range: 0 10
+  lock-range: false
+  term: lo Gaussian 2 3
+  term: hi Gaussian 8 3
+OutputVariable: y
+  enabled: true
+  range: 0 100
+  lock-range: false
+  aggregation: Maximum
+  defuzzifier: WeightedAverage
+  default: nan
+  lock-previous: false
+  term: s_up Sigmoid 50 0.12
+  term: s_down Sigmoid 40 -0.1
+  term: c_up Concave 30 80
+  term: r_up Ramp 10 90
+RuleBlock: tsukamoto
+  enabled: true
+  conjunction: Minimum
+  disjunction: Maximum
+  implication: Minimum
+  activation: General
+  rule: if x is lo then y is s_up with 0.9
+  rule: if x is hi then y is s_down with 0.9
+  rule: if x is lo or x is hi then y is c_up
+  rule: if x is hi then y is r_up

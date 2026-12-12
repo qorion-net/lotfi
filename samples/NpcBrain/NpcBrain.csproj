@@ -1,0 +1,35 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <!--
+    The Unity NPC Brain sample, headless: this project links (does not copy) the sample's engine-free simulation and
+    its brain file, so it runs exactly the code and the .fll that the Unity scene runs. See README.md for the options.
+  -->
+  <PropertyGroup>
+    <OutputType>Exe</OutputType>
+    <TargetFramework>net10.0</TargetFramework>
+    <RootNamespace>Lotfi.Samples.NpcBrain</RootNamespace>
+    <AssemblyName>NpcBrain</AssemblyName>
+    <InvariantGlobalization>true</InvariantGlobalization>
+    <!--
+      The linked simulation is Unity C# 9 code without nullable annotations (it compiles with nullable off in Unity and
+      in unity/CompileCheck). This project's own files opt back in with #nullable enable.
+    -->
+    <Nullable>disable</Nullable>
+    <!-- The linked simulation types are public, as Unity assemblies need them to be; that is fine in an executable. -->
+    <NoWarn>$(NoWarn);CA1515</NoWarn>
+  </PropertyGroup>
+
+  <PropertyGroup>
+    <UnityNpcBrainSample>$(MSBuildThisFileDirectory)..\..\unity\net.qorion.lotfi\Samples~\NpcBrain\</UnityNpcBrainSample>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <Compile Include="$(UnityNpcBrainSample)Simulation\*.cs" Link="Simulation\%(Filename)%(Extension)" />
+    <None Include="$(UnityNpcBrainSample)Resources\npc-brain.fll" Link="npc-brain.fll" CopyToOutputDirectory="PreserveNewest" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\..\src\Lotfi\Lotfi.csproj" />
+  </ItemGroup>
+
+</Project>

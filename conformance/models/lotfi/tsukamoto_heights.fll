@@ -1,0 +1,63 @@
+# Lotfi conformance model (original): Tsukamoto with monotonic terms of height below 1. An activation above a term's
+# height is limited to the height, and asymptotic shapes (Sigmoid, Concave) map their extreme degrees to a range end
+# (SPEC 2.2, Inverse). Rule weights, lock-range on the output and a default when nothing fires.
+Engine: tsukamoto_heights
+description: Tsukamoto inverses at and beyond the term heights.
+InputVariable: demand
+  description: demand in percent
+  enabled: true
+  range: 0.000 100.000
+  lock-range: false
+  term: low Trapezoid -inf -inf 20.000 50.000
+  term: high Trapezoid 40.000 70.000 inf inf
+  term: peak Triangle 85.000 100.000 100.000
+InputVariable: stock
+  description: stock level
+  enabled: true
+  range: 0.000 1.000
+  lock-range: true
+  term: short Ramp 0.500 0.000
+  term: ample Ramp 0.300 1.000
+OutputVariable: order
+  description: order size
+  enabled: true
+  range: 0.000 200.000
+  lock-range: true
+  aggregation: none
+  defuzzifier: WeightedAverage Tsukamoto
+  default: 25.000
+  lock-previous: false
+  term: small Ramp 120.000 10.000 0.800
+  term: large Ramp 30.000 190.000 0.700
+  term: rush Sigmoid 100.000 0.080 0.900
+  term: hold Concave 40.000 0.000
+  term: steady SShape 20.000 180.000 0.600
+  term: taper ZShape 50.000 150.000
+OutputVariable: order_sum
+  description: same rules, weighted sum (not clamped)
+  enabled: true
+  range: 0.000 200.000
+  lock-range: false
+  aggregation: none
+  defuzzifier: WeightedSum Tsukamoto
+  default: nan
+  lock-previous: false
+  term: small Ramp 120.000 10.000 0.800
+  term: large Ramp 30.000 190.000 0.700
+  term: rush Sigmoid 100.000 0.080 0.900
+  term: hold Concave 40.000 0.000
+  term: steady SShape 20.000 180.000 0.600
+  term: taper ZShape 50.000 150.000
+RuleBlock: rules
+  description:
+  enabled: true
+  conjunction: Minimum
+  disjunction: Maximum
+  implication: none
+  activation: General
+  rule: if demand is low and stock is ample then order is small and order_sum is small
+  rule: if demand is high and stock is short then order is large and order_sum is large
+  rule: if demand is peak then order is rush and order_sum is rush with 0.9
+  rule: if demand is low and stock is short then order is steady and order_sum is steady
+  rule: if demand is high and stock is ample then order is taper and order_sum is taper with 0.5
+  rule: if stock is very ample and demand is not high then order is hold and order_sum is hold with 0.3

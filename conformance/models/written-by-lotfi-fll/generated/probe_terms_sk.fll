@@ -1,0 +1,154 @@
+Engine: probe_terms_sk
+InputVariable: x
+  enabled: true
+  range: 0 10
+  lock-range: false
+  term: triangle Triangle 2 5 8
+  term: trapezoid Trapezoid 1 3 6 9
+  term: trapezoid_l Trapezoid 0 0 3 6
+  term: gaussian Gaussian 5 1.3
+  term: gaussprod GaussianProduct 3 1 6 1.5
+  term: bell Bell 5 1.2 3
+  term: sigmoid Sigmoid 5 1.5
+  term: sigmoid_neg Sigmoid 5 -1.5
+  term: sigdiff SigmoidDifference 2 3 3 8
+  term: sigprod SigmoidProduct 2 3 -3 8
+  term: zshape ZShape 3 7
+  term: sshape SShape 3 7
+  term: pishape PiShape 1 3 6 9
+OutputVariable: m_triangle
+  enabled: true
+  range: 0 1
+  lock-range: false
+  aggregation: UnboundedSum
+  defuzzifier: WeightedSum
+  default: 0
+  lock-previous: false
+  term: one Constant 1
+OutputVariable: m_trapezoid
+  enabled: true
+  range: 0 1
+  lock-range: false
+  aggregation: UnboundedSum
+  defuzzifier: WeightedSum
+  default: 0
+  lock-previous: false
+  term: one Constant 1
+OutputVariable: m_trapezoid_l
+  enabled: true
+  range: 0 1
+  lock-range: false
+  aggregation: UnboundedSum
+  defuzzifier: WeightedSum
+  default: 0
+  lock-previous: false
+  term: one Constant 1
+OutputVariable: m_gaussian
+  enabled: true
+  range: 0 1
+  lock-range: false
+  aggregation: UnboundedSum
+  defuzzifier: WeightedSum
+  default: 0
+  lock-previous: false
+  term: one Constant 1
+OutputVariable: m_gaussprod
+  enabled: true
+  range: 0 1
+  lock-range: false
+  aggregation: UnboundedSum
+  defuzzifier: WeightedSum
+  default: 0
+  lock-previous: false
+  term: one Constant 1
+OutputVariable: m_bell
+  enabled: true
+  range: 0 1
+  lock-range: false
+  aggregation: UnboundedSum
+  defuzzifier: WeightedSum
+  default: 0
+  lock-previous: false
+  term: one Constant 1
+OutputVariable: m_sigmoid
+  enabled: true
+  range: 0 1
+  lock-range: false
+  aggregation: UnboundedSum
+  defuzzifier: WeightedSum
+  default: 0
+  lock-previous: false
+  term: one Constant 1
+OutputVariable: m_sigmoid_neg
+  enabled: true
+  range: 0 1
+  lock-range: false
+  aggregation: UnboundedSum
+  defuzzifier: WeightedSum
+  default: 0
+  lock-previous: false
+  term: one Constant 1
+OutputVariable: m_sigdiff
+  enabled: true
+  range: 0 1
+  lock-range: false
+  aggregation: UnboundedSum
+  defuzzifier: WeightedSum
+  default: 0
+  lock-previous: false
+  term: one Constant 1
+OutputVariable: m_sigprod
+  enabled: true
+  range: 0 1
+  lock-range: false
+  aggregation: UnboundedSum
+  defuzzifier: WeightedSum
+  default: 0
+  lock-previous: false
+  term: one Constant 1
+OutputVariable: m_zshape
+  enabled: true
+  range: 0 1
+  lock-range: false
+  aggregation: UnboundedSum
+  defuzzifier: WeightedSum
+  default: 0
+  lock-previous: false
+  term: one Constant 1
+OutputVariable: m_sshape
+  enabled: true
+  range: 0 1
+  lock-range: false
+  aggregation: UnboundedSum
+  defuzzifier: WeightedSum
+  default: 0
+  lock-previous: false
+  term: one Constant 1
+OutputVariable: m_pishape
+  enabled: true
+  range: 0 1
+  lock-range: false
+  aggregation: UnboundedSum
+  defuzzifier: WeightedSum
+  default: 0
+  lock-previous: false
+  term: one Constant 1
+RuleBlock: sugeno
+  enabled: true
+  conjunction: AlgebraicProduct
+  disjunction: AlgebraicSum
+  implication: AlgebraicProduct
+  activation: General
+  rule: if x is triangle then m_triangle is one
+  rule: if x is trapezoid then m_trapezoid is one
+  rule: if x is trapezoid_l then m_trapezoid_l is one
+  rule: if x is gaussian then m_gaussian is one
+  rule: if x is gaussprod then m_gaussprod is one
+  rule: if x is bell then m_bell is one
+  rule: if x is sigmoid then m_sigmoid is one
+  rule: if x is sigmoid_neg then m_sigmoid_neg is one
+  rule: if x is sigdiff then m_sigdiff is one
+  rule: if x is sigprod then m_sigprod is one
+  rule: if x is zshape then m_zshape is one
+  rule: if x is sshape then m_sshape is one
+  rule: if x is pishape then m_pishape is one

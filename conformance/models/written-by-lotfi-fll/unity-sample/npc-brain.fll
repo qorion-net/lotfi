@@ -1,0 +1,65 @@
+Engine: npc_brain
+InputVariable: health
+  enabled: true
+  range: 0 100
+  lock-range: true
+  term: critical Trapezoid 0 0 30 50
+  term: hurt Triangle 30 55 80
+  term: healthy Trapezoid 65 90 100 100
+InputVariable: distance
+  enabled: true
+  range: 0 30
+  lock-range: true
+  term: close Trapezoid 0 0 2 6
+  term: near Triangle 3 8 14
+  term: far Trapezoid 10 18 30 30
+InputVariable: threat
+  enabled: true
+  range: 0 100
+  lock-range: true
+  term: weak Trapezoid 0 0 25 45
+  term: even Triangle 30 50 70
+  term: strong Trapezoid 55 75 100 100
+OutputVariable: aggression
+  enabled: true
+  range: 0 100
+  lock-range: true
+  aggregation: Maximum
+  # lotfi: integration Auto
+  defuzzifier: Centroid 1000
+  default: 50
+  lock-previous: false
+  term: flee Trapezoid 0 0 15 40
+  term: cautious Triangle 25 50 75
+  term: attack Trapezoid 60 85 100 100
+OutputVariable: urgency
+  enabled: true
+  range: 0 1
+  lock-range: true
+  aggregation: Maximum
+  # lotfi: integration Auto
+  defuzzifier: Centroid 1000
+  default: 0.5
+  lock-previous: false
+  term: calm Trapezoid 0 0 0.15 0.4
+  term: alert Triangle 0.25 0.5 0.75
+  term: frantic Trapezoid 0.6 0.85 1 1
+RuleBlock: mamdani
+  enabled: true
+  conjunction: Minimum
+  disjunction: Maximum
+  implication: Minimum
+  activation: General
+  rule: if health is healthy and threat is not strong then aggression is attack
+  rule: if health is healthy and threat is strong then aggression is cautious
+  rule: if health is hurt and threat is weak then aggression is attack
+  rule: if health is hurt and threat is even then aggression is cautious
+  rule: if health is hurt and threat is strong then aggression is flee
+  rule: if health is critical then aggression is flee
+  rule: if health is critical and distance is not far then urgency is frantic
+  rule: if health is hurt and threat is strong and distance is not far then urgency is frantic
+  rule: if threat is strong and distance is close then urgency is frantic
+  rule: if health is hurt and threat is not strong and distance is not far then urgency is alert
+  rule: if health is healthy and distance is not close then urgency is alert
+  rule: if health is healthy and distance is close then urgency is calm
+  rule: if health is not healthy and distance is far then urgency is calm

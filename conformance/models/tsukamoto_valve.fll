@@ -1,0 +1,41 @@
+# Tsukamoto valve controller: monotonic output terms (ZShape, SShape, Ramp up and down), WeightedAverage.
+Engine: tsukamoto_valve
+description: Inputs have a coverage gap so that some points fire no rule at all.
+InputVariable: pressure
+  description: line pressure in bar
+  enabled: true
+  range: 0.000 10.000
+  lock-range: false
+  term: low ZShape 2.000 6.000
+  term: high SShape 4.000 8.000
+InputVariable: temperature
+  description: fluid temperature in Celsius
+  enabled: true
+  range: 0.000 100.000
+  lock-range: false
+  term: cool Trapezoid 0.000 0.000 20.000 40.000
+  term: hot Trapezoid 60.000 80.000 100.000 100.000
+OutputVariable: valve
+  description: valve opening in percent
+  enabled: true
+  range: 0.000 100.000
+  lock-range: false
+  aggregation: none
+  defuzzifier: WeightedAverage
+  default: nan
+  lock-previous: false
+  term: shut ZShape 5.000 45.000
+  term: mid Ramp 20.000 80.000
+  term: open SShape 40.000 95.000
+  term: back Ramp 90.000 10.000
+RuleBlock: tsukamoto
+  description:
+  enabled: true
+  conjunction: Minimum
+  disjunction: Maximum
+  implication: none
+  activation: General
+  rule: if pressure is high and temperature is hot then valve is shut
+  rule: if pressure is low and temperature is cool then valve is open
+  rule: if pressure is high and temperature is cool then valve is mid
+  rule: if pressure is low or temperature is hot then valve is back with 0.8

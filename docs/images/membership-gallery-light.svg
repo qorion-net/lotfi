@@ -1,0 +1,150 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="760" height="348" viewBox="0 0 760 348" role="img" aria-labelledby="t d" font-family="Helvetica, Arial, 'Liberation Sans', sans-serif" stroke-linejoin="round">
+<title id="t">Membership functions in Lotfi</title>
+<desc id="d">Small multiples of the 18 membership-function types, each on 0 to 10 with membership 0 to 1, named above and with the builder call beneath; the 6 piecewise-linear types show their breakpoints as open circles.</desc>
+<text x="8.5" y="20" font-size="11" fill="#1A1A1A">Triangle</text>
+<path d="M8.5 74.5L8.5 74.5L18.5 74.5L48.5 28.5L98.5 74.5L108.5 74.5L108.5 74.5Z" fill="#E9EBEE"/>
+<path d="M18.5 74.5L48.5 28.5L98.5 74.5" fill="none" stroke="#1A1A1A" stroke-width="1.5"/>
+<path d="M8.5 74.5L108.5 74.5" fill="none" stroke="#1A1A1A"/>
+<path d="M8.5 74.5L8.5 77.5M58.5 74.5L58.5 77.5M108.5 74.5L108.5 77.5" fill="none" stroke="#1A1A1A"/>
+<circle cx="18.5" cy="74.5" r="2.6" fill="#FFFFFF" stroke="#1A1A1A" stroke-width="1.2"/>
+<circle cx="48.5" cy="28.5" r="2.6" fill="#FFFFFF" stroke="#1A1A1A" stroke-width="1.2"/>
+<circle cx="98.5" cy="74.5" r="2.6" fill="#FFFFFF" stroke="#1A1A1A" stroke-width="1.2"/>
+<text x="8.5" y="90.5" font-size="10" fill="#5F6368" font-family="ui-monospace, 'Cascadia Mono', Menlo, Consolas, monospace">.Triangle(name,</text>
+<text x="8.5" y="103" font-size="10" fill="#5F6368" font-family="ui-monospace, 'Cascadia Mono', Menlo, Consolas, monospace">1, 4, 9)</text>
+<text x="132.5" y="20" font-size="11" fill="#1A1A1A">Trapezoid</text>
+<path d="M132.5 74.5L132.5 74.5L142.5 74.5L162.5 28.5L192.5 28.5L222.5 74.5L232.5 74.5L232.5 74.5Z" fill="#E9EBEE"/>
+<path d="M142.5 74.5L162.5 28.5L192.5 28.5L222.5 74.5" fill="none" stroke="#1A1A1A" stroke-width="1.5"/>
+<path d="M132.5 74.5L232.5 74.5" fill="none" stroke="#1A1A1A"/>
+<path d="M132.5 74.5L132.5 77.5M182.5 74.5L182.5 77.5M232.5 74.5L232.5 77.5" fill="none" stroke="#1A1A1A"/>
+<circle cx="142.5" cy="74.5" r="2.6" fill="#FFFFFF" stroke="#1A1A1A" stroke-width="1.2"/>
+<circle cx="162.5" cy="28.5" r="2.6" fill="#FFFFFF" stroke="#1A1A1A" stroke-width="1.2"/>
+<circle cx="192.5" cy="28.5" r="2.6" fill="#FFFFFF" stroke="#1A1A1A" stroke-width="1.2"/>
+<circle cx="222.5" cy="74.5" r="2.6" fill="#FFFFFF" stroke="#1A1A1A" stroke-width="1.2"/>
+<text x="132.5" y="90.5" font-size="10" fill="#5F6368" font-family="ui-monospace, 'Cascadia Mono', Menlo, Consolas, monospace">.Trapezoid(name,</text>
+<text x="132.5" y="103" font-size="10" fill="#5F6368" font-family="ui-monospace, 'Cascadia Mono', Menlo, Consolas, monospace">1, 3, 6, 9)</text>
+<text x="256.5" y="20" font-size="11" fill="#1A1A1A">Gaussian</text>
+<path d="M256.5 74.5L256.5 74.32L263.5 73.74L266.33 73.22L268.83 72.53L271.17 71.63L273.33 70.51L275.5 69.06L277.5 67.4L279.33 65.58L281.17 63.45L284.83 58.29L288.17 52.7L295.5 39.35L299.17 33.68L301.17 31.32L303 29.74L304.83 28.78L306.5 28.5L308.17 28.78L310 29.74L311.83 31.32L313.83 33.68L317.5 39.35L324.83 52.7L328.17 58.29L331.83 63.45L333.67 65.58L335.5 67.4L337.5 69.06L339.67 70.51L341.83 71.63L344.17 72.53L346.67 73.22L349.5 73.74L356.5 74.32L356.5 74.5Z" fill="#E9EBEE"/>
+<path d="M256.5 74.32L263.5 73.74L266.33 73.22L268.83 72.53L271.17 71.63L273.33 70.51L275.5 69.06L277.5 67.4L279.33 65.58L281.17 63.45L284.83 58.29L288.17 52.7L295.5 39.35L299.17 33.68L301.17 31.32L303 29.74L304.83 28.78L306.5 28.5L308.17 28.78L310 29.74L311.83 31.32L313.83 33.68L317.5 39.35L324.83 52.7L328.17 58.29L331.83 63.45L333.67 65.58L335.5 67.4L337.5 69.06L339.67 70.51L341.83 71.63L344.17 72.53L346.67 73.22L349.5 73.74L356.5 74.32" fill="none" stroke="#1A1A1A" stroke-width="1.5"/>
+<path d="M256.5 74.5L356.5 74.5" fill="none" stroke="#1A1A1A"/>
+<path d="M256.5 74.5L256.5 77.5M306.5 74.5L306.5 77.5M356.5 74.5L356.5 77.5" fill="none" stroke="#1A1A1A"/>
+<text x="256.5" y="90.5" font-size="10" fill="#5F6368" font-family="ui-monospace, 'Cascadia Mono', Menlo, Consolas, monospace">.Gaussian(name,</text>
+<text x="256.5" y="103" font-size="10" fill="#5F6368" font-family="ui-monospace, 'Cascadia Mono', Menlo, Consolas, monospace">5, 1.5)</text>
+<text x="380.5" y="20" font-size="11" fill="#1A1A1A">GaussianProduct</text>
+<path d="M380.5 74.5L380.5 73.99L384 73.13L386.83 71.7L388.17 70.7L389.5 69.43L391.83 66.44L394 62.71L396.33 57.64L403.17 39.35L405.5 33.91L406.83 31.49L408 29.92L409.33 28.81L410.5 28.5L440.67 28.5L442.17 28.78L443.67 29.51L445 30.52L446.33 31.85L449.33 35.82L452.17 40.51L460.83 56.15L463.67 60.54L466.5 64.26L469.67 67.55L473 70.1L476.5 71.92L480.5 73.19L480.5 74.5Z" fill="#E9EBEE"/>
+<path d="M380.5 73.99L384 73.13L386.83 71.7L388.17 70.7L389.5 69.43L391.83 66.44L394 62.71L396.33 57.64L403.17 39.35L405.5 33.91L406.83 31.49L408 29.92L409.33 28.81L410.5 28.5L440.67 28.5L442.17 28.78L443.67 29.51L445 30.52L446.33 31.85L449.33 35.82L452.17 40.51L460.83 56.15L463.67 60.54L466.5 64.26L469.67 67.55L473 70.1L476.5 71.92L480.5 73.19" fill="none" stroke="#1A1A1A" stroke-width="1.5"/>
+<path d="M380.5 74.5L480.5 74.5" fill="none" stroke="#1A1A1A"/>
+<path d="M380.5 74.5L380.5 77.5M430.5 74.5L430.5 77.5M480.5 74.5L480.5 77.5" fill="none" stroke="#1A1A1A"/>
+<text x="380.5" y="90.5" font-size="10" fill="#5F6368" font-family="ui-monospace, 'Cascadia Mono', Menlo, Consolas, monospace">.GaussianProduct(</text>
+<text x="380.5" y="103" font-size="10" fill="#5F6368" font-family="ui-monospace, 'Cascadia Mono', Menlo, Consolas, monospace">name, 3, 1, 6, 1.5)</text>
+<text x="504.5" y="20" font-size="11" fill="#1A1A1A">Bell</text>
+<path d="M504.5 74.5L504.5 74.31L513 73.93L518.67 73.15L520.83 72.56L522.83 71.75L524.5 70.79L526 69.59L527.5 67.98L528.83 66.09L530.17 63.66L531.33 61.03L533.5 54.84L538.33 38.53L539.83 34.69L541.33 31.96L542.17 30.9L543.17 29.97L544.17 29.36L545.33 28.92L548.17 28.55L554.5 28.5L560.83 28.55L563.67 28.92L564.83 29.36L565.83 29.97L566.83 30.9L567.67 31.96L569.17 34.69L570.67 38.53L575.5 54.84L577.67 61.03L578.83 63.66L580.17 66.09L581.5 67.98L583 69.59L584.5 70.79L586.17 71.75L588.17 72.56L590.33 73.15L596 73.93L604.5 74.31L604.5 74.5Z" fill="#E9EBEE"/>
+<path d="M504.5 74.31L513 73.93L518.67 73.15L520.83 72.56L522.83 71.75L524.5 70.79L526 69.59L527.5 67.98L528.83 66.09L530.17 63.66L531.33 61.03L533.5 54.84L538.33 38.53L539.83 34.69L541.33 31.96L542.17 30.9L543.17 29.97L544.17 29.36L545.33 28.92L548.17 28.55L554.5 28.5L560.83 28.55L563.67 28.92L564.83 29.36L565.83 29.97L566.83 30.9L567.67 31.96L569.17 34.69L570.67 38.53L575.5 54.84L577.67 61.03L578.83 63.66L580.17 66.09L581.5 67.98L583 69.59L584.5 70.79L586.17 71.75L588.17 72.56L590.33 73.15L596 73.93L604.5 74.31" fill="none" stroke="#1A1A1A" stroke-width="1.5"/>
+<path d="M504.5 74.5L604.5 74.5" fill="none" stroke="#1A1A1A"/>
+<path d="M504.5 74.5L504.5 77.5M554.5 74.5L554.5 77.5M604.5 74.5L604.5 77.5" fill="none" stroke="#1A1A1A"/>
+<text x="504.5" y="90.5" font-size="10" fill="#5F6368" font-family="ui-monospace, 'Cascadia Mono', Menlo, Consolas, monospace">.Bell(name,</text>
+<text x="504.5" y="103" font-size="10" fill="#5F6368" font-family="ui-monospace, 'Cascadia Mono', Menlo, Consolas, monospace">5, 2, 3)</text>
+<text x="628.5" y="20" font-size="11" fill="#1A1A1A">Sigmoid</text>
+<path d="M628.5 74.5L628.5 74.5L647.33 74.41L655.83 74.01L659.17 73.56L661.83 72.92L664.17 72.02L666.33 70.79L668.17 69.33L669.83 67.59L671.5 65.4L673 63.01L675.83 57.49L682 43.76L683.67 40.57L685.33 37.85L687 35.61L688.83 33.67L690.83 32.1L693 30.9L695 30.14L697.33 29.54L703 28.84L711.17 28.57L728.5 28.5L728.5 74.5Z" fill="#E9EBEE"/>
+<path d="M628.5 74.5L647.33 74.41L655.83 74.01L659.17 73.56L661.83 72.92L664.17 72.02L666.33 70.79L668.17 69.33L669.83 67.59L671.5 65.4L673 63.01L675.83 57.49L682 43.76L683.67 40.57L685.33 37.85L687 35.61L688.83 33.67L690.83 32.1L693 30.9L695 30.14L697.33 29.54L703 28.84L711.17 28.57L728.5 28.5" fill="none" stroke="#1A1A1A" stroke-width="1.5"/>
+<path d="M628.5 74.5L728.5 74.5" fill="none" stroke="#1A1A1A"/>
+<path d="M628.5 74.5L628.5 77.5M678.5 74.5L678.5 77.5M728.5 74.5L728.5 77.5" fill="none" stroke="#1A1A1A"/>
+<text x="628.5" y="90.5" font-size="10" fill="#5F6368" font-family="ui-monospace, 'Cascadia Mono', Menlo, Consolas, monospace">.Sigmoid(name,</text>
+<text x="628.5" y="103" font-size="10" fill="#5F6368" font-family="ui-monospace, 'Cascadia Mono', Menlo, Consolas, monospace">5, 2)</text>
+<text x="8.5" y="132" font-size="11" fill="#1A1A1A">SigmoidDifference</text>
+<path d="M8.5 186.5L8.5 186.39L13.5 185.99L15.33 185.63L17 185.08L18.33 184.42L19.67 183.46L20.83 182.31L22 180.77L23.83 177.4L25.5 173.2L30.5 156.8L32.33 151.57L34.17 147.61L36.17 144.7L38.33 142.8L39.67 142.08L41 141.58L44.5 140.93L49.33 140.72L56.33 141.05L59.17 141.45L61.5 141.99L63.67 142.75L65.5 143.68L67.17 144.82L68.83 146.31L71.5 149.6L74 153.8L76.17 158.23L81.5 170.2L84.17 175.3L87 179.39L88.5 181.02L90 182.31L91.5 183.32L93.17 184.18L96.83 185.35L101.67 186.06L108.5 186.39L108.5 186.5Z" fill="#E9EBEE"/>
+<path d="M8.5 186.39L13.5 185.99L15.33 185.63L17 185.08L18.33 184.42L19.67 183.46L20.83 182.31L22 180.77L23.83 177.4L25.5 173.2L30.5 156.8L32.33 151.57L34.17 147.61L36.17 144.7L38.33 142.8L39.67 142.08L41 141.58L44.5 140.93L49.33 140.72L56.33 141.05L59.17 141.45L61.5 141.99L63.67 142.75L65.5 143.68L67.17 144.82L68.83 146.31L71.5 149.6L74 153.8L76.17 158.23L81.5 170.2L84.17 175.3L87 179.39L88.5 181.02L90 182.31L91.5 183.32L93.17 184.18L96.83 185.35L101.67 186.06L108.5 186.39" fill="none" stroke="#1A1A1A" stroke-width="1.5"/>
+<path d="M8.5 186.5L108.5 186.5" fill="none" stroke="#1A1A1A"/>
+<path d="M8.5 186.5L8.5 189.5M58.5 186.5L58.5 189.5M108.5 186.5L108.5 189.5" fill="none" stroke="#1A1A1A"/>
+<text x="8.5" y="202.5" font-size="10" fill="#5F6368" font-family="ui-monospace, 'Cascadia Mono', Menlo, Consolas, monospace">.SigmoidDifference(</text>
+<text x="8.5" y="215" font-size="10" fill="#5F6368" font-family="ui-monospace, 'Cascadia Mono', Menlo, Consolas, monospace">name, 2, 3, 2, 7)</text>
+<text x="132.5" y="132" font-size="11" fill="#1A1A1A">SigmoidProduct</text>
+<path d="M132.5 186.5L132.5 186.39L137.5 185.99L139.33 185.63L141 185.08L142.33 184.42L143.67 183.46L144.83 182.31L146 180.77L147.83 177.4L149.5 173.2L154.5 156.8L156.33 151.57L158.17 147.61L160.17 144.7L162.33 142.8L163.67 142.08L165 141.58L168.5 140.93L173.33 140.72L180.33 141.05L183.17 141.45L185.5 141.99L187.67 142.75L189.5 143.68L191.17 144.82L192.83 146.31L195.5 149.6L198 153.8L200.17 158.23L205.5 170.2L208.17 175.3L211 179.39L212.5 181.02L214 182.31L215.5 183.32L217.17 184.18L220.83 185.35L225.67 186.06L232.5 186.39L232.5 186.5Z" fill="#E9EBEE"/>
+<path d="M132.5 186.39L137.5 185.99L139.33 185.63L141 185.08L142.33 184.42L143.67 183.46L144.83 182.31L146 180.77L147.83 177.4L149.5 173.2L154.5 156.8L156.33 151.57L158.17 147.61L160.17 144.7L162.33 142.8L163.67 142.08L165 141.58L168.5 140.93L173.33 140.72L180.33 141.05L183.17 141.45L185.5 141.99L187.67 142.75L189.5 143.68L191.17 144.82L192.83 146.31L195.5 149.6L198 153.8L200.17 158.23L205.5 170.2L208.17 175.3L211 179.39L212.5 181.02L214 182.31L215.5 183.32L217.17 184.18L220.83 185.35L225.67 186.06L232.5 186.39" fill="none" stroke="#1A1A1A" stroke-width="1.5"/>
+<path d="M132.5 186.5L232.5 186.5" fill="none" stroke="#1A1A1A"/>
+<path d="M132.5 186.5L132.5 189.5M182.5 186.5L182.5 189.5M232.5 186.5L232.5 189.5" fill="none" stroke="#1A1A1A"/>
+<text x="132.5" y="202.5" font-size="10" fill="#5F6368" font-family="ui-monospace, 'Cascadia Mono', Menlo, Consolas, monospace">.SigmoidProduct(</text>
+<text x="132.5" y="215" font-size="10" fill="#5F6368" font-family="ui-monospace, 'Cascadia Mono', Menlo, Consolas, monospace">name, 2, 3, -2, 7)</text>
+<text x="256.5" y="132" font-size="11" fill="#1A1A1A">ZShape</text>
+<path d="M256.5 186.5L256.5 140.5L276.67 140.5L278.83 140.64L281.17 141.06L283.67 141.81L286.17 142.89L288.67 144.28L291.17 146L293.83 148.18L296.5 150.72L299 153.44L303.33 158.9L310.83 169.66L313.5 172.98L316.33 176.11L319 178.67L321.83 181L324.67 182.92L327.5 184.43L331.33 185.82L335.17 186.45L356.5 186.5L356.5 186.5Z" fill="#E9EBEE"/>
+<path d="M256.5 140.5L278.5 140.6L280.83 140.98L283.17 141.64L285.5 142.57L287.67 143.69L290.33 145.39L293 147.46L295.67 149.89L298.33 152.68L303 158.45L308.83 166.94L312 171.16L315.67 175.41L319.33 178.97L323.67 182.29L325.83 183.59L328 184.65L330.17 185.47L332.17 186.02L334.33 186.38L336.5 186.5" fill="none" stroke="#1A1A1A" stroke-width="1.5"/>
+<path d="M256.5 186.5L356.5 186.5" fill="none" stroke="#1A1A1A"/>
+<path d="M256.5 186.5L256.5 189.5M306.5 186.5L306.5 189.5M356.5 186.5L356.5 189.5" fill="none" stroke="#1A1A1A"/>
+<text x="256.5" y="202.5" font-size="10" fill="#5F6368" font-family="ui-monospace, 'Cascadia Mono', Menlo, Consolas, monospace">.ZShape(name,</text>
+<text x="256.5" y="215" font-size="10" fill="#5F6368" font-family="ui-monospace, 'Cascadia Mono', Menlo, Consolas, monospace">2, 8)</text>
+<text x="380.5" y="132" font-size="11" fill="#1A1A1A">SShape</text>
+<path d="M380.5 186.5L380.5 186.5L400.67 186.5L402.83 186.36L405.17 185.94L407.67 185.19L410.17 184.11L412.67 182.72L415.17 181L417.83 178.82L420.5 176.28L423 173.56L427.33 168.1L434.83 157.34L437.5 154.02L440.33 150.89L443 148.33L445.83 146L448.67 144.08L451.5 142.57L455.33 141.18L459.17 140.55L480.5 140.5L480.5 186.5Z" fill="#E9EBEE"/>
+<path d="M400.5 186.5L402.67 186.38L404.83 186.02L407 185.42L409.17 184.58L411.33 183.5L413.5 182.18L417.67 178.97L421.33 175.41L425 171.16L428.17 166.94L434 158.45L438.67 152.68L441.33 149.89L444 147.46L446.67 145.39L449.33 143.69L451.5 142.57L453.83 141.64L456.17 140.98L458.5 140.6L480.5 140.5" fill="none" stroke="#1A1A1A" stroke-width="1.5"/>
+<path d="M380.5 186.5L480.5 186.5" fill="none" stroke="#1A1A1A"/>
+<path d="M380.5 186.5L380.5 189.5M430.5 186.5L430.5 189.5M480.5 186.5L480.5 189.5" fill="none" stroke="#1A1A1A"/>
+<text x="380.5" y="202.5" font-size="10" fill="#5F6368" font-family="ui-monospace, 'Cascadia Mono', Menlo, Consolas, monospace">.SShape(name,</text>
+<text x="380.5" y="215" font-size="10" fill="#5F6368" font-family="ui-monospace, 'Cascadia Mono', Menlo, Consolas, monospace">2, 8)</text>
+<text x="504.5" y="132" font-size="11" fill="#1A1A1A">PiShape</text>
+<path d="M504.5 186.5L504.5 186.5L515.17 186.43L516 186.17L517 185.58L518 184.7L519 183.52L520.17 181.77L521.33 179.63L523.5 174.58L525.5 168.69L529.33 155.71L530.83 151.56L532.33 148.06L534.17 144.69L536 142.3L537.67 140.99L538.67 140.6L539.5 140.5L569.67 140.5L570.83 140.76L571.83 141.3L573.33 142.66L574.67 144.43L576 146.72L577.5 149.92L580 156.73L583.5 168.69L585.33 174.13L587.67 179.63L589.83 183.29L590.83 184.52L591.83 185.45L592.83 186.09L593.83 186.43L604.5 186.5L604.5 186.5Z" fill="#E9EBEE"/>
+<path d="M514.5 186.5L515.33 186.4L516.33 186.01L518.17 184.52L520 182.05L521.83 178.58L523.33 175.01L524.83 170.78L528.33 158.86L529.83 154.26L531.5 149.92L533.17 146.4L534.67 143.94L536.33 141.98L538 140.83L539.5 140.5L569.67 140.5L571 140.83L572.33 141.68L573.67 143.06L575 144.95L576.33 147.37L577.83 150.72L580.17 157.25L584.5 171.78L586.17 176.28L587.67 179.63L589.5 182.82L591.17 184.86L592.83 186.09L594.5 186.5" fill="none" stroke="#1A1A1A" stroke-width="1.5"/>
+<path d="M504.5 186.5L604.5 186.5" fill="none" stroke="#1A1A1A"/>
+<path d="M504.5 186.5L504.5 189.5M554.5 186.5L554.5 189.5M604.5 186.5L604.5 189.5" fill="none" stroke="#1A1A1A"/>
+<text x="504.5" y="202.5" font-size="10" fill="#5F6368" font-family="ui-monospace, 'Cascadia Mono', Menlo, Consolas, monospace">.PiShape(name,</text>
+<text x="504.5" y="215" font-size="10" fill="#5F6368" font-family="ui-monospace, 'Cascadia Mono', Menlo, Consolas, monospace">1, 3.5, 6.5, 9)</text>
+<text x="628.5" y="132" font-size="11" fill="#1A1A1A">Ramp</text>
+<path d="M628.5 186.5L628.5 186.5L648.5 186.5L708.5 140.5L728.5 140.5L728.5 186.5Z" fill="#E9EBEE"/>
+<path d="M648.5 186.5L708.5 140.5L728.5 140.5" fill="none" stroke="#1A1A1A" stroke-width="1.5"/>
+<path d="M628.5 186.5L728.5 186.5" fill="none" stroke="#1A1A1A"/>
+<path d="M628.5 186.5L628.5 189.5M678.5 186.5L678.5 189.5M728.5 186.5L728.5 189.5" fill="none" stroke="#1A1A1A"/>
+<circle cx="648.5" cy="186.5" r="2.6" fill="#FFFFFF" stroke="#1A1A1A" stroke-width="1.2"/>
+<circle cx="708.5" cy="140.5" r="2.6" fill="#FFFFFF" stroke="#1A1A1A" stroke-width="1.2"/>
+<text x="628.5" y="202.5" font-size="10" fill="#5F6368" font-family="ui-monospace, 'Cascadia Mono', Menlo, Consolas, monospace">.Ramp(name,</text>
+<text x="628.5" y="215" font-size="10" fill="#5F6368" font-family="ui-monospace, 'Cascadia Mono', Menlo, Consolas, monospace">2, 8)</text>
+<text x="8.5" y="244" font-size="11" fill="#1A1A1A">Rectangle</text>
+<path d="M8.5 298.5L8.5 298.5L38.5 298.5L38.5 252.5L78.5 252.5L78.5 298.5L108.5 298.5L108.5 298.5Z" fill="#E9EBEE"/>
+<path d="M38.5 298.5L38.5 252.5L78.5 252.5L78.5 298.5" fill="none" stroke="#1A1A1A" stroke-width="1.5"/>
+<path d="M8.5 298.5L108.5 298.5" fill="none" stroke="#1A1A1A"/>
+<path d="M8.5 298.5L8.5 301.5M58.5 298.5L58.5 301.5M108.5 298.5L108.5 301.5" fill="none" stroke="#1A1A1A"/>
+<circle cx="38.5" cy="298.5" r="2.6" fill="#FFFFFF" stroke="#1A1A1A" stroke-width="1.2"/>
+<circle cx="38.5" cy="252.5" r="2.6" fill="#FFFFFF" stroke="#1A1A1A" stroke-width="1.2"/>
+<circle cx="78.5" cy="252.5" r="2.6" fill="#FFFFFF" stroke="#1A1A1A" stroke-width="1.2"/>
+<circle cx="78.5" cy="298.5" r="2.6" fill="#FFFFFF" stroke="#1A1A1A" stroke-width="1.2"/>
+<text x="8.5" y="314.5" font-size="10" fill="#5F6368" font-family="ui-monospace, 'Cascadia Mono', Menlo, Consolas, monospace">.Rectangle(name,</text>
+<text x="8.5" y="327" font-size="10" fill="#5F6368" font-family="ui-monospace, 'Cascadia Mono', Menlo, Consolas, monospace">3, 7)</text>
+<text x="132.5" y="244" font-size="11" fill="#1A1A1A">Cosine</text>
+<path d="M132.5 298.5L132.5 298.5L152.83 298.49L154.5 298L156.17 296.83L157.5 295.42L158.83 293.62L161.83 288.36L164.67 282.22L171.5 266.15L173.33 262.31L175.17 258.96L177.17 255.99L179 254.03L180.83 252.85L182.5 252.5L184.17 252.85L186 254.03L187.83 255.99L189.83 258.96L191.67 262.31L193.5 266.15L200.33 282.22L203.17 288.36L206.17 293.62L207.5 295.42L208.83 296.83L210.5 298L212.17 298.49L232.5 298.5L232.5 298.5Z" fill="#E9EBEE"/>
+<path d="M152.5 298.5L154.17 298.15L155.83 297.11L157.5 295.42L159.17 293.12L161 289.97L163 285.94L171.17 266.88L173.17 262.64L174.83 259.52L176.83 256.43L178.83 254.17L180.67 252.92L181.67 252.59L182.5 252.5L183.33 252.59L184.33 252.92L186.17 254.17L188.17 256.43L190.17 259.52L191.83 262.64L193.83 266.88L202 285.94L204 289.97L205.83 293.12L207.5 295.42L209.17 297.11L210.83 298.15L212.5 298.5" fill="none" stroke="#1A1A1A" stroke-width="1.5"/>
+<path d="M132.5 298.5L232.5 298.5" fill="none" stroke="#1A1A1A"/>
+<path d="M132.5 298.5L132.5 301.5M182.5 298.5L182.5 301.5M232.5 298.5L232.5 301.5" fill="none" stroke="#1A1A1A"/>
+<text x="132.5" y="314.5" font-size="10" fill="#5F6368" font-family="ui-monospace, 'Cascadia Mono', Menlo, Consolas, monospace">.Cosine(name,</text>
+<text x="132.5" y="327" font-size="10" fill="#5F6368" font-family="ui-monospace, 'Cascadia Mono', Menlo, Consolas, monospace">5, 6)</text>
+<text x="256.5" y="244" font-size="11" fill="#1A1A1A">Concave</text>
+<path d="M256.5 298.5L256.5 283.17L271.83 280.92L285.33 278.32L297 275.36L302.33 273.69L307.17 271.96L311.67 270.12L316 268.09L320 265.93L323.83 263.56L327.33 261.08L330.67 258.35L333.67 255.54L336.5 252.5L356.5 252.5L356.5 298.5Z" fill="#E9EBEE"/>
+<path d="M256.5 283.17L271.83 280.92L285.33 278.32L297 275.36L302.33 273.69L307.17 271.96L311.67 270.12L316 268.09L320 265.93L323.83 263.56L327.33 261.08L330.67 258.35L333.67 255.54L336.5 252.5L356.5 252.5" fill="none" stroke="#1A1A1A" stroke-width="1.5"/>
+<path d="M256.5 298.5L356.5 298.5" fill="none" stroke="#1A1A1A"/>
+<path d="M256.5 298.5L256.5 301.5M306.5 298.5L306.5 301.5M356.5 298.5L356.5 301.5" fill="none" stroke="#1A1A1A"/>
+<text x="256.5" y="314.5" font-size="10" fill="#5F6368" font-family="ui-monospace, 'Cascadia Mono', Menlo, Consolas, monospace">.Concave(name,</text>
+<text x="256.5" y="327" font-size="10" fill="#5F6368" font-family="ui-monospace, 'Cascadia Mono', Menlo, Consolas, monospace">4, 8)</text>
+<text x="380.5" y="244" font-size="11" fill="#1A1A1A">Spike</text>
+<path d="M380.5 298.5L380.5 298.5L403 298.45L411.17 298.13L414.17 297.72L416.67 297.05L418.67 296.11L420.33 294.88L422.17 292.77L423.83 289.81L425.17 286.37L426.5 281.58L427.67 275.85L428.67 269.41L429.67 261.15L430.5 252.5L431.33 261.15L432.33 269.41L433.33 275.85L434.5 281.58L435.83 286.37L437.17 289.81L438.83 292.77L440.67 294.88L442.33 296.11L444.33 297.05L446.83 297.72L449.83 298.13L458 298.45L480.5 298.5L480.5 298.5Z" fill="#E9EBEE"/>
+<path d="M380.5 298.5L403 298.45L411.17 298.13L414.17 297.72L416.67 297.05L418.67 296.11L420.33 294.88L422.17 292.77L423.83 289.81L425.17 286.37L426.5 281.58L427.67 275.85L428.67 269.41L429.67 261.15L430.5 252.5L431.33 261.15L432.33 269.41L433.33 275.85L434.5 281.58L435.83 286.37L437.17 289.81L438.83 292.77L440.67 294.88L442.33 296.11L444.33 297.05L446.83 297.72L449.83 298.13L458 298.45L480.5 298.5" fill="none" stroke="#1A1A1A" stroke-width="1.5"/>
+<path d="M380.5 298.5L480.5 298.5" fill="none" stroke="#1A1A1A"/>
+<path d="M380.5 298.5L380.5 301.5M430.5 298.5L430.5 301.5M480.5 298.5L480.5 301.5" fill="none" stroke="#1A1A1A"/>
+<text x="380.5" y="314.5" font-size="10" fill="#5F6368" font-family="ui-monospace, 'Cascadia Mono', Menlo, Consolas, monospace">.Spike(name,</text>
+<text x="380.5" y="327" font-size="10" fill="#5F6368" font-family="ui-monospace, 'Cascadia Mono', Menlo, Consolas, monospace">5, 4)</text>
+<text x="504.5" y="244" font-size="11" fill="#1A1A1A">Binary</text>
+<path d="M504.5 298.5L504.5 298.5L554.5 298.5L554.5 252.5L604.5 252.5L604.5 298.5Z" fill="#E9EBEE"/>
+<path d="M554.5 298.5L554.5 252.5L604.5 252.5" fill="none" stroke="#1A1A1A" stroke-width="1.5"/>
+<path d="M504.5 298.5L604.5 298.5" fill="none" stroke="#1A1A1A"/>
+<path d="M504.5 298.5L504.5 301.5M554.5 298.5L554.5 301.5M604.5 298.5L604.5 301.5" fill="none" stroke="#1A1A1A"/>
+<circle cx="554.5" cy="298.5" r="2.6" fill="#FFFFFF" stroke="#1A1A1A" stroke-width="1.2"/>
+<circle cx="554.5" cy="252.5" r="2.6" fill="#FFFFFF" stroke="#1A1A1A" stroke-width="1.2"/>
+<text x="504.5" y="314.5" font-size="10" fill="#5F6368" font-family="ui-monospace, 'Cascadia Mono', Menlo, Consolas, monospace">.Binary(name,</text>
+<text x="504.5" y="327" font-size="10" fill="#5F6368" font-family="ui-monospace, 'Cascadia Mono', Menlo, Consolas, monospace">5, 10)</text>
+<text x="628.5" y="244" font-size="11" fill="#1A1A1A">Discrete</text>
+<path d="M628.5 298.5L628.5 298.5L638.5 298.5L658.5 252.5L688.5 280.1L718.5 298.5L728.5 298.5L728.5 298.5Z" fill="#E9EBEE"/>
+<path d="M638.5 298.5L658.5 252.5L688.5 280.1L718.5 298.5" fill="none" stroke="#1A1A1A" stroke-width="1.5"/>
+<path d="M628.5 298.5L728.5 298.5" fill="none" stroke="#1A1A1A"/>
+<path d="M628.5 298.5L628.5 301.5M678.5 298.5L678.5 301.5M728.5 298.5L728.5 301.5" fill="none" stroke="#1A1A1A"/>
+<circle cx="638.5" cy="298.5" r="2.6" fill="#FFFFFF" stroke="#1A1A1A" stroke-width="1.2"/>
+<circle cx="658.5" cy="252.5" r="2.6" fill="#FFFFFF" stroke="#1A1A1A" stroke-width="1.2"/>
+<circle cx="688.5" cy="280.1" r="2.6" fill="#FFFFFF" stroke="#1A1A1A" stroke-width="1.2"/>
+<circle cx="718.5" cy="298.5" r="2.6" fill="#FFFFFF" stroke="#1A1A1A" stroke-width="1.2"/>
+<text x="628.5" y="314.5" font-size="10" fill="#5F6368" font-family="ui-monospace, 'Cascadia Mono', Menlo, Consolas, monospace">.Discrete(name,</text>
+<text x="628.5" y="327" font-size="10" fill="#5F6368" font-family="ui-monospace, 'Cascadia Mono', Menlo, Consolas, monospace">(1, 0), (3, 1),</text>
+<text x="628.5" y="339.5" font-size="10" fill="#5F6368" font-family="ui-monospace, 'Cascadia Mono', Menlo, Consolas, monospace">(6, 0.4), (9, 0))</text>
+</svg>

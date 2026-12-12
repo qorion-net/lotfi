@@ -1,0 +1,38 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <OutputType>Exe</OutputType>
+    <TargetFramework>net10.0</TargetFramework>
+    <RootNamespace>Lotfi.Benchmarks</RootNamespace>
+    <!-- Benchmark code does not need the XML-doc/analyzer ceremony of the shipped library. -->
+    <GenerateDocumentationFile>false</GenerateDocumentationFile>
+    <NoWarn>$(NoWarn);CS1591;CA1707;CA1822;CA1861;CA1812</NoWarn>
+    <IsPackable>false</IsPackable>
+    <ServerGarbageCollector>false</ServerGarbageCollector>
+    <ConcurrentGarbageCollection>false</ConcurrentGarbageCollection>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <PackageReference Include="BenchmarkDotNet" />
+    <ProjectReference Include="..\..\src\Lotfi\Lotfi.csproj" />
+  </ItemGroup>
+
+  <!--
+    Opt-in comparison with third-party libraries:  dotnet run -c Release -p:LotfiComparison=true, then pass the filter *Comparison* to the program
+    The packages are only restored (and Comparison/*.cs only compiled) when the property is set, so the default build
+    never touches them.
+  -->
+  <ItemGroup Condition="'$(LotfiComparison)' != 'true'">
+    <Compile Remove="Comparison\**" />
+  </ItemGroup>
+  <PropertyGroup Condition="'$(LotfiComparison)' == 'true'">
+    <DefineConstants>$(DefineConstants);LOTFI_COMPARISON</DefineConstants>
+  </PropertyGroup>
+  <ItemGroup Condition="'$(LotfiComparison)' == 'true'">
+    <PackageReference Include="Accord.Fuzzy" />
+    <PackageReference Include="Imagibee.Fuzzy" />
+    <!-- FLS targets .NET Framework 4.5 only (NU1701); it is pure managed code and loads on modern .NET. -->
+    <PackageReference Include="FLS" NoWarn="NU1701" />
+  </ItemGroup>
+
+</Project>

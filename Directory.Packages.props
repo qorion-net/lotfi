@@ -1,0 +1,26 @@
+<Project>
+
+  <PropertyGroup>
+    <ManagePackageVersionsCentrally>true</ManagePackageVersionsCentrally>
+  </PropertyGroup>
+
+  <!--
+    Test-only packages. The core library (src/Lotfi) has no package references.
+    xunit.v3 stays on 3.x: 4.x requires Microsoft.Testing.Platform v2, which drops the VSTest mode of
+    `dotnet test` on the .NET 10 SDK.
+  -->
+  <ItemGroup>
+    <PackageVersion Include="Microsoft.NET.Test.Sdk" Version="18.13.0" />
+    <PackageVersion Include="xunit.v3" Version="3.2.2" />
+    <PackageVersion Include="xunit.runner.visualstudio" Version="3.1.5" />
+  </ItemGroup>
+
+  <!-- Benchmarks only (Accord.Fuzzy, FLS and Imagibee.Fuzzy are restored only with -p:LotfiComparison=true). -->
+  <ItemGroup>
+    <PackageVersion Include="BenchmarkDotNet" Version="0.15.8" />
+    <PackageVersion Include="Accord.Fuzzy" Version="3.8.0" />
+    <PackageVersion Include="FLS" Version="1.1.6" />
+    <PackageVersion Include="Imagibee.Fuzzy" Version="5.1.1" />
+  </ItemGroup>
+
+</Project>

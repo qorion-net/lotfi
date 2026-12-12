@@ -1,0 +1,77 @@
+# NPC combat brain: three inputs, three outputs, each output with its own aggregation and defuzzifier.
+Engine: npc_brain
+description: Attack / flee / shout decisions; hedges, weights, parentheses, multiple consequents.
+InputVariable: distance
+  description: distance to the player in metres
+  enabled: true
+  range: 0.000 50.000
+  lock-range: false
+  term: near Trapezoid 0.000 0.000 5.000 15.000
+  term: medium Triangle 8.000 20.000 32.000
+  term: far Trapezoid 25.000 40.000 50.000 50.000
+InputVariable: health
+  description: own health in percent
+  enabled: true
+  range: 0.000 100.000
+  lock-range: false
+  term: critical Trapezoid 0.000 0.000 15.000 35.000
+  term: wounded Triangle 20.000 45.000 70.000
+  term: healthy Trapezoid 55.000 80.000 100.000 100.000
+InputVariable: ammo
+  description: magazines left
+  enabled: true
+  range: 0.000 30.000
+  lock-range: false
+  term: empty Ramp 6.000 0.000
+  term: plenty Ramp 8.000 24.000
+OutputVariable: attack
+  description: aggression 0..1
+  enabled: true
+  range: 0.000 1.000
+  lock-range: false
+  aggregation: Maximum
+  defuzzifier: Centroid 400
+  default: 0.000
+  lock-previous: false
+  term: hold Triangle 0.000 0.150 0.400
+  term: skirmish Triangle 0.300 0.550 0.800
+  term: assault Trapezoid 0.650 0.850 1.000 1.000
+OutputVariable: flee
+  description: urge to run away 0..1
+  enabled: true
+  range: 0.000 1.000
+  lock-range: false
+  aggregation: BoundedSum
+  defuzzifier: Bisector 300
+  default: nan
+  lock-previous: false
+  term: calm Triangle 0.000 0.100 0.350
+  term: nervous Triangle 0.250 0.500 0.750
+  term: panic Triangle 0.600 0.900 1.000
+OutputVariable: shout
+  description: shout loudness 0..1
+  enabled: true
+  range: 0.000 1.000
+  lock-range: true
+  aggregation: Maximum
+  defuzzifier: LargestOfMaximum 200
+  default: 0.000
+  lock-previous: false
+  term: whisper Rectangle 0.000 0.300
+  term: speak Rectangle 0.300 0.700
+  term: yell Rectangle 0.700 1.000
+RuleBlock: brain
+  description:
+  enabled: true
+  conjunction: Minimum
+  disjunction: Maximum
+  implication: Minimum
+  activation: General
+  rule: if distance is near and health is healthy and ammo is plenty then attack is assault and shout is yell
+  rule: if distance is medium and (health is healthy or health is wounded) then attack is skirmish
+  rule: if distance is far and ammo is not empty then attack is hold with 0.8
+  rule: if health is very critical then flee is panic and shout is yell
+  rule: if health is wounded and ammo is empty then flee is nervous
+  rule: if distance is near and health is somewhat critical then flee is panic with 0.9
+  rule: if distance is far and health is not critical then flee is calm and shout is whisper
+  rule: if distance is medium and ammo is empty then flee is nervous and shout is speak

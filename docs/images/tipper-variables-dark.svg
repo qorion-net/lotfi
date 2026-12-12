@@ -1,0 +1,65 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="760" height="214" viewBox="0 0 760 214" role="img" aria-labelledby="t d" font-family="Helvetica, Arial, 'Liberation Sans', sans-serif" stroke-linejoin="round">
+<title id="t">The tipper's linguistic variables</title>
+<desc id="d">Three panels: service (Gaussian terms poor, good, excellent on 0 to 10), food (trapezoid terms rancid and delicious on 0 to 10) and tip (triangular terms cheap, average, generous on 0 to 30), membership from 0 to 1.</desc>
+<text x="12" y="24" font-size="14" fill="#D8DCE1" font-weight="700">a</text>
+<path d="M58.5 164.5L58.5 46.5L60.17 46.68L62.17 47.38L63.83 48.35L65.83 49.97L67.83 52.07L69.83 54.63L71.83 57.6L73.83 60.95L77.17 67.27L81.17 75.8L93.83 105.53L99.17 117.42L104.5 128.08L109.5 136.68L114.17 143.4L118.83 148.88L121.17 151.18L123.83 153.48L126.17 155.23L128.83 156.94L131.5 158.39L134.5 159.73L137.5 160.82L140.83 161.77L144.5 162.56L148.17 163.14L157.17 163.97L166.17 164.31L178.5 164.46L258.5 164.5L258.5 164.5Z" fill="#182A3A"/>
+<path d="M58.5 164.5L58.5 164.04L66.17 163.47L72.5 162.56L78.17 161.23L83.17 159.46L87.83 157.14L92.17 154.26L96.5 150.55L100.5 146.29L104.17 141.61L107.83 136.15L111.5 129.91L115.17 122.93L121.83 108.59L136.5 74.32L140.5 65.94L143.83 59.79L145.83 56.56L147.83 53.73L149.83 51.32L151.5 49.67L153.5 48.13L155.17 47.23L156.83 46.68L158.5 46.5L160.17 46.68L161.83 47.23L163.5 48.13L165.5 49.67L167.17 51.32L169.17 53.73L171.17 56.56L173.17 59.79L176.5 65.94L180.5 74.32L195.17 108.59L201.83 122.93L205.5 129.91L209.17 136.15L212.83 141.61L216.5 146.29L220.5 150.55L224.83 154.26L229.17 157.14L233.83 159.46L238.83 161.23L244.5 162.56L250.83 163.47L258.5 164.04L258.5 164.5Z" fill="#34221E"/>
+<path d="M58.5 164.5L58.5 164.5L138.5 164.46L150.83 164.31L159.83 163.97L168.83 163.14L172.5 162.56L176.17 161.77L179.5 160.82L182.5 159.73L185.5 158.39L188.17 156.94L190.83 155.23L193.17 153.48L195.83 151.18L198.17 148.88L202.83 143.4L207.5 136.68L212.5 128.08L217.83 117.42L223.17 105.53L235.83 75.8L239.83 67.27L243.17 60.95L245.17 57.6L247.17 54.63L249.17 52.07L251.17 49.97L253.17 48.35L254.83 47.38L256.83 46.68L258.5 46.5L258.5 164.5Z" fill="#102D2C"/>
+<path d="M58.5 46.5L60.17 46.68L62.17 47.38L63.83 48.35L65.83 49.97L67.83 52.07L69.83 54.63L71.83 57.6L73.83 60.95L77.17 67.27L81.17 75.8L93.83 105.53L99.17 117.42L104.5 128.08L109.5 136.68L114.17 143.4L118.83 148.88L121.17 151.18L123.83 153.48L126.17 155.23L128.83 156.94L131.5 158.39L134.5 159.73L137.5 160.82L140.83 161.77L144.5 162.56L148.17 163.14L157.17 163.97L166.17 164.31L178.5 164.46L258.5 164.5" fill="none" stroke="#4A9EDB" stroke-width="1.5"/>
+<path d="M58.5 164.04L66.17 163.47L72.5 162.56L78.17 161.23L83.17 159.46L87.83 157.14L92.17 154.26L96.5 150.55L100.5 146.29L104.17 141.61L107.83 136.15L111.5 129.91L115.17 122.93L121.83 108.59L136.5 74.32L140.5 65.94L143.83 59.79L145.83 56.56L147.83 53.73L149.83 51.32L151.5 49.67L153.5 48.13L155.17 47.23L156.83 46.68L158.5 46.5L160.17 46.68L161.83 47.23L163.5 48.13L165.5 49.67L167.17 51.32L169.17 53.73L171.17 56.56L173.17 59.79L176.5 65.94L180.5 74.32L195.17 108.59L201.83 122.93L205.5 129.91L209.17 136.15L212.83 141.61L216.5 146.29L220.5 150.55L224.83 154.26L229.17 157.14L233.83 159.46L238.83 161.23L244.5 162.56L250.83 163.47L258.5 164.04" fill="none" stroke="#E66F3D" stroke-width="1.5"/>
+<path d="M58.5 164.5L138.5 164.46L150.83 164.31L159.83 163.97L168.83 163.14L172.5 162.56L176.17 161.77L179.5 160.82L182.5 159.73L185.5 158.39L188.17 156.94L190.83 155.23L193.17 153.48L195.83 151.18L198.17 148.88L202.83 143.4L207.5 136.68L212.5 128.08L217.83 117.42L223.17 105.53L235.83 75.8L239.83 67.27L243.17 60.95L245.17 57.6L247.17 54.63L249.17 52.07L251.17 49.97L253.17 48.35L254.83 47.38L256.83 46.68L258.5 46.5" fill="none" stroke="#1FAE8C" stroke-width="1.5"/>
+<path d="M58.5 46.5L58.5 164.5L258.5 164.5" fill="none" stroke="#D8DCE1"/>
+<text x="58.5" y="180.5" font-size="11" fill="#8B949E" text-anchor="middle">0</text>
+<text x="158.5" y="180.5" font-size="11" fill="#8B949E" text-anchor="middle">5</text>
+<text x="258.5" y="180.5" font-size="11" fill="#8B949E" text-anchor="middle">10</text>
+<path d="M58.5 164.5L58.5 168.5M158.5 164.5L158.5 168.5M258.5 164.5L258.5 168.5" fill="none" stroke="#D8DCE1"/>
+<text x="50.5" y="168.5" font-size="11" fill="#8B949E" text-anchor="end">0</text>
+<text x="50.5" y="109.5" font-size="11" fill="#8B949E" text-anchor="end">0.5</text>
+<text x="50.5" y="50.5" font-size="11" fill="#8B949E" text-anchor="end">1</text>
+<path d="M58.5 164.5L54.5 164.5M58.5 105.5L54.5 105.5M58.5 46.5L54.5 46.5" fill="none" stroke="#D8DCE1"/>
+<text x="158.5" y="200.5" font-size="12" fill="#D8DCE1" text-anchor="middle">service</text>
+<text x="20.5" y="105.5" font-size="12" fill="#D8DCE1" text-anchor="middle" transform="rotate(-90 20.5 105.5)">membership</text>
+<path d="M58.5 35L68.5 35" fill="none" stroke="#4A9EDB" stroke-width="2"/>
+<text x="72.5" y="38.5" font-size="11" fill="#D8DCE1">poor</text>
+<path d="M138.9 35L148.9 35" fill="none" stroke="#E66F3D" stroke-width="2"/>
+<text x="152.9" y="38.5" font-size="11" fill="#D8DCE1">good</text>
+<path d="M199.79 35L209.79 35" fill="none" stroke="#1FAE8C" stroke-width="2"/>
+<text x="213.79" y="38.5" font-size="11" fill="#D8DCE1">excellent</text>
+<text x="280.5" y="24" font-size="14" fill="#D8DCE1" font-weight="700">b</text>
+<path d="M302.5 164.5L302.5 46.5L322.5 46.5L362.5 164.5L502.5 164.5L502.5 164.5Z" fill="#182A3A"/>
+<path d="M302.5 164.5L302.5 164.5L442.5 164.5L482.5 46.5L502.5 46.5L502.5 164.5Z" fill="#102D2C"/>
+<path d="M302.5 46.5L322.5 46.5L362.5 164.5" fill="none" stroke="#4A9EDB" stroke-width="1.5"/>
+<path d="M442.5 164.5L482.5 46.5L502.5 46.5" fill="none" stroke="#1FAE8C" stroke-width="1.5"/>
+<path d="M302.5 46.5L302.5 164.5L502.5 164.5" fill="none" stroke="#D8DCE1"/>
+<text x="302.5" y="180.5" font-size="11" fill="#8B949E" text-anchor="middle">0</text>
+<text x="402.5" y="180.5" font-size="11" fill="#8B949E" text-anchor="middle">5</text>
+<text x="502.5" y="180.5" font-size="11" fill="#8B949E" text-anchor="middle">10</text>
+<path d="M302.5 164.5L302.5 168.5M402.5 164.5L402.5 168.5M502.5 164.5L502.5 168.5" fill="none" stroke="#D8DCE1"/>
+<path d="M302.5 164.5L298.5 164.5M302.5 105.5L298.5 105.5M302.5 46.5L298.5 46.5" fill="none" stroke="#D8DCE1"/>
+<text x="402.5" y="200.5" font-size="12" fill="#D8DCE1" text-anchor="middle">food</text>
+<path d="M302.5 35L312.5 35" fill="none" stroke="#4A9EDB" stroke-width="2"/>
+<text x="316.5" y="38.5" font-size="11" fill="#D8DCE1">rancid</text>
+<path d="M444.43 35L454.43 35" fill="none" stroke="#1FAE8C" stroke-width="2"/>
+<text x="458.43" y="38.5" font-size="11" fill="#D8DCE1">delicious</text>
+<text x="524.5" y="24" font-size="14" fill="#D8DCE1" font-weight="700">c</text>
+<path d="M546.5 164.5L546.5 164.5L579.83 46.5L613.17 164.5L746.5 164.5L746.5 164.5Z" fill="#182A3A"/>
+<path d="M546.5 164.5L546.5 164.5L613.17 164.5L646.5 46.5L679.83 164.5L746.5 164.5L746.5 164.5Z" fill="#34221E"/>
+<path d="M546.5 164.5L546.5 164.5L679.83 164.5L713.17 46.5L746.5 164.5L746.5 164.5Z" fill="#102D2C"/>
+<path d="M546.5 164.5L579.83 46.5L613.17 164.5" fill="none" stroke="#4A9EDB" stroke-width="1.5"/>
+<path d="M613.17 164.5L646.5 46.5L679.83 164.5" fill="none" stroke="#E66F3D" stroke-width="1.5"/>
+<path d="M679.83 164.5L713.17 46.5L746.5 164.5" fill="none" stroke="#1FAE8C" stroke-width="1.5"/>
+<path d="M546.5 46.5L546.5 164.5L746.5 164.5" fill="none" stroke="#D8DCE1"/>
+<text x="546.5" y="180.5" font-size="11" fill="#8B949E" text-anchor="middle">0</text>
+<text x="613.17" y="180.5" font-size="11" fill="#8B949E" text-anchor="middle">10</text>
+<text x="679.83" y="180.5" font-size="11" fill="#8B949E" text-anchor="middle">20</text>
+<text x="746.5" y="180.5" font-size="11" fill="#8B949E" text-anchor="middle">30</text>
+<path d="M546.5 164.5L546.5 168.5M613.17 164.5L613.17 168.5M679.83 164.5L679.83 168.5M746.5 164.5L746.5 168.5" fill="none" stroke="#D8DCE1"/>
+<path d="M546.5 164.5L542.5 164.5M546.5 105.5L542.5 105.5M546.5 46.5L542.5 46.5" fill="none" stroke="#D8DCE1"/>
+<text x="646.5" y="200.5" font-size="12" fill="#D8DCE1" text-anchor="middle">tip (%)</text>
+<path d="M557.4 35L567.4 35" fill="none" stroke="#4A9EDB" stroke-width="2"/>
+<text x="571.4" y="38.5" font-size="11" fill="#D8DCE1">cheap</text>
+<path d="M619.03 35L629.03 35" fill="none" stroke="#E66F3D" stroke-width="2"/>
+<text x="633.03" y="38.5" font-size="11" fill="#D8DCE1">average</text>
+<path d="M682.55 35L692.55 35" fill="none" stroke="#1FAE8C" stroke-width="2"/>
+<text x="696.55" y="38.5" font-size="11" fill="#D8DCE1">generous</text>
+</svg>

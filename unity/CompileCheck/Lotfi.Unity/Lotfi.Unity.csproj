@@ -1,0 +1,11 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <!-- Mirrors Runtime/Lotfi.Unity.asmdef (references: precompiled Lotfi.dll). -->
+  <Import Project="..\UnityCompileCheck.props" />
+
+  <ItemGroup>
+    <Compile Include="$(UnityPackageRoot)Runtime\**\*.cs" />
+    <ProjectReference Include="$(LotfiProject)" />
+  </ItemGroup>
+
+</Project>

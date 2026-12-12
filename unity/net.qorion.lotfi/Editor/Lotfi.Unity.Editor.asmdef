@@ -1,0 +1,20 @@
+{
+    "name": "Lotfi.Unity.Editor",
+    "rootNamespace": "Lotfi.Unity.Editor",
+    "references": [
+        "Lotfi.Unity"
+    ],
+    "includePlatforms": [
+        "Editor"
+    ],
+    "excludePlatforms": [],
+    "allowUnsafeCode": false,
+    "overrideReferences": true,
+    "precompiledReferences": [
+        "Lotfi.dll"
+    ],
+    "autoReferenced": true,
+    "defineConstraints": [],
+    "versionDefines": [],
+    "noEngineReferences": false
+}

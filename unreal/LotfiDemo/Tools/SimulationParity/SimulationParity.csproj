@@ -1,0 +1,23 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <!--
+    Runs the Unity sample's simulation (unity/net.qorion.lotfi/Samples~/NpcBrain/Simulation, plain C#) with the Lotfi
+    .NET library and prints the records of the Unreal demo's self-check, so that run-tests.ps1 can compare the C++ port
+    with the original step by step. Build with an artifacts path outside the repository (run-tests.ps1 does).
+  -->
+  <PropertyGroup>
+    <OutputType>Exe</OutputType>
+    <TargetFramework>net10.0</TargetFramework>
+    <!-- The sample is Unity code (C# 9, no nullable annotations); the repository's analyzer settings do not apply to it. -->
+    <Nullable>disable</Nullable>
+    <TreatWarningsAsErrors>false</TreatWarningsAsErrors>
+    <AnalysisLevel>none</AnalysisLevel>
+    <NoWarn>$(NoWarn);CS8632</NoWarn>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\..\..\..\src\Lotfi\Lotfi.csproj" />
+    <Compile Include="..\..\..\..\unity\net.qorion.lotfi\Samples~\NpcBrain\Simulation\*.cs" LinkBase="Simulation" />
+  </ItemGroup>
+
+</Project>

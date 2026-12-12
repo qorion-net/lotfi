@@ -1,0 +1,35 @@
+Engine: tsukamoto_valve
+InputVariable: pressure
+  enabled: true
+  range: 0 10
+  lock-range: false
+  term: low ZShape 2 6
+  term: high SShape 4 8
+InputVariable: temperature
+  enabled: true
+  range: 0 100
+  lock-range: false
+  term: cool Trapezoid 0 0 20 40
+  term: hot Trapezoid 60 80 100 100
+OutputVariable: valve
+  enabled: true
+  range: 0 100
+  lock-range: false
+  aggregation: Maximum
+  defuzzifier: WeightedAverage
+  default: nan
+  lock-previous: false
+  term: shut ZShape 5 45
+  term: mid Ramp 20 80
+  term: open SShape 40 95
+  term: back Ramp 90 10
+RuleBlock: tsukamoto
+  enabled: true
+  conjunction: Minimum
+  disjunction: Maximum
+  implication: Minimum
+  activation: General
+  rule: if pressure is high and temperature is hot then valve is shut
+  rule: if pressure is low and temperature is cool then valve is open
+  rule: if pressure is high and temperature is cool then valve is mid
+  rule: if pressure is low or temperature is hot then valve is back with 0.8

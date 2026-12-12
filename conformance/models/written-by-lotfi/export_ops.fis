@@ -1,0 +1,61 @@
+[System]
+Name='climate'
+Type='mamdani'
+Version=2.0
+NumInputs=3
+NumOutputs=2
+NumRules=7
+AndMethod='prod'
+OrMethod='probor'
+ImpMethod='prod'
+AggMethod='sum'
+DefuzzMethod='bisector'
+
+[Input1]
+Name='room temperature'
+Range=[10 30]
+NumMFs=3
+MF1='too cold':'linzmf',[12 18]
+MF2='mild':'trimf',[15 20 25]
+MF3='warm':'trapmf',[22 26 30 30]
+
+[Input2]
+Name='humidity'
+Range=[0 100]
+NumMFs=3
+MF1='dry':'gaussmf',[12 20]
+MF2='normal':'gbellmf',[20 2.5 50]
+MF3='wet':'sigmf',[0.2 75]
+
+[Input3]
+Name='wind'
+Range=[0 20]
+NumMFs=3
+MF1='calm':'zmf',[2 8]
+MF2='breezy':'gauss2mf',[1.5 6 2.5 10]
+MF3='stormy':'smf',[10 18]
+
+[Output1]
+Name='heating'
+Range=[0 100]
+NumMFs=3
+MF1='none':'trapmf',[0 0 10 30]
+MF2='some':'trimf',[20 45 70]
+MF3='full':'linsmf',[60 100]
+
+[Output2]
+Name='air flow'
+Range=[0 1]
+NumMFs=3
+MF1='low':'pimf',[0 0.1 0.3 0.5]
+MF2='mid':'psigmf',[25 0.3 -25 0.7]
+MF3='high':'dsigmf',[30 0.6 30 0.95]
+
+[Rules]
+1 0 0, 3 0 (1) : 1
+2 2 0, 2 2 (1) : 1
+3 0 1, 1 3 (1) : 2
+-1 3 0, 0 3 (0.7) : 1
+0 1 -3, 2 0 (0.4) : 1
+0 0 2, 0 1 (1) : 1
+3 -1 3, 0 2 (1) : 1

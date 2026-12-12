@@ -1,0 +1,22 @@
+{
+    "name": "Lotfi.TestProject.Editor",
+    "rootNamespace": "Lotfi.TestProject.Editor",
+    "references": [
+        "Lotfi.Unity",
+        "Lotfi.Unity.ModelEditor",
+        "Lotfi.TestProject"
+    ],
+    "includePlatforms": [
+        "Editor"
+    ],
+    "excludePlatforms": [],
+    "allowUnsafeCode": false,
+    "overrideReferences": true,
+    "precompiledReferences": [
+        "Lotfi.dll"
+    ],
+    "autoReferenced": false,
+    "defineConstraints": [],
+    "versionDefines": [],
+    "noEngineReferences": false
+}

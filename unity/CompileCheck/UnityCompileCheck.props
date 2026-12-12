@@ -1,0 +1,43 @@
+<Project>
+
+  <!--
+    Shared settings of the Unity compile check. Each project under this folder compiles the C# files of one assembly
+    definition of the package (same assembly name, same direct references) the way Unity would: C# 9, netstandard2.1,
+    nullable annotations off, no transitive references, warnings as errors.
+
+    UnityProfile selects the Unity reference assemblies:
+      Editor (default)  Unity3D.SDK 2021.1.14.1: the monolithic UnityEngine.dll and UnityEditor.dll from
+                        Editor/Data/Managed, with UNITY_EDITOR and ENABLE_LEGACY_INPUT_MANAGER defined.
+      Player            UnityEngine.Modules 2021.3.33: the UnityEngine module assemblies without UnityEditor and without
+                        those defines, so runtime code that touches editor-only API fails to compile.
+  -->
+  <PropertyGroup>
+    <TargetFramework>netstandard2.1</TargetFramework>
+    <LangVersion>9.0</LangVersion>
+    <Nullable>disable</Nullable>
+    <ImplicitUsings>disable</ImplicitUsings>
+    <TreatWarningsAsErrors>true</TreatWarningsAsErrors>
+    <GenerateDocumentationFile>true</GenerateDocumentationFile>
+    <EnableDefaultItems>false</EnableDefaultItems>
+    <DisableTransitiveProjectReferences>true</DisableTransitiveProjectReferences>
+    <IsPackable>false</IsPackable>
+    <ManagePackageVersionsCentrally>false</ManagePackageVersionsCentrally>
+    <UnityProfile Condition="'$(UnityProfile)' == ''">Editor</UnityProfile>
+    <UnityPackageRoot>$(MSBuildThisFileDirectory)..\net.qorion.lotfi\</UnityPackageRoot>
+    <LotfiProject>$(MSBuildThisFileDirectory)..\..\src\Lotfi\Lotfi.csproj</LotfiProject>
+  </PropertyGroup>
+
+  <PropertyGroup Condition="'$(UnityProfile)' == 'Editor'">
+    <DefineConstants>$(DefineConstants);UNITY_EDITOR;ENABLE_LEGACY_INPUT_MANAGER</DefineConstants>
+  </PropertyGroup>
+
+  <ItemGroup Condition="'$(UsesUnityEngine)' != 'false' and '$(UnityProfile)' == 'Editor'">
+    <!-- The package keeps its DLLs directly in lib/, which NuGet treats as .NET Framework (NU1701); Unity compiles netstandard2.1 code against exactly these assemblies. -->
+    <PackageReference Include="Unity3D.SDK" Version="2021.1.14.1" PrivateAssets="all" NoWarn="NU1701" />
+  </ItemGroup>
+
+  <ItemGroup Condition="'$(UsesUnityEngine)' != 'false' and '$(UnityProfile)' == 'Player'">
+    <PackageReference Include="UnityEngine.Modules" Version="2021.3.33" PrivateAssets="all" />
+  </ItemGroup>
+
+</Project>

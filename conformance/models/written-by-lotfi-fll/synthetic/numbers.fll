@@ -1,0 +1,50 @@
+Engine: numbers
+InputVariable: x
+  enabled: true
+  range: -1E+305 1.5E+305
+  lock-range: false
+  # lotfi: out-of-range Throw
+  term: d Discrete -1.7976931348623157E+308 0 -1E+300 1 -1.2345678901234568E+20 0.5 -10000000000000000 1E-300 -1000000000000000 5E-324 -999999999999999.9 0.30000000000000004 -123456789012345.67 2.5E-05 -100000000000000 12345678.9 -0.1 1000000000000000 -0.0001 10000000000000000 -1E-05 0.001 -5E-324 7E-310 -0 0 0 1 5E-324 0.5 1.5E-323 1E-300 2.225073858507201E-308 5E-324 2.2250738585072014E-308 0.30000000000000004 1E-07 2.5E-05 1.0000000000000003E-05 12345678.9 0.0001 1000000000000000 0.00012345678901234567 10000000000000000 0.1 0.001 0.30000000000000004 7E-310 0.3333333333333333 0 0.6666666666666666 1 1 0.5 1.0000000000000002 1E-300 1.5 5E-324 100 0.30000000000000004 123456.789 2.5E-05 99999999999999.98 12345678.9 100000000000000 1000000000000000 123456789012345.6 10000000000000000 999999999999999.9 0.001 1000000000000000 7E-310 1234567890123456.8 0 9007199254740992 1 10000000000000000 0.5 1E+21 1E-300 1.2345678901234567E+300 5E-324 1.7976931348623157E+308 0.30000000000000004 0.75
+InputVariable: z
+  enabled: true
+  range: -0 5E-324
+  lock-range: false
+  term: g Gaussian 1E-05 2.5E-07 0.999999999999
+OutputVariable: y
+  enabled: true
+  range: -1E-320 1E+21
+  lock-range: true
+  aggregation: Maximum
+  defuzzifier: Centroid 777
+  default: 0.30000000000000004
+  lock-previous: false
+  term: t Triangle 0 0.5 1E+20 0.001
+OutputVariable: w
+  enabled: true
+  range: 0 1
+  lock-range: false
+  aggregation: BoundedSum
+  # lotfi: integration Exact
+  defuzzifier: MeanOfMaximum 1000
+  default: nan
+  lock-previous: false
+  term: u Trapezoid -inf 0 0.25 0.5
+OutputVariable: v
+  enabled: true
+  range: 0 1
+  lock-range: false
+  aggregation: AlgebraicSum
+  # lotfi: integration Auto
+  defuzzifier: Bisector 1000
+  default: -0
+  lock-previous: false
+  term: s Bell 0.5 0.25 2
+RuleBlock: mamdani
+  enabled: true
+  conjunction: Minimum
+  disjunction: Maximum
+  implication: AlgebraicProduct
+  activation: General
+  rule: if x is d and z is not g then y is t with 0.12345678901234568
+  rule: if x is very d or z is g and x is d then w is u and v is s with 5E-324
+  rule: if (x is d or z is g) and (z is somewhat g or x is not d) or x is d and (z is g and x is extremely d) then v is s

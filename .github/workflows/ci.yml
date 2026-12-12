@@ -1,0 +1,178 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+concurrency:
+  group: ci-${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+permissions:
+  contents: read
+
+env:
+  DOTNET_NOLOGO: true
+  DOTNET_CLI_TELEMETRY_OPTOUT: true
+  DOTNET_SKIP_FIRST_TIME_EXPERIENCE: true
+
+jobs:
+  dotnet:
+    name: .NET (${{ matrix.os }})
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 30
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, ubuntu-24.04-arm, windows-latest, macos-latest]
+    steps:
+      - uses: actions/checkout@v7
+
+      - name: Setup .NET 10 and 8
+        uses: actions/setup-dotnet@v6
+        with:
+          dotnet-version: |
+            8.0.x
+            10.0.x
+
+      # Warnings are errors (Directory.Build.props). Builds the library for every target framework,
+      # the tests, samples, tools, benchmarks and the Unity compile check.
+      - name: Build
+        run: dotnet build Lotfi.slnx -c Release -p:ContinuousIntegrationBuild=true
+
+      - name: Unit tests (net10.0)
+        run: dotnet test tests/Lotfi.Tests/Lotfi.Tests.csproj -c Release --no-build -f net10.0
+
+      - name: Unit tests (net8.0)
+        run: dotnet test tests/Lotfi.Tests/Lotfi.Tests.csproj -c Release --no-build -f net8.0
+
+      - name: Conformance tests (net10.0)
+        run: dotnet test tests/Lotfi.Conformance.Tests/Lotfi.Conformance.Tests.csproj -c Release --no-build -f net10.0
+
+      - name: Conformance tests (net8.0)
+        run: dotnet test tests/Lotfi.Conformance.Tests/Lotfi.Conformance.Tests.csproj -c Release --no-build -f net8.0
+
+      # The same suites against the netstandard2.1 build of the library — the assembly Unity consumes.
+      - name: Unit tests against the netstandard2.1 build
+        run: dotnet test tests/Lotfi.Tests/Lotfi.Tests.csproj -c Release -f net10.0 -p:LotfiTestNetStandard=true -p:ContinuousIntegrationBuild=true --artifacts-path "${{ runner.temp }}/artifacts-netstandard"
+
+      - name: Conformance tests against the netstandard2.1 build
+        run: dotnet test tests/Lotfi.Conformance.Tests/Lotfi.Conformance.Tests.csproj -c Release -f net10.0 -p:LotfiTestNetStandard=true -p:ContinuousIntegrationBuild=true --artifacts-path "${{ runner.temp }}/artifacts-netstandard"
+
+      - name: Run the quick-start sample
+        run: dotnet run --project samples/Tipper/Tipper.csproj -c Release --no-build
+
+      - name: Pack
+        if: matrix.os == 'ubuntu-latest'
+        run: dotnet pack src/Lotfi/Lotfi.csproj -c Release -p:ContinuousIntegrationBuild=true -o nupkg
+
+      - name: Upload packages
+        if: matrix.os == 'ubuntu-latest'
+        uses: actions/upload-artifact@v7
+        with:
+          name: nupkg
+          path: |
+            nupkg/*.nupkg
+            nupkg/*.snupkg
+          if-no-files-found: error
+
+  # The header-only C++17 runtime (used by the Unreal plugin). Replays the same golden files as the C# tests.
+  cpp-linux:
+    name: C++ (${{ matrix.cxx }}, C++${{ matrix.std }}${{ matrix.label }})
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - { cxx: g++-14, std: 17, type: Release, label: "" }
+          - { cxx: g++-14, std: 20, type: Release, label: "" }
+          - { cxx: clang++-18, std: 17, type: Release, label: "" }
+          - { cxx: clang++-18, std: 20, type: Release, flags: "-stdlib=libc++", label: ", libc++" }
+          - { cxx: g++-14, std: 20, type: Debug, extra: "-DLOTFI_SANITIZE=ON", label: ", ASan+UBSan" }
+          - { cxx: clang++-18, std: 17, type: Debug, extra: "-DLOTFI_SANITIZE=ON", label: ", ASan+UBSan" }
+    steps:
+      - uses: actions/checkout@v7
+
+      - name: Install toolchain
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y ninja-build g++-14 clang-18 libc++-18-dev libc++abi-18-dev libclang-rt-18-dev locales
+          sudo locale-gen pl_PL.UTF-8
+
+      - name: Configure
+        run: >
+          cmake -S cpp -B build -G Ninja
+          -DCMAKE_BUILD_TYPE=${{ matrix.type }}
+          -DCMAKE_CXX_COMPILER=${{ matrix.cxx }}
+          -DLOTFI_CXX_STANDARD=${{ matrix.std }}
+          -DCMAKE_CXX_FLAGS="${{ matrix.flags }}"
+          -DCMAKE_EXE_LINKER_FLAGS="${{ matrix.flags }}"
+          ${{ matrix.extra }}
+
+      - name: Build
+        run: cmake --build build
+
+      - name: Test
+        run: ctest --test-dir build --output-on-failure
+
+      - name: Conformance summary
+        run: ./build/lotfi_tests --filter conformance
+
+  cpp-windows:
+    name: C++ (MSVC, C++${{ matrix.std }})
+    runs-on: windows-2022
+    timeout-minutes: 20
+    strategy:
+      fail-fast: false
+      matrix:
+        std: [17, 20]
+    steps:
+      - uses: actions/checkout@v7
+
+      - name: Configure
+        run: cmake -S cpp -B build -G "Visual Studio 17 2022" -A x64 -DLOTFI_CXX_STANDARD=${{ matrix.std }}
+
+      - name: Build
+        run: cmake --build build --config Release
+
+      - name: Test
+        run: ctest --test-dir build -C Release --output-on-failure
+
+  # Unity itself cannot run here (it needs a licence). This job checks everything that can be checked without the
+  # Editor: every file has a .meta, all package C# compiles as C# 9 against Unity reference assemblies, and the
+  # installable package (with the netstandard2.1 DLL) builds.
+  unity-package:
+    name: Unity package
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v7
+
+      - name: Setup .NET
+        uses: actions/setup-dotnet@v6
+        with:
+          dotnet-version: 10.0.x
+
+      - name: Check .meta files
+        shell: pwsh
+        run: ./unity/tools/Update-UnityMeta.ps1 -Check
+
+      - name: Compile package scripts (Editor profile)
+        run: dotnet build unity/CompileCheck/Lotfi.Unity.CompileCheck.csproj --artifacts-path "${{ runner.temp }}/unity-editor"
+
+      - name: Compile package scripts (Player profile)
+        run: dotnet build unity/CompileCheck/Lotfi.Unity.CompileCheck.csproj -p:UnityProfile=Player --artifacts-path "${{ runner.temp }}/unity-player"
+
+      - name: Build the package
+        shell: pwsh
+        run: ./unity/build-package.ps1 -OutputPath "${{ runner.temp }}/unity-dist" -ArtifactsPath "${{ runner.temp }}/unity-build"
+
+      - name: Upload the package tarball
+        uses: actions/upload-artifact@v7
+        with:
+          name: unity-package
+          path: ${{ runner.temp }}/unity-dist/*.tgz
+          if-no-files-found: error

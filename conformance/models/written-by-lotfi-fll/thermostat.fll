@@ -1,0 +1,39 @@
+Engine: thermostat
+InputVariable: error
+  enabled: true
+  range: -10 10
+  lock-range: false
+  term: negative ZShape -4 0
+  term: zero Gaussian 0 2
+  term: positive SShape 0 4
+InputVariable: trend
+  enabled: true
+  range: -4 4
+  lock-range: false
+  term: falling Sigmoid -1 -3
+  term: steady Bell 0 1 3
+  term: rising Sigmoid 1 3
+OutputVariable: power
+  enabled: true
+  range: 0 100
+  lock-range: false
+  aggregation: Maximum
+  defuzzifier: Centroid 500
+  default: nan
+  lock-previous: false
+  term: off Gaussian 0 8
+  term: low PiShape 10 25 40 55
+  term: high Bell 80 12 2.5
+  term: boost SigmoidDifference 55 0.3 0.4 105
+RuleBlock: mamdani
+  enabled: true
+  conjunction: Minimum
+  disjunction: Maximum
+  implication: Minimum
+  activation: General
+  rule: if error is negative then power is off
+  rule: if error is zero and trend is steady then power is low
+  rule: if error is zero and trend is falling then power is high
+  rule: if error is positive and trend is not rising then power is boost
+  rule: if error is positive and trend is rising then power is high
+  rule: if error is zero and trend is rising then power is off

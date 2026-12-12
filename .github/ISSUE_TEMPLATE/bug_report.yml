@@ -1,0 +1,66 @@
+name: Bug report
+description: Wrong result, crash, or a model that does not import correctly
+title: "[Bug]: "
+labels: ["bug"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thanks for reporting. Numerical disagreements are the most valuable reports: please include the model,
+        the inputs, what Lotfi returned and what you expected (and from which tool, if any).
+  - type: textarea
+    id: what-happened
+    attributes:
+      label: What happened?
+      description: What did you do, what did you expect, and what happened instead?
+    validations:
+      required: true
+  - type: textarea
+    id: repro
+    attributes:
+      label: Minimal reproduction
+      description: A short C# snippet, or a `.fll` / `.fis` model plus the input values. Paste text, not screenshots.
+      render: text
+    validations:
+      required: true
+  - type: textarea
+    id: expected
+    attributes:
+      label: Expected versus actual output
+      description: Include the reference value and the tool that produced it (MATLAB, FuzzyLite, scikit-fuzzy, hand calculation).
+    validations:
+      required: true
+  - type: dropdown
+    id: component
+    attributes:
+      label: Component
+      options:
+        - Core library (C#)
+        - .fll / .fis import or export
+        - Rule parser
+        - C++ runtime
+        - Unity package
+        - Unreal plugin
+        - Documentation
+        - Other
+    validations:
+      required: true
+  - type: input
+    id: version
+    attributes:
+      label: Lotfi version
+      placeholder: "0.1.0"
+    validations:
+      required: true
+  - type: input
+    id: runtime
+    attributes:
+      label: Runtime and OS
+      description: For example ".NET 10 on Windows 11", "Unity 6 IL2CPP on Android", "UE 5.5 on Linux".
+    validations:
+      required: true
+  - type: textarea
+    id: extra
+    attributes:
+      label: Anything else
+      description: Stack traces, culture/locale, related issues.

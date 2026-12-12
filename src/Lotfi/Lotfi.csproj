@@ -1,0 +1,45 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <TargetFrameworks>net10.0;net8.0;netstandard2.1</TargetFrameworks>
+    <RootNamespace>Lotfi</RootNamespace>
+    <AssemblyName>Lotfi</AssemblyName>
+    <GenerateDocumentationFile>true</GenerateDocumentationFile>
+  </PropertyGroup>
+
+  <!-- NuGet package -->
+  <PropertyGroup>
+    <IsPackable>true</IsPackable>
+    <PackageId>Lotfi</PackageId>
+    <Title>Lotfi</Title>
+    <Description>Exact fuzzy logic for modern .NET, Unity and Unreal. Mamdani, Sugeno and Tsukamoto inference with analytic, sampling-free defuzzification of piecewise-linear fuzzy sets; FuzzyLite (.fll) and MATLAB (.fis) import and export; compatibility modes checked against pyfuzzylite, scikit-fuzzy, MATLAB and GNU Octave's fuzzy-logic-toolkit; FuzzyLite-compatible membership functions, norms and hedges; a readable rule language with helpful errors; and an immutable, thread-safe, allocation-free evaluation path. Zero dependencies; .NET 8+, and netstandard2.1 for Unity (IL2CPP).</Description>
+    <PackageTags>fuzzy;fuzzy-logic;fuzzy-sets;fuzzy-inference;fuzzy-control;mamdani;sugeno;tsukamoto;defuzzification;centroid;fuzzylite;fll;fis;matlab;unity;gamedev;game-ai</PackageTags>
+  </PropertyGroup>
+
+  <!-- nuget.org renders READMEs with HTML disabled and without relative links or images, so the package carries its
+       own short README (PACKAGE.md) instead of the repository's. Keep its quick start in sync with README.md. -->
+  <PropertyGroup>
+    <PackageReadmeFile>README.md</PackageReadmeFile>
+  </PropertyGroup>
+  <ItemGroup>
+    <None Include="PACKAGE.md" Pack="true" PackagePath="README.md" />
+  </ItemGroup>
+
+  <PropertyGroup Condition="Exists('$(MSBuildThisFileDirectory)..\..\assets\icon.png')">
+    <PackageIcon>icon.png</PackageIcon>
+  </PropertyGroup>
+  <ItemGroup Condition="Exists('$(MSBuildThisFileDirectory)..\..\assets\icon.png')">
+    <None Include="$(MSBuildThisFileDirectory)..\..\assets\icon.png" Pack="true" PackagePath="\" Visible="false" />
+  </ItemGroup>
+
+  <!-- AOT / trimming analysis for modern targets (netstandard2.1 is consumed by Unity IL2CPP). -->
+  <PropertyGroup Condition="'$([MSBuild]::GetTargetFrameworkIdentifier($(TargetFramework)))' == '.NETCoreApp'">
+    <IsAotCompatible>true</IsAotCompatible>
+    <IsTrimmable>true</IsTrimmable>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <InternalsVisibleTo Include="Lotfi.Tests" />
+  </ItemGroup>
+
+</Project>

@@ -1,0 +1,70 @@
+# Takagi-Sugeno with constant consequents; three outputs show different defuzzifier / default / lock-range settings.
+Engine: sugeno_const
+description: Heater correction from error and rate; rate has a gap around zero so that no rule fires there.
+InputVariable: error
+  description: control error
+  enabled: true
+  range: -10.000 10.000
+  lock-range: false
+  term: negative Trapezoid -10.000 -10.000 -6.000 -1.000
+  term: zero Triangle -3.000 0.000 3.000
+  term: positive Trapezoid 1.000 6.000 10.000 10.000
+InputVariable: rate
+  description: error rate
+  enabled: true
+  range: -5.000 5.000
+  lock-range: false
+  term: falling Trapezoid -5.000 -5.000 -2.000 -0.500
+  term: rising Trapezoid 0.500 2.000 5.000 5.000
+OutputVariable: power_avg
+  description: weighted average, NaN when nothing fires
+  enabled: true
+  range: -60.000 60.000
+  lock-range: false
+  aggregation: none
+  defuzzifier: WeightedAverage
+  default: nan
+  lock-previous: false
+  term: strong_down Constant -50.000
+  term: down Constant -15.000
+  term: up Constant 20.000
+  term: strong_up Constant 60.000
+OutputVariable: power_sum
+  description: weighted sum, clipped to the range
+  enabled: true
+  range: -60.000 60.000
+  lock-range: true
+  aggregation: none
+  defuzzifier: WeightedSum
+  default: nan
+  lock-previous: false
+  term: strong_down Constant -50.000
+  term: down Constant -15.000
+  term: up Constant 20.000
+  term: strong_up Constant 60.000
+OutputVariable: power_def
+  description: weighted average with a default value
+  enabled: true
+  range: -60.000 60.000
+  lock-range: false
+  aggregation: none
+  defuzzifier: WeightedAverage
+  default: 25.000
+  lock-previous: false
+  term: strong_down Constant -50.000
+  term: down Constant -15.000
+  term: up Constant 20.000
+  term: strong_up Constant 60.000
+RuleBlock: sugeno
+  description:
+  enabled: true
+  conjunction: AlgebraicProduct
+  disjunction: AlgebraicSum
+  implication: none
+  activation: General
+  rule: if error is negative and rate is falling then power_avg is strong_down and power_sum is strong_down and power_def is strong_down
+  rule: if error is negative and rate is rising then power_avg is down and power_sum is down and power_def is down
+  rule: if error is zero and rate is falling then power_avg is up and power_sum is up and power_def is up
+  rule: if error is zero and rate is rising then power_avg is down and power_sum is down and power_def is down
+  rule: if error is positive and rate is falling then power_avg is strong_up and power_sum is strong_up and power_def is strong_up
+  rule: if error is positive and rate is rising then power_avg is up and power_sum is up and power_def is up with 0.6

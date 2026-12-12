@@ -1,0 +1,76 @@
+# NPC brain for the Lotfi samples: decides between attacking and fleeing.
+# Inputs: health 0-100, distance 0-30 m, threat 0-100 (the opponent's strength).
+# Outputs: aggression 0-100 (flee 0, cautious 50, attack 100) and urgency 0-1 (how fast to move).
+# All terms are piecewise-linear, so with the directive in each output section Lotfi defuzzifies exactly.
+Engine: npc_brain
+description: Smoothly decides between attacking, circling cautiously and fleeing.
+InputVariable: health
+  description: own health in percent
+  enabled: true
+  range: 0.000 100.000
+  lock-range: true
+  term: critical Trapezoid 0.000 0.000 30.000 50.000
+  term: hurt Triangle 30.000 55.000 80.000
+  term: healthy Trapezoid 65.000 90.000 100.000 100.000
+InputVariable: distance
+  description: distance to the opponent in metres
+  enabled: true
+  range: 0.000 30.000
+  lock-range: true
+  term: close Trapezoid 0.000 0.000 2.000 6.000
+  term: near Triangle 3.000 8.000 14.000
+  term: far Trapezoid 10.000 18.000 30.000 30.000
+InputVariable: threat
+  description: strength of the opponent in percent
+  enabled: true
+  range: 0.000 100.000
+  lock-range: true
+  term: weak Trapezoid 0.000 0.000 25.000 45.000
+  term: even Triangle 30.000 50.000 70.000
+  term: strong Trapezoid 55.000 75.000 100.000 100.000
+OutputVariable: aggression
+  description: 0 = flee, 50 = circle cautiously, 100 = attack
+  enabled: true
+  range: 0.000 100.000
+  lock-range: true
+  aggregation: Maximum
+  defuzzifier: Centroid 100
+  default: 50.000
+  lock-previous: false
+  # lotfi: integration Auto
+  term: flee Trapezoid 0.000 0.000 15.000 40.000
+  term: cautious Triangle 25.000 50.000 75.000
+  term: attack Trapezoid 60.000 85.000 100.000 100.000
+OutputVariable: urgency
+  description: how fast to move, 0 = stroll, 1 = sprint
+  enabled: true
+  range: 0.000 1.000
+  lock-range: true
+  aggregation: Maximum
+  defuzzifier: Centroid 100
+  default: 0.500
+  lock-previous: false
+  # lotfi: integration Auto
+  term: calm Trapezoid 0.000 0.000 0.150 0.400
+  term: alert Triangle 0.250 0.500 0.750
+  term: frantic Trapezoid 0.600 0.850 1.000 1.000
+RuleBlock: decisions
+  description: readable rules, one decision each
+  enabled: true
+  conjunction: Minimum
+  disjunction: Maximum
+  implication: Minimum
+  activation: General
+  rule: if health is healthy and threat is not strong then aggression is attack
+  rule: if health is healthy and threat is strong then aggression is cautious
+  rule: if health is hurt and threat is weak then aggression is attack
+  rule: if health is hurt and threat is even then aggression is cautious
+  rule: if health is hurt and threat is strong then aggression is flee
+  rule: if health is critical then aggression is flee
+  rule: if health is critical and distance is not far then urgency is frantic
+  rule: if health is hurt and threat is strong and distance is not far then urgency is frantic
+  rule: if threat is strong and distance is close then urgency is frantic
+  rule: if health is hurt and threat is not strong and distance is not far then urgency is alert
+  rule: if health is healthy and distance is not close then urgency is alert
+  rule: if health is healthy and distance is close then urgency is calm
+  rule: if health is not healthy and distance is far then urgency is calm

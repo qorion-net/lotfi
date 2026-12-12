@@ -1,0 +1,16 @@
+{
+    "name": "Lotfi.Samples.NpcBrain.Simulation",
+    "rootNamespace": "Lotfi.Samples.NpcBrain",
+    "references": [],
+    "includePlatforms": [],
+    "excludePlatforms": [],
+    "allowUnsafeCode": false,
+    "overrideReferences": true,
+    "precompiledReferences": [
+        "Lotfi.dll"
+    ],
+    "autoReferenced": true,
+    "defineConstraints": [],
+    "versionDefines": [],
+    "noEngineReferences": true
+}

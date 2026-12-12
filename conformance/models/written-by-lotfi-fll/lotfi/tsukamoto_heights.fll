@@ -1,0 +1,54 @@
+Engine: tsukamoto_heights
+InputVariable: demand
+  enabled: true
+  range: 0 100
+  lock-range: false
+  term: low Trapezoid -inf -inf 20 50
+  term: high Trapezoid 40 70 inf inf
+  term: peak Triangle 85 100 100
+InputVariable: stock
+  enabled: true
+  range: 0 1
+  lock-range: true
+  term: short Ramp 0.5 0
+  term: ample Ramp 0.3 1
+OutputVariable: order
+  enabled: true
+  range: 0 200
+  lock-range: true
+  aggregation: Maximum
+  defuzzifier: WeightedAverage
+  default: 25
+  lock-previous: false
+  term: small Ramp 120 10 0.8
+  term: large Ramp 30 190 0.7
+  term: rush Sigmoid 100 0.08 0.9
+  term: hold Concave 40 0
+  term: steady SShape 20 180 0.6
+  term: taper ZShape 50 150
+OutputVariable: order_sum
+  enabled: true
+  range: 0 200
+  lock-range: false
+  aggregation: Maximum
+  defuzzifier: WeightedSum
+  default: nan
+  lock-previous: false
+  term: small Ramp 120 10 0.8
+  term: large Ramp 30 190 0.7
+  term: rush Sigmoid 100 0.08 0.9
+  term: hold Concave 40 0
+  term: steady SShape 20 180 0.6
+  term: taper ZShape 50 150
+RuleBlock: tsukamoto
+  enabled: true
+  conjunction: Minimum
+  disjunction: Maximum
+  implication: Minimum
+  activation: General
+  rule: if demand is low and stock is ample then order is small and order_sum is small
+  rule: if demand is high and stock is short then order is large and order_sum is large
+  rule: if demand is peak then order is rush and order_sum is rush with 0.9
+  rule: if demand is low and stock is short then order is steady and order_sum is steady
+  rule: if demand is high and stock is ample then order is taper and order_sum is taper with 0.5
+  rule: if stock is very ample and demand is not high then order is hold and order_sum is hold with 0.3

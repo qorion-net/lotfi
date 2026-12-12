@@ -1,0 +1,253 @@
+Engine: probe_hedges
+InputVariable: x
+  enabled: true
+  range: 0 10
+  lock-range: false
+  term: mid Triangle 1 5 9
+  term: high SShape 2 8
+OutputVariable: mid_plain
+  enabled: true
+  range: 0 1
+  lock-range: false
+  aggregation: UnboundedSum
+  defuzzifier: WeightedSum
+  default: 0
+  lock-previous: false
+  term: one Constant 1
+OutputVariable: mid_not
+  enabled: true
+  range: 0 1
+  lock-range: false
+  aggregation: UnboundedSum
+  defuzzifier: WeightedSum
+  default: 0
+  lock-previous: false
+  term: one Constant 1
+OutputVariable: mid_very
+  enabled: true
+  range: 0 1
+  lock-range: false
+  aggregation: UnboundedSum
+  defuzzifier: WeightedSum
+  default: 0
+  lock-previous: false
+  term: one Constant 1
+OutputVariable: mid_somewhat
+  enabled: true
+  range: 0 1
+  lock-range: false
+  aggregation: UnboundedSum
+  defuzzifier: WeightedSum
+  default: 0
+  lock-previous: false
+  term: one Constant 1
+OutputVariable: mid_extremely
+  enabled: true
+  range: 0 1
+  lock-range: false
+  aggregation: UnboundedSum
+  defuzzifier: WeightedSum
+  default: 0
+  lock-previous: false
+  term: one Constant 1
+OutputVariable: mid_seldom
+  enabled: true
+  range: 0 1
+  lock-range: false
+  aggregation: UnboundedSum
+  defuzzifier: WeightedSum
+  default: 0
+  lock-previous: false
+  term: one Constant 1
+OutputVariable: mid_not_very
+  enabled: true
+  range: 0 1
+  lock-range: false
+  aggregation: UnboundedSum
+  defuzzifier: WeightedSum
+  default: 0
+  lock-previous: false
+  term: one Constant 1
+OutputVariable: mid_very_not
+  enabled: true
+  range: 0 1
+  lock-range: false
+  aggregation: UnboundedSum
+  defuzzifier: WeightedSum
+  default: 0
+  lock-previous: false
+  term: one Constant 1
+OutputVariable: mid_very_very
+  enabled: true
+  range: 0 1
+  lock-range: false
+  aggregation: UnboundedSum
+  defuzzifier: WeightedSum
+  default: 0
+  lock-previous: false
+  term: one Constant 1
+OutputVariable: mid_somewhat_extremely
+  enabled: true
+  range: 0 1
+  lock-range: false
+  aggregation: UnboundedSum
+  defuzzifier: WeightedSum
+  default: 0
+  lock-previous: false
+  term: one Constant 1
+OutputVariable: mid_not_seldom
+  enabled: true
+  range: 0 1
+  lock-range: false
+  aggregation: UnboundedSum
+  defuzzifier: WeightedSum
+  default: 0
+  lock-previous: false
+  term: one Constant 1
+OutputVariable: mid_not_not
+  enabled: true
+  range: 0 1
+  lock-range: false
+  aggregation: UnboundedSum
+  defuzzifier: WeightedSum
+  default: 0
+  lock-previous: false
+  term: one Constant 1
+OutputVariable: high_plain
+  enabled: true
+  range: 0 1
+  lock-range: false
+  aggregation: UnboundedSum
+  defuzzifier: WeightedSum
+  default: 0
+  lock-previous: false
+  term: one Constant 1
+OutputVariable: high_not
+  enabled: true
+  range: 0 1
+  lock-range: false
+  aggregation: UnboundedSum
+  defuzzifier: WeightedSum
+  default: 0
+  lock-previous: false
+  term: one Constant 1
+OutputVariable: high_very
+  enabled: true
+  range: 0 1
+  lock-range: false
+  aggregation: UnboundedSum
+  defuzzifier: WeightedSum
+  default: 0
+  lock-previous: false
+  term: one Constant 1
+OutputVariable: high_somewhat
+  enabled: true
+  range: 0 1
+  lock-range: false
+  aggregation: UnboundedSum
+  defuzzifier: WeightedSum
+  default: 0
+  lock-previous: false
+  term: one Constant 1
+OutputVariable: high_extremely
+  enabled: true
+  range: 0 1
+  lock-range: false
+  aggregation: UnboundedSum
+  defuzzifier: WeightedSum
+  default: 0
+  lock-previous: false
+  term: one Constant 1
+OutputVariable: high_seldom
+  enabled: true
+  range: 0 1
+  lock-range: false
+  aggregation: UnboundedSum
+  defuzzifier: WeightedSum
+  default: 0
+  lock-previous: false
+  term: one Constant 1
+OutputVariable: high_not_very
+  enabled: true
+  range: 0 1
+  lock-range: false
+  aggregation: UnboundedSum
+  defuzzifier: WeightedSum
+  default: 0
+  lock-previous: false
+  term: one Constant 1
+OutputVariable: high_very_not
+  enabled: true
+  range: 0 1
+  lock-range: false
+  aggregation: UnboundedSum
+  defuzzifier: WeightedSum
+  default: 0
+  lock-previous: false
+  term: one Constant 1
+OutputVariable: high_very_very
+  enabled: true
+  range: 0 1
+  lock-range: false
+  aggregation: UnboundedSum
+  defuzzifier: WeightedSum
+  default: 0
+  lock-previous: false
+  term: one Constant 1
+OutputVariable: high_somewhat_extremely
+  enabled: true
+  range: 0 1
+  lock-range: false
+  aggregation: UnboundedSum
+  defuzzifier: WeightedSum
+  default: 0
+  lock-previous: false
+  term: one Constant 1
+OutputVariable: high_not_seldom
+  enabled: true
+  range: 0 1
+  lock-range: false
+  aggregation: UnboundedSum
+  defuzzifier: WeightedSum
+  default: 0
+  lock-previous: false
+  term: one Constant 1
+OutputVariable: high_not_not
+  enabled: true
+  range: 0 1
+  lock-range: false
+  aggregation: UnboundedSum
+  defuzzifier: WeightedSum
+  default: 0
+  lock-previous: false
+  term: one Constant 1
+RuleBlock: sugeno
+  enabled: true
+  conjunction: Minimum
+  disjunction: Maximum
+  implication: AlgebraicProduct
+  activation: General
+  rule: if x is mid then mid_plain is one
+  rule: if x is not mid then mid_not is one
+  rule: if x is very mid then mid_very is one
+  rule: if x is somewhat mid then mid_somewhat is one
+  rule: if x is extremely mid then mid_extremely is one
+  rule: if x is seldom mid then mid_seldom is one
+  rule: if x is not very mid then mid_not_very is one
+  rule: if x is very not mid then mid_very_not is one
+  rule: if x is very very mid then mid_very_very is one
+  rule: if x is somewhat extremely mid then mid_somewhat_extremely is one
+  rule: if x is not seldom mid then mid_not_seldom is one
+  rule: if x is not not mid then mid_not_not is one
+  rule: if x is high then high_plain is one
+  rule: if x is not high then high_not is one
+  rule: if x is very high then high_very is one
+  rule: if x is somewhat high then high_somewhat is one
+  rule: if x is extremely high then high_extremely is one
+  rule: if x is seldom high then high_seldom is one
+  rule: if x is not very high then high_not_very is one
+  rule: if x is very not high then high_very_not is one
+  rule: if x is very very high then high_very_very is one
+  rule: if x is somewhat extremely high then high_somewhat_extremely is one
+  rule: if x is not seldom high then high_not_seldom is one
+  rule: if x is not not high then high_not_not is one

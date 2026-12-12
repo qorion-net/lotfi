@@ -1,0 +1,18 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <!--
+    Mirrors Samples~/NpcBrain/Simulation/Lotfi.Samples.NpcBrain.Simulation.asmdef: "noEngineReferences", so no Unity
+    assemblies at all (the headless console sample links these files too). References: precompiled Lotfi.dll.
+  -->
+  <PropertyGroup>
+    <UsesUnityEngine>false</UsesUnityEngine>
+  </PropertyGroup>
+
+  <Import Project="..\UnityCompileCheck.props" />
+
+  <ItemGroup>
+    <Compile Include="$(UnityPackageRoot)Samples~\NpcBrain\Simulation\**\*.cs" />
+    <ProjectReference Include="$(LotfiProject)" />
+  </ItemGroup>
+
+</Project>

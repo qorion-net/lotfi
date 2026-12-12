@@ -1,0 +1,36 @@
+Engine: restauracja
+InputVariable: obsługa
+  enabled: true
+  range: 0 10
+  lock-range: false
+  term: kiepska Trapezoid 0 0 2 4.5
+  term: dobra Triangle 2.5 5 7.5
+  term: wyśmienita Trapezoid 5.5 8 10 10
+InputVariable: jedzenie
+  enabled: true
+  range: 0 10
+  lock-range: false
+  term: niejadalne Gaussian 0 1.7
+  term: znośne Gaussian 5 1.5
+  term: wyborne Gaussian 10 1.7
+OutputVariable: napiwek
+  enabled: true
+  range: 0 25
+  lock-range: false
+  aggregation: Maximum
+  defuzzifier: Centroid 500
+  default: nan
+  lock-previous: false
+  term: skąpy Triangle 0 4 9
+  term: przeciętny Triangle 7 12.5 18
+  term: hojny Triangle 16 21 25
+RuleBlock: mamdani
+  enabled: true
+  conjunction: Minimum
+  disjunction: Maximum
+  implication: Minimum
+  activation: General
+  rule: if obsługa is kiepska or jedzenie is niejadalne then napiwek is skąpy
+  rule: if obsługa is dobra then napiwek is przeciętny
+  rule: if obsługa is wyśmienita or jedzenie is wyborne then napiwek is hojny
+  rule: if obsługa is dobra and jedzenie is wyborne then napiwek is hojny with 0.7

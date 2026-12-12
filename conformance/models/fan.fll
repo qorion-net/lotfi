@@ -1,0 +1,41 @@
+# Room fan controller, Mamdani; base model for the operator-combination suites.
+Engine: fan
+description: Fan speed from temperature and humidity.
+InputVariable: temperature
+  description: air temperature in Celsius
+  enabled: true
+  range: 0.000 40.000
+  lock-range: false
+  term: cold Trapezoid 0.000 0.000 8.000 18.000
+  term: warm Triangle 12.000 22.000 32.000
+  term: hot Trapezoid 26.000 34.000 40.000 40.000
+InputVariable: humidity
+  description: relative humidity in percent
+  enabled: true
+  range: 0.000 100.000
+  lock-range: false
+  term: dry Trapezoid 0.000 0.000 20.000 50.000
+  term: humid Trapezoid 40.000 70.000 100.000 100.000
+OutputVariable: speed
+  description: fan speed in percent
+  enabled: true
+  range: 0.000 100.000
+  lock-range: false
+  aggregation: Maximum
+  defuzzifier: Centroid 500
+  default: nan
+  lock-previous: false
+  term: slow Triangle 0.000 15.000 40.000
+  term: medium Triangle 25.000 50.000 75.000
+  term: fast Triangle 60.000 85.000 100.000
+RuleBlock: mamdani
+  description:
+  enabled: true
+  conjunction: Minimum
+  disjunction: Maximum
+  implication: Minimum
+  activation: General
+  rule: if temperature is hot and humidity is humid then speed is fast
+  rule: if temperature is warm and humidity is humid then speed is medium
+  rule: if temperature is cold or humidity is dry then speed is slow
+  rule: if temperature is warm or temperature is hot then speed is medium

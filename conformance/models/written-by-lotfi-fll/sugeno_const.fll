@@ -1,0 +1,62 @@
+Engine: sugeno_const
+InputVariable: error
+  enabled: true
+  range: -10 10
+  lock-range: false
+  term: negative Trapezoid -10 -10 -6 -1
+  term: zero Triangle -3 0 3
+  term: positive Trapezoid 1 6 10 10
+InputVariable: rate
+  enabled: true
+  range: -5 5
+  lock-range: false
+  term: falling Trapezoid -5 -5 -2 -0.5
+  term: rising Trapezoid 0.5 2 5 5
+OutputVariable: power_avg
+  enabled: true
+  range: -60 60
+  lock-range: false
+  aggregation: UnboundedSum
+  defuzzifier: WeightedAverage
+  default: nan
+  lock-previous: false
+  term: strong_down Constant -50
+  term: down Constant -15
+  term: up Constant 20
+  term: strong_up Constant 60
+OutputVariable: power_sum
+  enabled: true
+  range: -60 60
+  lock-range: true
+  aggregation: UnboundedSum
+  defuzzifier: WeightedSum
+  default: nan
+  lock-previous: false
+  term: strong_down Constant -50
+  term: down Constant -15
+  term: up Constant 20
+  term: strong_up Constant 60
+OutputVariable: power_def
+  enabled: true
+  range: -60 60
+  lock-range: false
+  aggregation: UnboundedSum
+  defuzzifier: WeightedAverage
+  default: 25
+  lock-previous: false
+  term: strong_down Constant -50
+  term: down Constant -15
+  term: up Constant 20
+  term: strong_up Constant 60
+RuleBlock: sugeno
+  enabled: true
+  conjunction: AlgebraicProduct
+  disjunction: AlgebraicSum
+  implication: AlgebraicProduct
+  activation: General
+  rule: if error is negative and rate is falling then power_avg is strong_down and power_sum is strong_down and power_def is strong_down
+  rule: if error is negative and rate is rising then power_avg is down and power_sum is down and power_def is down
+  rule: if error is zero and rate is falling then power_avg is up and power_sum is up and power_def is up
+  rule: if error is zero and rate is rising then power_avg is down and power_sum is down and power_def is down
+  rule: if error is positive and rate is falling then power_avg is strong_up and power_sum is strong_up and power_def is strong_up
+  rule: if error is positive and rate is rising then power_avg is up and power_sum is up and power_def is up with 0.6

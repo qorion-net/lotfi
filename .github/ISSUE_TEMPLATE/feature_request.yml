@@ -1,0 +1,52 @@
+name: Feature request
+description: Propose a new capability or API
+title: "[Feature]: "
+labels: ["enhancement"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Describe the problem before the solution. Features that can be checked against a reference tool or an
+        analytical result are much easier to accept.
+  - type: textarea
+    id: problem
+    attributes:
+      label: Problem
+      description: What are you trying to do that Lotfi does not support well today?
+    validations:
+      required: true
+  - type: textarea
+    id: proposal
+    attributes:
+      label: Proposed solution
+      description: A sketch of the API or file-format behaviour. Code samples welcome.
+    validations:
+      required: true
+  - type: textarea
+    id: reference
+    attributes:
+      label: Reference behaviour
+      description: How do MATLAB, FuzzyLite or scikit-fuzzy handle this? Link to docs if you can.
+  - type: textarea
+    id: alternatives
+    attributes:
+      label: Alternatives considered
+  - type: dropdown
+    id: area
+    attributes:
+      label: Area
+      multiple: true
+      options:
+        - Core library (C#)
+        - .fll / .fis import or export
+        - C++ runtime
+        - Unity package
+        - Unreal plugin
+        - Documentation
+        - Tooling / CI
+  - type: checkboxes
+    id: contribute
+    attributes:
+      label: Contribution
+      options:
+        - label: I would be willing to open a pull request for this.

@@ -1,0 +1,97 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="760" height="334" viewBox="0 0 760 334" role="img" aria-labelledby="t d" font-family="Helvetica, Arial, 'Liberation Sans', sans-serif" stroke-linejoin="round">
+<title id="t">Mamdani inference for service 3 and food 8</title>
+<desc id="d">a: service 3 is poor to 0.135 and good to 0.411; food 8 is delicious to 0.500. b: the tip terms cheap, average and generous clipped at their rule activations 0.135, 0.411, 0.500. c: the aggregated set and its centroid, 18.006.</desc>
+<text x="12" y="24" font-size="14" fill="#1A1A1A" font-weight="700">a</text>
+<path d="M58.5 44.5L60.08 44.62L61.98 45.1L63.57 45.75L65.47 46.85L67.37 48.28L69.27 50.01L73.07 54.3L76.23 58.58L80.03 64.36L92.07 84.52L97.13 92.58L102.2 99.81L106.95 105.64L111.38 110.2L115.82 113.91L120.57 117.03L125.32 119.38L130.7 121.27L136.72 122.65L143.68 123.58L152.23 124.14L172.5 124.47L248.5 124.5" fill="none" stroke="#0072B2" stroke-width="1.5"/>
+<path d="M58.5 124.19L65.78 123.8L71.8 123.19L77.18 122.28L81.93 121.08L86.37 119.51L90.48 117.56L94.6 115.05L98.4 112.16L101.88 108.98L105.37 105.28L108.85 101.05L112.33 96.31L118.67 86.59L132.6 63.36L136.4 57.68L139.57 53.51L143.37 49.4L145.27 47.77L146.85 46.65L148.75 45.6L150.33 44.99L151.92 44.62L153.5 44.5L155.08 44.62L156.67 44.99L158.25 45.6L160.15 46.65L161.73 47.77L163.63 49.4L167.43 53.51L170.6 57.68L174.4 63.36L188.33 86.59L194.67 96.31L198.15 101.05L201.63 105.28L205.12 108.98L208.6 112.16L212.4 115.05L216.52 117.56L220.63 119.51L225.07 121.08L229.82 122.28L235.2 123.19L241.22 123.8L248.5 124.19" fill="none" stroke="#D55E00" stroke-width="1.5"/>
+<path d="M58.5 124.5L134.5 124.47L154.77 124.14L163.32 123.58L170.28 122.65L176.3 121.27L181.68 119.38L186.43 117.03L191.18 113.91L195.62 110.2L200.05 105.64L204.8 99.81L209.87 92.58L214.93 84.52L226.97 64.36L230.77 58.58L233.93 54.3L237.73 50.01L239.63 48.28L241.53 46.85L243.43 45.75L245.02 45.1L246.92 44.62L248.5 44.5" fill="none" stroke="#009E73" stroke-width="1.5"/>
+<path d="M115.5 124.5L115.5 44.5" fill="none" stroke="#1A1A1A"/>
+<path d="M58.5 44.5L58.5 124.5L248.5 124.5" fill="none" stroke="#1A1A1A"/>
+<text x="58.5" y="140.5" font-size="11" fill="#5F6368" text-anchor="middle">0</text>
+<text x="153.5" y="140.5" font-size="11" fill="#5F6368" text-anchor="middle">5</text>
+<text x="248.5" y="140.5" font-size="11" fill="#5F6368" text-anchor="middle">10</text>
+<path d="M58.5 124.5L58.5 128.5M153.5 124.5L153.5 128.5M248.5 124.5L248.5 128.5" fill="none" stroke="#1A1A1A"/>
+<text x="50.5" y="128.5" font-size="11" fill="#5F6368" text-anchor="end">0</text>
+<text x="50.5" y="48.5" font-size="11" fill="#5F6368" text-anchor="end">1</text>
+<path d="M58.5 124.5L54.5 124.5M58.5 44.5L54.5 44.5" fill="none" stroke="#1A1A1A"/>
+<path d="M115.5 124.5L115.5 128.5" fill="none" stroke="#1A1A1A"/>
+<text x="115.5" y="140.5" font-size="11" fill="#1A1A1A" text-anchor="middle">3</text>
+<text x="153.5" y="158.5" font-size="12" fill="#1A1A1A" text-anchor="middle">service</text>
+<path d="M58.5 35L68.5 35" fill="none" stroke="#0072B2" stroke-width="2"/>
+<text x="72.5" y="38.5" font-size="11" fill="#1A1A1A">poor</text>
+<path d="M133.9 35L143.9 35" fill="none" stroke="#D55E00" stroke-width="2"/>
+<text x="147.9" y="38.5" font-size="11" fill="#1A1A1A">good</text>
+<path d="M189.79 35L199.79 35" fill="none" stroke="#009E73" stroke-width="2"/>
+<text x="203.79" y="38.5" font-size="11" fill="#1A1A1A">excellent</text>
+<circle cx="115.5" cy="113.67" r="2.6" fill="#0072B2"/>
+<text x="121.5" y="109.67" font-size="10.5" fill="#1A1A1A">0.135</text>
+<circle cx="115.5" cy="91.61" r="2.6" fill="#D55E00"/>
+<text x="124.5" y="95.41" font-size="10.5" fill="#1A1A1A">0.411</text>
+<path d="M58.5 204.5L77.5 204.5L115.5 284.5" fill="none" stroke="#0072B2" stroke-width="1.5"/>
+<path d="M191.5 284.5L229.5 204.5L248.5 204.5" fill="none" stroke="#009E73" stroke-width="1.5"/>
+<path d="M210.5 284.5L210.5 204.5" fill="none" stroke="#1A1A1A"/>
+<path d="M58.5 204.5L58.5 284.5L248.5 284.5" fill="none" stroke="#1A1A1A"/>
+<text x="58.5" y="300.5" font-size="11" fill="#5F6368" text-anchor="middle">0</text>
+<text x="153.5" y="300.5" font-size="11" fill="#5F6368" text-anchor="middle">5</text>
+<text x="248.5" y="300.5" font-size="11" fill="#5F6368" text-anchor="middle">10</text>
+<path d="M58.5 284.5L58.5 288.5M153.5 284.5L153.5 288.5M248.5 284.5L248.5 288.5" fill="none" stroke="#1A1A1A"/>
+<text x="50.5" y="288.5" font-size="11" fill="#5F6368" text-anchor="end">0</text>
+<text x="50.5" y="208.5" font-size="11" fill="#5F6368" text-anchor="end">1</text>
+<path d="M58.5 284.5L54.5 284.5M58.5 204.5L54.5 204.5" fill="none" stroke="#1A1A1A"/>
+<path d="M210.5 284.5L210.5 288.5" fill="none" stroke="#1A1A1A"/>
+<text x="210.5" y="300.5" font-size="11" fill="#1A1A1A" text-anchor="middle">8</text>
+<text x="153.5" y="318.5" font-size="12" fill="#1A1A1A" text-anchor="middle">food</text>
+<path d="M58.5 195L68.5 195" fill="none" stroke="#0072B2" stroke-width="2"/>
+<text x="72.5" y="198.5" font-size="11" fill="#1A1A1A">rancid</text>
+<path d="M190.43 195L200.43 195" fill="none" stroke="#009E73" stroke-width="2"/>
+<text x="204.43" y="198.5" font-size="11" fill="#1A1A1A">delicious</text>
+<circle cx="210.5" cy="244.5" r="2.6" fill="#009E73"/>
+<text x="216.5" y="248.3" font-size="10.5" fill="#1A1A1A">0.500</text>
+<text x="18" y="164.5" font-size="12" fill="#1A1A1A" text-anchor="middle" transform="rotate(-90 18 164.5)">membership</text>
+<text x="266.5" y="24" font-size="14" fill="#1A1A1A" font-weight="700">b</text>
+<path d="M300.5 284.5L300.5 284.5L304.79 252.02L359.55 252.02L363.83 284.5L363.83 284.5Z" fill="#D1E6F1"/>
+<path d="M363.83 284.5L363.83 284.5L376.85 185.83L414.15 185.83L427.17 284.5L427.17 284.5Z" fill="#F7E2D1"/>
+<path d="M427.17 284.5L427.17 284.5L443 164.5L474.67 164.5L490.5 284.5L490.5 284.5Z" fill="#D1EEE6"/>
+<path d="M300.5 284.5L332.17 44.5L363.83 284.5" fill="none" stroke="#0072B2"/>
+<path d="M300.5 284.5L304.79 252.02L359.55 252.02L363.83 284.5" fill="none" stroke="#0072B2" stroke-width="1.5"/>
+<path d="M363.83 284.5L395.5 44.5L427.17 284.5" fill="none" stroke="#D55E00"/>
+<path d="M363.83 284.5L376.85 185.83L414.15 185.83L427.17 284.5" fill="none" stroke="#D55E00" stroke-width="1.5"/>
+<path d="M427.17 284.5L458.83 44.5L490.5 284.5" fill="none" stroke="#009E73"/>
+<path d="M427.17 284.5L443 164.5L474.67 164.5L490.5 284.5" fill="none" stroke="#009E73" stroke-width="1.5"/>
+<path d="M300.5 44.5L300.5 284.5L490.5 284.5" fill="none" stroke="#1A1A1A"/>
+<text x="300.5" y="300.5" font-size="11" fill="#5F6368" text-anchor="middle">0</text>
+<text x="363.83" y="300.5" font-size="11" fill="#5F6368" text-anchor="middle">10</text>
+<text x="427.17" y="300.5" font-size="11" fill="#5F6368" text-anchor="middle">20</text>
+<text x="490.5" y="300.5" font-size="11" fill="#5F6368" text-anchor="middle">30</text>
+<path d="M300.5 284.5L300.5 288.5M363.83 284.5L363.83 288.5M427.17 284.5L427.17 288.5M490.5 284.5L490.5 288.5" fill="none" stroke="#1A1A1A"/>
+<text x="292.5" y="288.5" font-size="11" fill="#5F6368" text-anchor="end">0</text>
+<text x="292.5" y="168.5" font-size="11" fill="#5F6368" text-anchor="end">0.5</text>
+<text x="292.5" y="48.5" font-size="11" fill="#5F6368" text-anchor="end">1</text>
+<path d="M300.5 284.5L296.5 284.5M300.5 164.5L296.5 164.5M300.5 44.5L296.5 44.5" fill="none" stroke="#1A1A1A"/>
+<text x="395.5" y="318.5" font-size="12" fill="#1A1A1A" text-anchor="middle">tip (%)</text>
+<path d="M309.74 35L319.74 35" fill="none" stroke="#0072B2" stroke-width="2"/>
+<text x="323.74" y="38.5" font-size="11" fill="#1A1A1A">cheap</text>
+<text x="332.17" y="265.02" font-size="10.5" fill="#1A1A1A" text-anchor="middle">0.135</text>
+<path d="M368.03 35L378.03 35" fill="none" stroke="#D55E00" stroke-width="2"/>
+<text x="382.03" y="38.5" font-size="11" fill="#1A1A1A">average</text>
+<text x="395.5" y="198.83" font-size="10.5" fill="#1A1A1A" text-anchor="middle">0.411</text>
+<path d="M428.22 35L438.22 35" fill="none" stroke="#009E73" stroke-width="2"/>
+<text x="442.22" y="38.5" font-size="11" fill="#1A1A1A">generous</text>
+<text x="458.83" y="177.5" font-size="10.5" fill="#1A1A1A" text-anchor="middle">0.500</text>
+<text x="508.5" y="24" font-size="14" fill="#1A1A1A" font-weight="700">c</text>
+<path d="M542.5 284.5L542.5 284.5L546.79 252.02L601.55 252.02L605.83 284.5L618.85 185.83L656.15 185.83L669.17 284.5L685 164.5L716.67 164.5L732.5 284.5L732.5 284.5Z" fill="#E9EBEE"/>
+<path d="M542.5 284.5L546.79 252.02L601.55 252.02L605.83 284.5L618.85 185.83L656.15 185.83L669.17 284.5L685 164.5L716.67 164.5L732.5 284.5" fill="none" stroke="#1A1A1A" stroke-width="1.5"/>
+<path d="M656.54 284.5L656.54 116.5" fill="none" stroke="#1A1A1A" stroke-width="1.25"/>
+<path d="M542.5 44.5L542.5 284.5L732.5 284.5" fill="none" stroke="#1A1A1A"/>
+<text x="542.5" y="300.5" font-size="11" fill="#5F6368" text-anchor="middle">0</text>
+<text x="605.83" y="300.5" font-size="11" fill="#5F6368" text-anchor="middle">10</text>
+<text x="669.17" y="300.5" font-size="11" fill="#5F6368" text-anchor="middle">20</text>
+<text x="732.5" y="300.5" font-size="11" fill="#5F6368" text-anchor="middle">30</text>
+<path d="M542.5 284.5L542.5 288.5M605.83 284.5L605.83 288.5M669.17 284.5L669.17 288.5M732.5 284.5L732.5 288.5" fill="none" stroke="#1A1A1A"/>
+<text x="534.5" y="288.5" font-size="11" fill="#5F6368" text-anchor="end">0</text>
+<text x="534.5" y="168.5" font-size="11" fill="#5F6368" text-anchor="end">0.5</text>
+<text x="534.5" y="48.5" font-size="11" fill="#5F6368" text-anchor="end">1</text>
+<path d="M542.5 284.5L538.5 284.5M542.5 164.5L538.5 164.5M542.5 44.5L538.5 44.5" fill="none" stroke="#1A1A1A"/>
+<text x="637.5" y="318.5" font-size="12" fill="#1A1A1A" text-anchor="middle">tip (%)</text>
+<text x="661.54" y="124.5" font-size="10.5" fill="#1A1A1A">centroid 18.006</text>
+</svg>

@@ -1,0 +1,85 @@
+# Lotfi conformance model (original): smooth output terms under Integration.Auto. The implications and aggregations
+# have exact forms, so Auto replaces every smooth term by its adaptive piecewise-linear interpolant (SPEC 2.4: uniform
+# seeds plus the shape's characteristic points, refined to a fixed tolerance) and integrates exactly; the result pins
+# the interpolation, not a sampling scheme.
+Engine: smooth_auto
+description: Mamdani with every smooth output term type, evaluated with Integration.Auto.
+InputVariable: a
+  description: smooth input
+  enabled: true
+  range: 0.000 10.000
+  lock-range: false
+  term: low Gaussian 0.000 2.500
+  term: mid Bell 5.000 2.000 3.000
+  term: high Sigmoid 7.000 1.500
+InputVariable: b
+  description: second input
+  enabled: true
+  range: -1.000 1.000
+  lock-range: true
+  term: neg ZShape -1.000 0.200
+  term: pos SShape -0.200 1.000
+OutputVariable: y_centroid
+  description: centroid, Maximum aggregation
+  enabled: true
+  range: 0.000 50.000
+  lock-range: false
+  aggregation: Maximum
+  # lotfi: integration Auto
+  defuzzifier: Centroid
+  default: nan
+  lock-previous: false
+  term: g Gaussian 10.000 4.000
+  term: bell Bell 25.000 6.000 2.500
+  term: cos Cosine 35.000 14.000 0.900
+  term: spike Spike 45.000 8.000
+  term: pi PiShape 5.000 15.000 20.000 30.000 0.800
+  term: gp GaussianProduct 20.000 3.000 28.000 5.000
+  term: sd SigmoidDifference 15.000 0.800 0.600 40.000 0.900
+  term: sp SigmoidProduct 30.000 1.200 -1.000 45.000
+  term: con Concave 20.000 40.000
+  term: zs ZShape 0.000 18.000
+  term: ss SShape 32.000 50.000
+OutputVariable: y_bisector
+  description: bisector, BoundedSum aggregation
+  enabled: true
+  range: 0.000 50.000
+  lock-range: false
+  aggregation: BoundedSum
+  # lotfi: integration Auto
+  defuzzifier: Bisector
+  default: nan
+  lock-previous: false
+  term: g Gaussian 10.000 4.000
+  term: bell Bell 25.000 6.000 2.500
+  term: cos Cosine 35.000 14.000 0.900
+  term: spike Spike 45.000 8.000
+OutputVariable: y_lom
+  description: largest of maxima
+  enabled: true
+  range: 0.000 50.000
+  lock-range: false
+  aggregation: Maximum
+  # lotfi: integration Auto
+  defuzzifier: LargestOfMaximum
+  default: nan
+  lock-previous: false
+  term: pi PiShape 5.000 15.000 20.000 30.000 0.800
+  term: gp GaussianProduct 20.000 3.000 28.000 5.000
+  term: con Concave 20.000 40.000
+RuleBlock: rules
+  description:
+  enabled: true
+  conjunction: AlgebraicProduct
+  disjunction: Maximum
+  implication: AlgebraicProduct
+  activation: General
+  rule: if a is low then y_centroid is g and y_bisector is g and y_lom is pi
+  rule: if a is low and b is pos then y_centroid is zs
+  rule: if a is mid then y_centroid is bell and y_bisector is bell and y_lom is gp
+  rule: if a is mid and b is neg then y_centroid is pi with 0.7
+  rule: if a is mid or b is pos then y_centroid is gp and y_bisector is cos with 0.6
+  rule: if a is high then y_centroid is cos and y_bisector is spike and y_lom is con
+  rule: if a is high and b is pos then y_centroid is spike and y_centroid is ss
+  rule: if a is very high then y_centroid is sd and y_centroid is con with 0.5
+  rule: if b is neg then y_centroid is sp with 0.4

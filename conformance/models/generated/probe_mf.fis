@@ -1,0 +1,175 @@
+[System]
+Name='probe_mf'
+Type='sugeno'
+Version=2.0
+NumInputs=2
+NumOutputs=15
+NumRules=30
+AndMethod='prod'
+OrMethod='max'
+ImpMethod='prod'
+AggMethod='sum'
+DefuzzMethod='wtsum'
+
+[Input1]
+Name='x'
+Range=[0 10]
+NumMFs=15
+MF1='trimf':'trimf',[2 5 8]
+MF2='trapmf':'trapmf',[1 3 6 9]
+MF3='trapl':'trapmf',[-1 0 3 6]
+MF4='trapr':'trapmf',[5 8 10 11]
+MF5='gaussmf':'gaussmf',[1.3 5]
+MF6='gauss2mf':'gauss2mf',[1 3 1.5 6]
+MF7='gbellmf':'gbellmf',[1.2 3 5]
+MF8='sigmf':'sigmf',[1.5 5]
+MF9='sigmfneg':'sigmf',[-1.5 5]
+MF10='dsigmf':'dsigmf',[3 2 3 8]
+MF11='dsigmfbig':'dsigmf',[3 2 -3 8]
+MF12='psigmf':'psigmf',[3 2 -3 8]
+MF13='zmf':'zmf',[3 7]
+MF14='smf':'smf',[3 7]
+MF15='pimf':'pimf',[1 3 6 9]
+
+[Input2]
+Name='bias'
+Range=[0 10]
+NumMFs=1
+MF1='always':'trapmf',[-1 0 10 11]
+
+[Output1]
+Name='m_trimf'
+Range=[0 1]
+NumMFs=2
+MF1='one':'constant',[1]
+MF2='zero':'constant',[0]
+
+[Output2]
+Name='m_trapmf'
+Range=[0 1]
+NumMFs=2
+MF1='one':'constant',[1]
+MF2='zero':'constant',[0]
+
+[Output3]
+Name='m_trapl'
+Range=[0 1]
+NumMFs=2
+MF1='one':'constant',[1]
+MF2='zero':'constant',[0]
+
+[Output4]
+Name='m_trapr'
+Range=[0 1]
+NumMFs=2
+MF1='one':'constant',[1]
+MF2='zero':'constant',[0]
+
+[Output5]
+Name='m_gaussmf'
+Range=[0 1]
+NumMFs=2
+MF1='one':'constant',[1]
+MF2='zero':'constant',[0]
+
+[Output6]
+Name='m_gauss2mf'
+Range=[0 1]
+NumMFs=2
+MF1='one':'constant',[1]
+MF2='zero':'constant',[0]
+
+[Output7]
+Name='m_gbellmf'
+Range=[0 1]
+NumMFs=2
+MF1='one':'constant',[1]
+MF2='zero':'constant',[0]
+
+[Output8]
+Name='m_sigmf'
+Range=[0 1]
+NumMFs=2
+MF1='one':'constant',[1]
+MF2='zero':'constant',[0]
+
+[Output9]
+Name='m_sigmfneg'
+Range=[0 1]
+NumMFs=2
+MF1='one':'constant',[1]
+MF2='zero':'constant',[0]
+
+[Output10]
+Name='m_dsigmf'
+Range=[0 1]
+NumMFs=2
+MF1='one':'constant',[1]
+MF2='zero':'constant',[0]
+
+[Output11]
+Name='m_dsigmfbig'
+Range=[0 1]
+NumMFs=2
+MF1='one':'constant',[1]
+MF2='zero':'constant',[0]
+
+[Output12]
+Name='m_psigmf'
+Range=[0 1]
+NumMFs=2
+MF1='one':'constant',[1]
+MF2='zero':'constant',[0]
+
+[Output13]
+Name='m_zmf'
+Range=[0 1]
+NumMFs=2
+MF1='one':'constant',[1]
+MF2='zero':'constant',[0]
+
+[Output14]
+Name='m_smf'
+Range=[0 1]
+NumMFs=2
+MF1='one':'constant',[1]
+MF2='zero':'constant',[0]
+
+[Output15]
+Name='m_pimf'
+Range=[0 1]
+NumMFs=2
+MF1='one':'constant',[1]
+MF2='zero':'constant',[0]
+
+[Rules]
+1 0, 1 0 0 0 0 0 0 0 0 0 0 0 0 0 0 (1) : 1
+2 0, 0 1 0 0 0 0 0 0 0 0 0 0 0 0 0 (1) : 1
+3 0, 0 0 1 0 0 0 0 0 0 0 0 0 0 0 0 (1) : 1
+4 0, 0 0 0 1 0 0 0 0 0 0 0 0 0 0 0 (1) : 1
+5 0, 0 0 0 0 1 0 0 0 0 0 0 0 0 0 0 (1) : 1
+6 0, 0 0 0 0 0 1 0 0 0 0 0 0 0 0 0 (1) : 1
+7 0, 0 0 0 0 0 0 1 0 0 0 0 0 0 0 0 (1) : 1
+8 0, 0 0 0 0 0 0 0 1 0 0 0 0 0 0 0 (1) : 1
+9 0, 0 0 0 0 0 0 0 0 1 0 0 0 0 0 0 (1) : 1
+10 0, 0 0 0 0 0 0 0 0 0 1 0 0 0 0 0 (1) : 1
+11 0, 0 0 0 0 0 0 0 0 0 0 1 0 0 0 0 (1) : 1
+12 0, 0 0 0 0 0 0 0 0 0 0 0 1 0 0 0 (1) : 1
+13 0, 0 0 0 0 0 0 0 0 0 0 0 0 1 0 0 (1) : 1
+14 0, 0 0 0 0 0 0 0 0 0 0 0 0 0 1 0 (1) : 1
+15 0, 0 0 0 0 0 0 0 0 0 0 0 0 0 0 1 (1) : 1
+0 1, 2 0 0 0 0 0 0 0 0 0 0 0 0 0 0 (1) : 1
+0 1, 0 2 0 0 0 0 0 0 0 0 0 0 0 0 0 (1) : 1
+0 1, 0 0 2 0 0 0 0 0 0 0 0 0 0 0 0 (1) : 1
+0 1, 0 0 0 2 0 0 0 0 0 0 0 0 0 0 0 (1) : 1
+0 1, 0 0 0 0 2 0 0 0 0 0 0 0 0 0 0 (1) : 1
+0 1, 0 0 0 0 0 2 0 0 0 0 0 0 0 0 0 (1) : 1
+0 1, 0 0 0 0 0 0 2 0 0 0 0 0 0 0 0 (1) : 1
+0 1, 0 0 0 0 0 0 0 2 0 0 0 0 0 0 0 (1) : 1
+0 1, 0 0 0 0 0 0 0 0 2 0 0 0 0 0 0 (1) : 1
+0 1, 0 0 0 0 0 0 0 0 0 2 0 0 0 0 0 (1) : 1
+0 1, 0 0 0 0 0 0 0 0 0 0 2 0 0 0 0 (1) : 1
+0 1, 0 0 0 0 0 0 0 0 0 0 0 2 0 0 0 (1) : 1
+0 1, 0 0 0 0 0 0 0 0 0 0 0 0 2 0 0 (1) : 1
+0 1, 0 0 0 0 0 0 0 0 0 0 0 0 0 2 0 (1) : 1
+0 1, 0 0 0 0 0 0 0 0 0 0 0 0 0 0 2 (1) : 1

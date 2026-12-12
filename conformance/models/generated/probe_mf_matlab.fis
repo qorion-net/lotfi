@@ -1,0 +1,265 @@
+[System]
+Name='probe_mf_matlab'
+Type='sugeno'
+Version=2.0
+NumInputs=2
+NumOutputs=24
+NumRules=48
+AndMethod='prod'
+OrMethod='probor'
+ImpMethod='prod'
+AggMethod='sum'
+DefuzzMethod='wtsum'
+
+[Input1]
+Name='x'
+Range=[0 10]
+NumMFs=24
+MF1='trimf':'trimf',[2 5 8]
+MF2='trimf_l':'trimf',[0 0 5]
+MF3='trimf_r':'trimf',[5 10 10]
+MF4='trapmf':'trapmf',[1 3 6 9]
+MF5='trapmf_l':'trapmf',[0 0 3 6]
+MF6='trapmf_r':'trapmf',[5 8 10 10]
+MF7='trapmf_out':'trapmf',[-1 0 3 6]
+MF8='gaussmf':'gaussmf',[1.3 5]
+MF9='gauss2mf':'gauss2mf',[1 3 1.5 6]
+MF10='gauss2mf_x':'gauss2mf',[1 6 1.5 3]
+MF11='gbellmf':'gbellmf',[1.2 3 5]
+MF12='gbellmf_flat':'gbellmf',[2 0.5 5]
+MF13='sigmf':'sigmf',[1.5 5]
+MF14='sigmf_neg':'sigmf',[-1.5 5]
+MF15='dsigmf':'dsigmf',[3 2 3 8]
+MF16='dsigmf_neg':'dsigmf',[3 2 -3 8]
+MF17='psigmf':'psigmf',[3 2 -3 8]
+MF18='zmf':'zmf',[3 7]
+MF19='zmf_step':'zmf',[4 4]
+MF20='smf':'smf',[3 7]
+MF21='pimf':'pimf',[1 3 6 9]
+MF22='pimf_peak':'pimf',[1 5 5 9]
+MF23='linsmf':'linsmf',[2 8]
+MF24='linzmf':'linzmf',[2 8]
+
+[Input2]
+Name='bias'
+Range=[0 10]
+NumMFs=1
+MF1='always':'trapmf',[-1 0 10 11]
+
+[Output1]
+Name='m_trimf'
+Range=[0 1]
+NumMFs=2
+MF1='one':'constant',[1]
+MF2='zero':'constant',[0]
+
+[Output2]
+Name='m_trimf_l'
+Range=[0 1]
+NumMFs=2
+MF1='one':'constant',[1]
+MF2='zero':'constant',[0]
+
+[Output3]
+Name='m_trimf_r'
+Range=[0 1]
+NumMFs=2
+MF1='one':'constant',[1]
+MF2='zero':'constant',[0]
+
+[Output4]
+Name='m_trapmf'
+Range=[0 1]
+NumMFs=2
+MF1='one':'constant',[1]
+MF2='zero':'constant',[0]
+
+[Output5]
+Name='m_trapmf_l'
+Range=[0 1]
+NumMFs=2
+MF1='one':'constant',[1]
+MF2='zero':'constant',[0]
+
+[Output6]
+Name='m_trapmf_r'
+Range=[0 1]
+NumMFs=2
+MF1='one':'constant',[1]
+MF2='zero':'constant',[0]
+
+[Output7]
+Name='m_trapmf_out'
+Range=[0 1]
+NumMFs=2
+MF1='one':'constant',[1]
+MF2='zero':'constant',[0]
+
+[Output8]
+Name='m_gaussmf'
+Range=[0 1]
+NumMFs=2
+MF1='one':'constant',[1]
+MF2='zero':'constant',[0]
+
+[Output9]
+Name='m_gauss2mf'
+Range=[0 1]
+NumMFs=2
+MF1='one':'constant',[1]
+MF2='zero':'constant',[0]
+
+[Output10]
+Name='m_gauss2mf_x'
+Range=[0 1]
+NumMFs=2
+MF1='one':'constant',[1]
+MF2='zero':'constant',[0]
+
+[Output11]
+Name='m_gbellmf'
+Range=[0 1]
+NumMFs=2
+MF1='one':'constant',[1]
+MF2='zero':'constant',[0]
+
+[Output12]
+Name='m_gbellmf_flat'
+Range=[0 1]
+NumMFs=2
+MF1='one':'constant',[1]
+MF2='zero':'constant',[0]
+
+[Output13]
+Name='m_sigmf'
+Range=[0 1]
+NumMFs=2
+MF1='one':'constant',[1]
+MF2='zero':'constant',[0]
+
+[Output14]
+Name='m_sigmf_neg'
+Range=[0 1]
+NumMFs=2
+MF1='one':'constant',[1]
+MF2='zero':'constant',[0]
+
+[Output15]
+Name='m_dsigmf'
+Range=[0 1]
+NumMFs=2
+MF1='one':'constant',[1]
+MF2='zero':'constant',[0]
+
+[Output16]
+Name='m_dsigmf_neg'
+Range=[0 1]
+NumMFs=2
+MF1='one':'constant',[1]
+MF2='zero':'constant',[0]
+
+[Output17]
+Name='m_psigmf'
+Range=[0 1]
+NumMFs=2
+MF1='one':'constant',[1]
+MF2='zero':'constant',[0]
+
+[Output18]
+Name='m_zmf'
+Range=[0 1]
+NumMFs=2
+MF1='one':'constant',[1]
+MF2='zero':'constant',[0]
+
+[Output19]
+Name='m_zmf_step'
+Range=[0 1]
+NumMFs=2
+MF1='one':'constant',[1]
+MF2='zero':'constant',[0]
+
+[Output20]
+Name='m_smf'
+Range=[0 1]
+NumMFs=2
+MF1='one':'constant',[1]
+MF2='zero':'constant',[0]
+
+[Output21]
+Name='m_pimf'
+Range=[0 1]
+NumMFs=2
+MF1='one':'constant',[1]
+MF2='zero':'constant',[0]
+
+[Output22]
+Name='m_pimf_peak'
+Range=[0 1]
+NumMFs=2
+MF1='one':'constant',[1]
+MF2='zero':'constant',[0]
+
+[Output23]
+Name='m_linsmf'
+Range=[0 1]
+NumMFs=2
+MF1='one':'constant',[1]
+MF2='zero':'constant',[0]
+
+[Output24]
+Name='m_linzmf'
+Range=[0 1]
+NumMFs=2
+MF1='one':'constant',[1]
+MF2='zero':'constant',[0]
+
+[Rules]
+1 0, 1 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 (1) : 1
+2 0, 0 1 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 (1) : 1
+3 0, 0 0 1 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 (1) : 1
+4 0, 0 0 0 1 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 (1) : 1
+5 0, 0 0 0 0 1 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 (1) : 1
+6 0, 0 0 0 0 0 1 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 (1) : 1
+7 0, 0 0 0 0 0 0 1 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 (1) : 1
+8 0, 0 0 0 0 0 0 0 1 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 (1) : 1
+9 0, 0 0 0 0 0 0 0 0 1 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 (1) : 1
+10 0, 0 0 0 0 0 0 0 0 0 1 0 0 0 0 0 0 0 0 0 0 0 0 0 0 (1) : 1
+11 0, 0 0 0 0 0 0 0 0 0 0 1 0 0 0 0 0 0 0 0 0 0 0 0 0 (1) : 1
+12 0, 0 0 0 0 0 0 0 0 0 0 0 1 0 0 0 0 0 0 0 0 0 0 0 0 (1) : 1
+13 0, 0 0 0 0 0 0 0 0 0 0 0 0 1 0 0 0 0 0 0 0 0 0 0 0 (1) : 1
+14 0, 0 0 0 0 0 0 0 0 0 0 0 0 0 1 0 0 0 0 0 0 0 0 0 0 (1) : 1
+15 0, 0 0 0 0 0 0 0 0 0 0 0 0 0 0 1 0 0 0 0 0 0 0 0 0 (1) : 1
+16 0, 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 1 0 0 0 0 0 0 0 0 (1) : 1
+17 0, 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 1 0 0 0 0 0 0 0 (1) : 1
+18 0, 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 1 0 0 0 0 0 0 (1) : 1
+19 0, 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 1 0 0 0 0 0 (1) : 1
+20 0, 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 1 0 0 0 0 (1) : 1
+21 0, 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 1 0 0 0 (1) : 1
+22 0, 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 1 0 0 (1) : 1
+23 0, 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 1 0 (1) : 1
+24 0, 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 1 (1) : 1
+0 1, 2 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 (1) : 1
+0 1, 0 2 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 (1) : 1
+0 1, 0 0 2 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 (1) : 1
+0 1, 0 0 0 2 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 (1) : 1
+0 1, 0 0 0 0 2 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 (1) : 1
+0 1, 0 0 0 0 0 2 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 (1) : 1
+0 1, 0 0 0 0 0 0 2 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 (1) : 1
+0 1, 0 0 0 0 0 0 0 2 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 (1) : 1
+0 1, 0 0 0 0 0 0 0 0 2 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 (1) : 1
+0 1, 0 0 0 0 0 0 0 0 0 2 0 0 0 0 0 0 0 0 0 0 0 0 0 0 (1) : 1
+0 1, 0 0 0 0 0 0 0 0 0 0 2 0 0 0 0 0 0 0 0 0 0 0 0 0 (1) : 1
+0 1, 0 0 0 0 0 0 0 0 0 0 0 2 0 0 0 0 0 0 0 0 0 0 0 0 (1) : 1
+0 1, 0 0 0 0 0 0 0 0 0 0 0 0 2 0 0 0 0 0 0 0 0 0 0 0 (1) : 1
+0 1, 0 0 0 0 0 0 0 0 0 0 0 0 0 2 0 0 0 0 0 0 0 0 0 0 (1) : 1
+0 1, 0 0 0 0 0 0 0 0 0 0 0 0 0 0 2 0 0 0 0 0 0 0 0 0 (1) : 1
+0 1, 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 2 0 0 0 0 0 0 0 0 (1) : 1
+0 1, 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 2 0 0 0 0 0 0 0 (1) : 1
+0 1, 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 2 0 0 0 0 0 0 (1) : 1
+0 1, 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 2 0 0 0 0 0 (1) : 1
+0 1, 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 2 0 0 0 0 (1) : 1
+0 1, 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 2 0 0 0 (1) : 1
+0 1, 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 2 0 0 (1) : 1
+0 1, 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 2 0 (1) : 1
+0 1, 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 2 (1) : 1

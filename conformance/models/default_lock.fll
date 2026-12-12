@@ -1,0 +1,72 @@
+# Gaps in rule coverage plus default / lock-range behaviour on inputs and outputs.
+Engine: default_lock
+description: Input x is locked to its range, input y is not; outputs differ in default and lock-range.
+InputVariable: x
+  description: locked input
+  enabled: true
+  range: 0.000 10.000
+  lock-range: true
+  term: low Trapezoid 0.000 0.000 1.000 3.000
+  term: high Trapezoid 7.000 9.000 10.000 10.000
+InputVariable: y
+  description: unlocked input
+  enabled: true
+  range: 0.000 10.000
+  lock-range: false
+  term: near Trapezoid 0.000 0.000 2.000 4.000
+  term: far Trapezoid 6.000 8.000 10.000 10.000
+OutputVariable: out1
+  description: default inside the range
+  enabled: true
+  range: 0.000 100.000
+  lock-range: true
+  aggregation: Maximum
+  defuzzifier: Centroid 300
+  default: 42.000
+  lock-previous: false
+  term: lo Triangle 10.000 25.000 40.000
+  term: hi Triangle 60.000 75.000 90.000
+OutputVariable: out2
+  description: default is NaN (reported as null)
+  enabled: true
+  range: 0.000 100.000
+  lock-range: false
+  aggregation: Maximum
+  defuzzifier: Centroid 300
+  default: nan
+  lock-previous: false
+  term: lo Triangle 10.000 25.000 40.000
+  term: hi Triangle 60.000 75.000 90.000
+OutputVariable: out3
+  description: default above the range, lock-range clips it
+  enabled: true
+  range: 0.000 100.000
+  lock-range: true
+  aggregation: Maximum
+  defuzzifier: Centroid 300
+  default: 150.000
+  lock-previous: false
+  term: hi Triangle 60.000 75.000 90.000
+OutputVariable: out4
+  description: default below the range, no clipping
+  enabled: true
+  range: 0.000 100.000
+  lock-range: false
+  aggregation: Maximum
+  defuzzifier: Centroid 300
+  default: -20.000
+  lock-previous: false
+  term: lo Triangle 10.000 25.000 40.000
+RuleBlock: mamdani
+  description:
+  enabled: true
+  conjunction: Minimum
+  disjunction: Maximum
+  implication: Minimum
+  activation: General
+  rule: if x is low then out1 is lo
+  rule: if x is high then out1 is hi
+  rule: if y is near then out2 is lo
+  rule: if y is far then out2 is hi
+  rule: if x is low and y is near then out3 is hi
+  rule: if x is high or y is far then out4 is lo

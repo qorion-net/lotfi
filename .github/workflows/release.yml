@@ -1,0 +1,217 @@
+name: Release
+
+# A pushed tag vX.Y.Z releases that version. A manual run (Actions > Release > Run workflow) is a rehearsal: it builds,
+# tests and packs the version in Directory.Build.props and signs in to NuGet, but publishes nothing.
+on:
+  push:
+    tags: ["v*"]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+env:
+  DOTNET_NOLOGO: true
+  DOTNET_CLI_TELEMETRY_OPTOUT: true
+
+jobs:
+  build:
+    name: Build, test, pack
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v7
+
+      - name: Determine the version
+        run: |
+          if [ "$GITHUB_EVENT_NAME" = "push" ]; then
+            version="${GITHUB_REF_NAME#v}"
+          else
+            version="$(sed -n 's:.*<Version>\(.*\)</Version>.*:\1:p' Directory.Build.props | head -1)"
+          fi
+          [ -n "$version" ] || { echo "::error::could not determine the version"; exit 1; }
+          echo "VERSION=$version" >> "$GITHUB_ENV"
+          echo "Version $version ($GITHUB_EVENT_NAME)"
+
+      - name: Setup .NET 10 and 8
+        uses: actions/setup-dotnet@v6
+        with:
+          dotnet-version: |
+            8.0.x
+            10.0.x
+
+      - name: Build
+        run: dotnet build Lotfi.slnx -c Release -p:ContinuousIntegrationBuild=true
+
+      - name: Unit tests
+        run: |
+          dotnet test tests/Lotfi.Tests/Lotfi.Tests.csproj -c Release --no-build -f net10.0
+          dotnet test tests/Lotfi.Tests/Lotfi.Tests.csproj -c Release --no-build -f net8.0
+
+      - name: Conformance tests
+        run: |
+          dotnet test tests/Lotfi.Conformance.Tests/Lotfi.Conformance.Tests.csproj -c Release --no-build -f net10.0
+          dotnet test tests/Lotfi.Conformance.Tests/Lotfi.Conformance.Tests.csproj -c Release --no-build -f net8.0
+
+      - name: Tests against the netstandard2.1 build of the library
+        run: |
+          dotnet test tests/Lotfi.Tests/Lotfi.Tests.csproj -c Release -f net10.0 -p:LotfiTestNetStandard=true -p:ContinuousIntegrationBuild=true --artifacts-path "${{ runner.temp }}/artifacts-netstandard"
+          dotnet test tests/Lotfi.Conformance.Tests/Lotfi.Conformance.Tests.csproj -c Release -f net10.0 -p:LotfiTestNetStandard=true -p:ContinuousIntegrationBuild=true --artifacts-path "${{ runner.temp }}/artifacts-netstandard"
+
+      - name: C++ tests
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y g++-14
+          cmake -S cpp -B "${{ runner.temp }}/cpp-build" -DCMAKE_BUILD_TYPE=Release -DCMAKE_CXX_COMPILER=g++-14
+          cmake --build "${{ runner.temp }}/cpp-build" --parallel
+          ctest --test-dir "${{ runner.temp }}/cpp-build" --output-on-failure
+
+      - name: Pack
+        run: dotnet pack src/Lotfi/Lotfi.csproj -c Release -p:ContinuousIntegrationBuild=true -o nupkg
+
+      - name: Build the Unity package
+        shell: pwsh
+        run: |
+          ./unity/tools/Update-UnityMeta.ps1 -Check
+          ./unity/build-package.ps1 -OutputPath "${{ runner.temp }}/unity-dist" -ArtifactsPath "${{ runner.temp }}/unity-build"
+
+      - name: Check that the Unity package version matches the release
+        run: |
+          tag="$VERSION"
+          version="$(grep -m1 '"version"' unity/net.qorion.lotfi/package.json | sed -E 's/.*"version"[[:space:]]*:[[:space:]]*"([^"]+)".*/\1/')"
+          if [ "$version" != "$tag" ]; then
+            echo "::error::tag v$tag does not match unity/net.qorion.lotfi/package.json version $version"
+            exit 1
+          fi
+          mkdir -p unity-dist
+          cp "${{ runner.temp }}"/unity-dist/*.tgz unity-dist/
+          tar -czf unity-dist/upm-branch.tar.gz -C "${{ runner.temp }}/unity-dist/net.qorion.lotfi" .
+
+      # The Unreal plugin is source only: the zip holds the plugin folder (Lotfi/Lotfi.uplugin, ...), ready to copy into
+      # a project's Plugins folder.
+      - name: Package the Unreal plugin
+        run: |
+          tag="$VERSION"
+          version="$(grep -m1 '"VersionName"' unreal/Lotfi/Lotfi.uplugin | sed -E 's/.*"VersionName"[[:space:]]*:[[:space:]]*"([^"]+)".*/\1/')"
+          if [ "$version" != "$tag" ]; then
+            echo "::error::tag v$tag does not match unreal/Lotfi/Lotfi.uplugin VersionName $version"
+            exit 1
+          fi
+          mkdir -p unreal-dist
+          (cd unreal && zip -r -X -q "../unreal-dist/Lotfi-Unreal-$tag.zip" Lotfi)
+          unzip -l "unreal-dist/Lotfi-Unreal-$tag.zip" | tail -1
+
+      - name: Check that the NuGet package version matches the release
+        run: |
+          tag="$VERSION"
+          shopt -s nullglob
+          files=(nupkg/Lotfi.*.nupkg)
+          [ "${#files[@]}" -eq 1 ] || { echo "::error::expected exactly one Lotfi nupkg, found ${#files[@]}"; exit 1; }
+          name="$(basename "${files[0]}" .nupkg)"
+          version="${name#Lotfi.}"
+          if [ "$version" != "$tag" ]; then
+            echo "::error::tag v$tag does not match package version $version (check Directory.Build.props)"
+            exit 1
+          fi
+
+      - name: Extract release notes from CHANGELOG.md
+        run: |
+          tag="$VERSION"
+          awk -v ver="$tag" '
+            /^## \[/ { if (found) exit; if (index($0, "## [" ver "]") == 1) { found = 1; next } }
+            found { print }
+          ' CHANGELOG.md > release-notes.md
+          if [ ! -s release-notes.md ] || ! grep -q '[^[:space:]]' release-notes.md; then
+            echo "::error::CHANGELOG.md has no non-empty '## [$tag]' section"
+            exit 1
+          fi
+          cat release-notes.md
+
+      - uses: actions/upload-artifact@v7
+        with:
+          name: release
+          path: |
+            nupkg/*.nupkg
+            nupkg/*.snupkg
+            unity-dist/*
+            unreal-dist/*
+            release-notes.md
+          if-no-files-found: error
+
+  publish:
+    name: Publish to NuGet and GitHub
+    needs: build
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    environment: release
+    permissions:
+      contents: write   # create the GitHub Release
+      id-token: write   # NuGet Trusted Publishing (OIDC)
+    steps:
+      - uses: actions/download-artifact@v8
+        with:
+          name: release
+
+      - name: Setup .NET
+        uses: actions/setup-dotnet@v6
+        with:
+          dotnet-version: 10.0.x
+
+      # Trusted Publishing: exchanges the GitHub OIDC token for a short-lived NuGet API key.
+      # Requires the repository variable NUGET_USER (your nuget.org profile name).
+      - name: NuGet login (Trusted Publishing)
+        id: login
+        if: vars.NUGET_USER != ''
+        uses: NuGet/login@v1
+        with:
+          user: ${{ vars.NUGET_USER }}
+
+      # Falls back to the NUGET_API_KEY secret when Trusted Publishing is not configured.
+      - name: Push to NuGet
+        if: github.event_name == 'push'
+        env:
+          NUGET_KEY: ${{ steps.login.outputs.NUGET_API_KEY || secrets.NUGET_API_KEY }}
+        run: |
+          if [ -z "$NUGET_KEY" ]; then
+            echo "::error::Neither vars.NUGET_USER (Trusted Publishing) nor secrets.NUGET_API_KEY is configured"
+            exit 1
+          fi
+          # The matching .snupkg next to each .nupkg is pushed automatically.
+          dotnet nuget push "nupkg/*.nupkg" --api-key "$NUGET_KEY" --source https://api.nuget.org/v3/index.json --skip-duplicate
+
+      - name: Create GitHub Release
+        if: github.event_name == 'push'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          flags=()
+          case "$GITHUB_REF_NAME" in *-*) flags+=(--prerelease);; esac
+          gh release create "$GITHUB_REF_NAME" nupkg/*.nupkg nupkg/*.snupkg unity-dist/net.qorion.lotfi-*.tgz \
+            unreal-dist/Lotfi-Unreal-*.zip \
+            --repo "$GITHUB_REPOSITORY" \
+            --title "Lotfi ${GITHUB_REF_NAME#v}" \
+            --notes-file release-notes.md \
+            --verify-tag "${flags[@]}"
+
+      # The Unity package (with the prebuilt netstandard2.1 DLL) lives on its own history-less branch so it can be
+      # installed by git URL:  https://github.com/<owner>/lotfi.git#upm   (or pinned:  #upm/v0.1.0).
+      - name: Publish the Unity package to the upm branch
+        if: github.event_name == 'push'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          mkdir upm && tar -xzf unity-dist/upm-branch.tar.gz -C upm
+          cd upm
+          git init -q -b upm
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A
+          git commit -q -m "Lotfi ${GITHUB_REF_NAME#v} (Unity package)"
+          git tag "upm/${GITHUB_REF_NAME}"
+          git push --force "https://x-access-token:${GH_TOKEN}@github.com/${GITHUB_REPOSITORY}.git" upm "upm/${GITHUB_REF_NAME}"
+
+      - name: Rehearsal summary
+        if: github.event_name != 'push'
+        run: |
+          echo "Rehearsal only: nothing was published. Built:" >> "$GITHUB_STEP_SUMMARY"
+          find nupkg unity-dist unreal-dist -type f | sort | sed 's/^/- /' >> "$GITHUB_STEP_SUMMARY"

@@ -1,0 +1,74 @@
+Engine: smooth_auto
+InputVariable: a
+  enabled: true
+  range: 0 10
+  lock-range: false
+  term: low Gaussian 0 2.5
+  term: mid Bell 5 2 3
+  term: high Sigmoid 7 1.5
+InputVariable: b
+  enabled: true
+  range: -1 1
+  lock-range: true
+  term: neg ZShape -1 0.2
+  term: pos SShape -0.2 1
+OutputVariable: y_centroid
+  enabled: true
+  range: 0 50
+  lock-range: false
+  aggregation: Maximum
+  # lotfi: integration Auto
+  defuzzifier: Centroid 1000
+  default: nan
+  lock-previous: false
+  term: g Gaussian 10 4
+  term: bell Bell 25 6 2.5
+  term: cos Cosine 35 14 0.9
+  term: spike Spike 45 8
+  term: pi PiShape 5 15 20 30 0.8
+  term: gp GaussianProduct 20 3 28 5
+  term: sd SigmoidDifference 15 0.8 0.6 40 0.9
+  term: sp SigmoidProduct 30 1.2 -1 45
+  term: con Concave 20 40
+  term: zs ZShape 0 18
+  term: ss SShape 32 50
+OutputVariable: y_bisector
+  enabled: true
+  range: 0 50
+  lock-range: false
+  aggregation: BoundedSum
+  # lotfi: integration Auto
+  defuzzifier: Bisector 1000
+  default: nan
+  lock-previous: false
+  term: g Gaussian 10 4
+  term: bell Bell 25 6 2.5
+  term: cos Cosine 35 14 0.9
+  term: spike Spike 45 8
+OutputVariable: y_lom
+  enabled: true
+  range: 0 50
+  lock-range: false
+  aggregation: Maximum
+  # lotfi: integration Auto
+  defuzzifier: LargestOfMaximum 1000
+  default: nan
+  lock-previous: false
+  term: pi PiShape 5 15 20 30 0.8
+  term: gp GaussianProduct 20 3 28 5
+  term: con Concave 20 40
+RuleBlock: mamdani
+  enabled: true
+  conjunction: AlgebraicProduct
+  disjunction: Maximum
+  implication: AlgebraicProduct
+  activation: General
+  rule: if a is low then y_centroid is g and y_bisector is g and y_lom is pi
+  rule: if a is low and b is pos then y_centroid is zs
+  rule: if a is mid then y_centroid is bell and y_bisector is bell and y_lom is gp
+  rule: if a is mid and b is neg then y_centroid is pi with 0.7
+  rule: if a is mid or b is pos then y_centroid is gp and y_bisector is cos with 0.6
+  rule: if a is high then y_centroid is cos and y_bisector is spike and y_lom is con
+  rule: if a is high and b is pos then y_centroid is spike and y_centroid is ss
+  rule: if a is very high then y_centroid is sd and y_centroid is con with 0.5
+  rule: if b is neg then y_centroid is sp with 0.4

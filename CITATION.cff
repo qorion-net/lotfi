@@ -1,0 +1,23 @@
+cff-version: 1.2.0
+message: "If you use Lotfi in your work, please cite it as below."
+title: "Lotfi: exact fuzzy logic for .NET, Unity and Unreal Engine"
+type: software
+authors:
+  - name: Qorion
+    website: "https://qorion.net"
+version: 0.1.0
+date-released: "2026-12-01"
+license: MIT
+repository-code: "https://github.com/qorion-net/lotfi"
+url: "https://github.com/qorion-net/lotfi"
+abstract: >-
+  Lotfi is a fuzzy inference library (Mamdani, Takagi-Sugeno, Tsukamoto) that computes the centroid of
+  piecewise-linear output sets analytically instead of sampling them. Its results are checked against reference
+  values produced by pyfuzzylite, scikit-fuzzy, MATLAB's Fuzzy Logic Toolbox and GNU Octave's fuzzy-logic-toolkit.
+keywords:
+  - fuzzy logic
+  - fuzzy inference
+  - defuzzification
+  - Mamdani
+  - Takagi-Sugeno
+  - game AI

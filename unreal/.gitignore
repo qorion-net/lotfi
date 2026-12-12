@@ -1,0 +1,17 @@
+# Unreal Engine build products, caches and generated project files (the plugin and the demo project).
+Binaries/
+Intermediate/
+# The demo project holds no assets (its scene is built in C++); whatever the Editor saves there stays local.
+/LotfiDemo/Content/
+Saved/
+DerivedDataCache/
+.vs/
+*.sln
+*.slnx
+*.suo
+*.sdf
+*.opensdf
+*.VC.db
+*.VC.opendb
+.vsconfig
+*.code-workspace

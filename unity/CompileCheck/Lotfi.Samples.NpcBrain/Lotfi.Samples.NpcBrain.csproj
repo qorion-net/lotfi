@@ -1,0 +1,16 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <!--
+    Mirrors Samples~/NpcBrain/Presentation/Lotfi.Samples.NpcBrain.asmdef (references: Lotfi.Unity,
+    Lotfi.Samples.NpcBrain.Simulation, precompiled Lotfi.dll).
+  -->
+  <Import Project="..\UnityCompileCheck.props" />
+
+  <ItemGroup>
+    <Compile Include="$(UnityPackageRoot)Samples~\NpcBrain\Presentation\**\*.cs" />
+    <ProjectReference Include="$(LotfiProject)" />
+    <ProjectReference Include="..\Lotfi.Unity\Lotfi.Unity.csproj" />
+    <ProjectReference Include="..\Lotfi.Samples.NpcBrain.Simulation\Lotfi.Samples.NpcBrain.Simulation.csproj" />
+  </ItemGroup>
+
+</Project>

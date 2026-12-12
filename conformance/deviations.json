@@ -1,0 +1,167 @@
+{
+  "$comment": "Reviewed reference-tool behaviours that Lotfi deliberately does not reproduce. Each entry selects values of ONE suite with a case predicate (tag, inputs, range, condition; all given must hold) and optionally restricts them to some outputs. Selected values are still evaluated and reported (excluded / how many of them differ), but not asserted. Conditions are defined in tests/Lotfi.Conformance.Tests/Harness/DeviationList.cs and documented in conformance/README.md. Never loosen a tolerance instead of adding an entry here.",
+  "deviations": [
+    {
+      "id": "fl-sugeno-aggmax-same-term",
+      "suite": "fl-sugeno-const-aggmax",
+      "condition": "sameTermFiredTwice",
+      "kind": "tool-semantics",
+      "reason": "pyfuzzylite 8 combines the activations of fired rules that share a term with the output aggregation (here Maximum) before the weighted defuzzifier; Lotfi sums over every fired consequent (SPEC 2.5, FuzzyLite 6 / MATLAB). Informational suite."
+    },
+    {
+      "id": "octave-sugeno-const-wtaver-no-rule",
+      "suite": "octave-sugeno-const-wtaver",
+      "tag": "error",
+      "condition": "noRuleFired",
+      "kind": "tool-error",
+      "reason": "evalfis raises an error when no Sugeno rule fires (its aggregated singleton set is empty); Lotfi returns the output default (SPEC 2.5), for .fis the middle of the range, which MATLAB R2026b returns."
+    },
+    {
+      "id": "octave-sugeno-const-wtsum-no-rule",
+      "suite": "octave-sugeno-const-wtsum",
+      "tag": "error",
+      "condition": "noRuleFired",
+      "kind": "tool-error",
+      "reason": "evalfis raises an error when no Sugeno rule fires (its aggregated singleton set is empty); Lotfi returns the output default (SPEC 2.5), for .fis the middle of the range, which MATLAB R2026b returns."
+    },
+    {
+      "id": "octave-sugeno-linear-wtaver-no-rule",
+      "suite": "octave-sugeno-linear-wtaver",
+      "tag": "error",
+      "condition": "noRuleFired",
+      "kind": "tool-error",
+      "reason": "evalfis raises an error when no Sugeno rule fires (its aggregated singleton set is empty); Lotfi returns the output default (SPEC 2.5), for .fis the middle of the range, which MATLAB R2026b returns."
+    },
+    {
+      "id": "octave-sugeno-linear-wtsum-no-rule",
+      "suite": "octave-sugeno-linear-wtsum",
+      "tag": "error",
+      "condition": "noRuleFired",
+      "kind": "tool-error",
+      "reason": "evalfis raises an error when no Sugeno rule fires (its aggregated singleton set is empty); Lotfi returns the output default (SPEC 2.5), for .fis the middle of the range, which MATLAB R2026b returns."
+    },
+    {
+      "id": "octave-sugeno-const-wtaver-min-no-rule",
+      "suite": "octave-sugeno-const-wtaver-min",
+      "tag": "error",
+      "condition": "noRuleFired",
+      "kind": "tool-error",
+      "reason": "evalfis raises an error when no Sugeno rule fires (its aggregated singleton set is empty); Lotfi returns the output default (SPEC 2.5), for .fis the middle of the range, which MATLAB R2026b returns."
+    },
+    {
+      "id": "octave-sugeno-const-wtaver-alg-no-rule",
+      "suite": "octave-sugeno-const-wtaver-alg",
+      "tag": "error",
+      "condition": "noRuleFired",
+      "kind": "tool-error",
+      "reason": "evalfis raises an error when no Sugeno rule fires (its aggregated singleton set is empty); Lotfi returns the output default (SPEC 2.5), for .fis the middle of the range, which MATLAB R2026b returns."
+    },
+    {
+      "id": "octave-sugeno-const-wtaver-aggmax-no-rule",
+      "suite": "octave-sugeno-const-wtaver-aggmax",
+      "tag": "error",
+      "condition": "noRuleFired",
+      "kind": "tool-error",
+      "reason": "evalfis raises an error when no Sugeno rule fires (its aggregated singleton set is empty); Lotfi returns the output default (SPEC 2.5), for .fis the middle of the range, which MATLAB R2026b returns."
+    },
+    {
+      "id": "octave-sugeno-aggmax-same-term",
+      "suite": "octave-sugeno-const-wtaver-aggmax",
+      "condition": "sameTermFiredTwice",
+      "kind": "tool-semantics",
+      "reason": "The toolkit merges singletons at equal locations with AggMethod (here max) before wtaver; Lotfi sums over every fired consequent (SPEC 2.5), as MATLAB R2026b does (its readfis replaces a Sugeno AggMethod by sum). Informational suite."
+    },
+    {
+      "id": "octave-drastic-product-single-proposition",
+      "suite": "octave-fan-ops-e",
+      "condition": "singlePropositionPartial",
+      "kind": "tool-bug",
+      "reason": "The toolkit's drastic_product of a one-element antecedent vector returns 0 unless the element is 1 (rule 5, 'humidity is humid'); the degree of a single proposition is the proposition's degree (T(a, 1) = a), which Lotfi uses; MATLAB passes 1 for the unused input of an AND rule, which gives the same."
+    },
+    {
+      "id": "octave-dsigmf-clamp",
+      "suite": "octave-mf-probe",
+      "outputs": ["m_dsigmfbig"],
+      "range": {"x": [null, 5]},
+      "kind": "tool-semantics",
+      "reason": "The toolkit's dsigmf clamps f1 - f2 to [0, 1]; Lotfi reads dsigmf as |f1 - f2|, as MATLAB R2026b and FuzzyLite's SigmoidDifference do. They differ exactly where f1 < f2, which for dsigmfbig [3 2 -3 8] is x < 5."
+    },
+    {
+      "id": "sk-bisector-301-gap-bookkeeping",
+      "suite": "sk-tipper-bisector-301",
+      "condition": "skfuzzyBisectorAfterGap",
+      "kind": "tool-bug",
+      "reason": "skfuzzy 0.5.0 bisector reads the area left of the crossing segment from a table that holds 0 for skipped zero-area segments, so when the crossing segment follows a gap it solves for the whole half area inside one segment (e.g. 15 + sqrt(50) = 22.07 for a set symmetric about 12.5)."
+    },
+    {
+      "id": "sk-bisector-1001-gap-bookkeeping",
+      "suite": "sk-tipper-bisector-1001",
+      "condition": "skfuzzyBisectorAfterGap",
+      "kind": "tool-bug",
+      "reason": "skfuzzy 0.5.0 bisector reads the area left of the crossing segment from a table that holds 0 for skipped zero-area segments, so when the crossing segment follows a gap it solves for the whole half area inside one segment (e.g. 15 + sqrt(50) = 22.07 for a set symmetric about 12.5)."
+    },
+    {
+      "id": "skctrl-bisector-not-unique",
+      "suite": "skctrl-tipper-bisector",
+      "condition": "bisectorNotUnique",
+      "kind": "tool-semantics",
+      "reason": "Half the area lies left of a zero-membership gap, so every point of the gap is a bisector: skfuzzy returns (about) the gap's left end, Lotfi's exact mode the gap midpoint (SPEC 2.4)."
+    },
+    {
+      "id": "matlab-sugeno-rule-without-output-dispatch-wtaver",
+      "suite": "matlab-dispatch-wtaver",
+      "condition": "ruleWithoutOutputFired",
+      "kind": "tool-bug",
+      "reason": "MATLAB's evalfis counts a fired rule that leaves this output out (index 0) in the output's weighted average as if it proposed 0 (rules a=10 and b=20 both firing give a = b = 6.67); Lotfi averages over the rules that conclude the output (SPEC 2.5)."
+    },
+    {
+      "id": "matlab-sugeno-rule-without-output-dispatch-wtsum",
+      "suite": "matlab-dispatch-wtsum",
+      "condition": "noRuleFired",
+      "kind": "tool-bug",
+      "reason": "MATLAB's evalfis treats a fired rule that leaves this output out (index 0) as a fired rule proposing 0, so wtsum is 0 instead of the output default when only such rules fire; Lotfi applies the default when no rule concluding the output fired (SPEC 2.5)."
+    },
+    {
+      "id": "matlab-sugeno-rule-without-output-written-wtaver",
+      "suite": "matlab-written-sugeno-wtaver",
+      "condition": "ruleWithoutOutputFired",
+      "kind": "tool-bug",
+      "reason": "MATLAB's evalfis counts a fired rule that leaves this output out (index 0) in the output's weighted average as if it proposed 0 (rules a=10 and b=20 both firing give a = b = 6.67); Lotfi averages over the rules that conclude the output (SPEC 2.5)."
+    },
+    {
+      "id": "matlab-sugeno-rule-without-output-lotfi-wtsum",
+      "suite": "matlab-reads-lotfi-sugeno-wtsum",
+      "condition": "noRuleFired",
+      "kind": "tool-bug",
+      "reason": "MATLAB's evalfis treats a fired rule that leaves this output out (index 0) as a fired rule proposing 0, so wtsum is 0 instead of the output default when only such rules fire; Lotfi applies the default when no rule concluding the output fired (SPEC 2.5)."
+    },
+    {
+      "id": "matlab-trapmf-rounding-som-101",
+      "suite": "matlab-fan-som-101",
+      "inputs": [[12, 100]],
+      "kind": "tool-semantics",
+      "reason": "MATLAB's trapmf/trimf multiply by the reciprocal of the slope width: cold [-5 0 8 18] at 12 is 6*(1/10) = 0.6000000000000001, slow [0 15 40] at 9 is 0.6, so the clipped plateau starts one sample later than with Lotfi's quotients (0.6 for both)."
+    },
+    {
+      "id": "matlab-trapmf-rounding-som-1001",
+      "suite": "matlab-fan-som-1001",
+      "inputs": [[12, 100]],
+      "kind": "tool-semantics",
+      "reason": "MATLAB's trapmf/trimf multiply by the reciprocal of the slope width: cold [-5 0 8 18] at 12 is 6*(1/10) = 0.6000000000000001, slow [0 15 40] at 9 is 0.6, so the clipped plateau starts one sample later than with Lotfi's quotients (0.6 for both)."
+    },
+    {
+      "id": "matlab-trapmf-rounding-lom-101",
+      "suite": "matlab-fan-lom-101",
+      "inputs": [[12, 100]],
+      "kind": "tool-semantics",
+      "reason": "MATLAB's trapmf/trimf multiply by the reciprocal of the slope width: cold [-5 0 8 18] at 12 is 6*(1/10) = 0.6000000000000001, slow [0 15 40] at 25 is 15*(1/25) = 0.6, so the clipped plateau ends one sample earlier than with Lotfi's quotients (0.6 for both)."
+    },
+    {
+      "id": "matlab-trapmf-rounding-lom-1001",
+      "suite": "matlab-fan-lom-1001",
+      "inputs": [[12, 100]],
+      "kind": "tool-semantics",
+      "reason": "MATLAB's trapmf/trimf multiply by the reciprocal of the slope width: cold [-5 0 8 18] at 12 is 6*(1/10) = 0.6000000000000001, slow [0 15 40] at 25 is 15*(1/25) = 0.6, so the clipped plateau ends one sample earlier than with Lotfi's quotients (0.6 for both)."
+    }
+  ]
+}

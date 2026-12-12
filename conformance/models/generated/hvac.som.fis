@@ -1,0 +1,68 @@
+[System]
+Name='hvac'
+Type='mamdani'
+Version=2.0
+NumInputs=3
+NumOutputs=3
+NumRules=8
+AndMethod='min'
+OrMethod='max'
+ImpMethod='min'
+AggMethod='max'
+DefuzzMethod='som'
+
+[Input1]
+Name='temperature'
+Range=[10 35]
+NumMFs=3
+MF1='cold':'trapmf',[5 10 15 20]
+MF2='comfy':'trimf',[17 22 27]
+MF3='hot':'trapmf',[24 30 35 40]
+
+[Input2]
+Name='humidity'
+Range=[0 100]
+NumMFs=2
+MF1='dry':'gaussmf',[15 20]
+MF2='humid':'gauss2mf',[10 60 15 90]
+
+[Input3]
+Name='occupancy'
+Range=[0 40]
+NumMFs=2
+MF1='empty':'zmf',[0 8]
+MF2='busy':'smf',[5 30]
+
+[Output1]
+Name='heater'
+Range=[0 5]
+NumMFs=3
+MF1='off':'trimf',[0 0 1.5]
+MF2='low':'trimf',[0.5 2 3.5]
+MF3='high':'trapmf',[2.5 4 5 5]
+
+[Output2]
+Name='fan'
+Range=[200 1800]
+NumMFs=3
+MF1='quiet':'trimf',[200 200 800]
+MF2='normal':'trimf',[500 1000 1500]
+MF3='strong':'trimf',[1200 1800 1800]
+
+[Output3]
+Name='vent'
+Range=[-20 20]
+NumMFs=3
+MF1='close':'trimf',[-20 -20 0]
+MF2='keep':'trimf',[-10 0 10]
+MF3='open':'trimf',[0 20 20]
+
+[Rules]
+1 0 0, 3 1 1 (1) : 1
+2 0 1, 1 1 2 (1) : 1
+2 2 2, 1 2 3 (1) : 1
+3 0 0, 1 3 3 (1) : 1
+3 1 0, 0 2 0 (0.6) : 1
+-3 0 2, 2 0 0 (0.5) : 1
+1 2 0, 0 0 2 (1) : 2
+0 0 1, 0 1 0 (0) : 1

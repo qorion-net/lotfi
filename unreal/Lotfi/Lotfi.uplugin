@@ -1,0 +1,27 @@
+{
+	"FileVersion": 3,
+	"Version": 1,
+	"VersionName": "0.1.0",
+	"FriendlyName": "Lotfi",
+	"Description": "Exact fuzzy logic: load FuzzyLite (.fll) models and evaluate them at runtime with the same numbers as the Lotfi .NET and Unity packages.",
+	"Category": "AI",
+	"CreatedBy": "Qorion",
+	"CreatedByURL": "https://github.com/qorion-net/lotfi",
+	"DocsURL": "https://github.com/qorion-net/lotfi/tree/main/unreal",
+	"SupportURL": "https://github.com/qorion-net/lotfi/issues",
+	"CanContainContent": false,
+	"IsBetaVersion": true,
+	"Installed": false,
+	"Modules": [
+		{
+			"Name": "Lotfi",
+			"Type": "Runtime",
+			"LoadingPhase": "Default"
+		},
+		{
+			"Name": "LotfiEditor",
+			"Type": "Editor",
+			"LoadingPhase": "Default"
+		}
+	]
+}

@@ -1,0 +1,152 @@
+Engine: probe_logic
+InputVariable: a
+  enabled: true
+  range: 0 10
+  lock-range: false
+  term: on Ramp 0 10
+InputVariable: b
+  enabled: true
+  range: 0 10
+  lock-range: false
+  term: on Triangle 0 5 10
+InputVariable: c
+  enabled: true
+  range: 0 10
+  lock-range: false
+  term: on ZShape 2 8
+OutputVariable: p_and
+  enabled: true
+  range: 0 1
+  lock-range: false
+  aggregation: UnboundedSum
+  defuzzifier: WeightedSum
+  default: 0
+  lock-previous: false
+  term: one Constant 1
+OutputVariable: p_or
+  enabled: true
+  range: 0 1
+  lock-range: false
+  aggregation: UnboundedSum
+  defuzzifier: WeightedSum
+  default: 0
+  lock-previous: false
+  term: one Constant 1
+OutputVariable: p_and_or
+  enabled: true
+  range: 0 1
+  lock-range: false
+  aggregation: UnboundedSum
+  defuzzifier: WeightedSum
+  default: 0
+  lock-previous: false
+  term: one Constant 1
+OutputVariable: p_or_and
+  enabled: true
+  range: 0 1
+  lock-range: false
+  aggregation: UnboundedSum
+  defuzzifier: WeightedSum
+  default: 0
+  lock-previous: false
+  term: one Constant 1
+OutputVariable: p_paren_or_and
+  enabled: true
+  range: 0 1
+  lock-range: false
+  aggregation: UnboundedSum
+  defuzzifier: WeightedSum
+  default: 0
+  lock-previous: false
+  term: one Constant 1
+OutputVariable: p_paren_and_or
+  enabled: true
+  range: 0 1
+  lock-range: false
+  aggregation: UnboundedSum
+  defuzzifier: WeightedSum
+  default: 0
+  lock-previous: false
+  term: one Constant 1
+OutputVariable: p_chain_and
+  enabled: true
+  range: 0 1
+  lock-range: false
+  aggregation: UnboundedSum
+  defuzzifier: WeightedSum
+  default: 0
+  lock-previous: false
+  term: one Constant 1
+OutputVariable: p_chain_or
+  enabled: true
+  range: 0 1
+  lock-range: false
+  aggregation: UnboundedSum
+  defuzzifier: WeightedSum
+  default: 0
+  lock-previous: false
+  term: one Constant 1
+OutputVariable: p_hedged
+  enabled: true
+  range: 0 1
+  lock-range: false
+  aggregation: UnboundedSum
+  defuzzifier: WeightedSum
+  default: 0
+  lock-previous: false
+  term: one Constant 1
+OutputVariable: p_nested
+  enabled: true
+  range: 0 1
+  lock-range: false
+  aggregation: UnboundedSum
+  defuzzifier: WeightedSum
+  default: 0
+  lock-previous: false
+  term: one Constant 1
+OutputVariable: p_weight_half
+  enabled: true
+  range: 0 1
+  lock-range: false
+  aggregation: UnboundedSum
+  defuzzifier: WeightedSum
+  default: 0
+  lock-previous: false
+  term: one Constant 1
+OutputVariable: p_weight_quarter
+  enabled: true
+  range: 0 1
+  lock-range: false
+  aggregation: UnboundedSum
+  defuzzifier: WeightedSum
+  default: 0
+  lock-previous: false
+  term: one Constant 1
+OutputVariable: p_weight_hedge
+  enabled: true
+  range: 0 1
+  lock-range: false
+  aggregation: UnboundedSum
+  defuzzifier: WeightedSum
+  default: 0
+  lock-previous: false
+  term: one Constant 1
+RuleBlock: sugeno
+  enabled: true
+  conjunction: EinsteinProduct
+  disjunction: EinsteinSum
+  implication: AlgebraicProduct
+  activation: General
+  rule: if a is on and b is on then p_and is one
+  rule: if a is on or b is on then p_or is one
+  rule: if a is on and b is on or c is on then p_and_or is one
+  rule: if a is on or b is on and c is on then p_or_and is one
+  rule: if (a is on or b is on) and c is on then p_paren_or_and is one
+  rule: if a is on and (b is on or c is on) then p_paren_and_or is one
+  rule: if a is on and b is on and c is on then p_chain_and is one
+  rule: if a is on or b is on or c is on then p_chain_or is one
+  rule: if a is not on and b is very on or c is somewhat on then p_hedged is one
+  rule: if a is on and (b is on or c is on) or b is not on and c is on then p_nested is one
+  rule: if a is on and b is on then p_weight_half is one with 0.5
+  rule: if a is on or c is on then p_weight_quarter is one with 0.25
+  rule: if a is very on and c is on then p_weight_hedge is one with 0.8

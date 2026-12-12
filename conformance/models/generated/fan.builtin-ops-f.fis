@@ -1,0 +1,43 @@
+[System]
+Name='fan'
+Type='mamdani'
+Version=2.0
+NumInputs=2
+NumOutputs=1
+NumRules=6
+AndMethod='min'
+OrMethod='max'
+ImpMethod='min'
+AggMethod='sum'
+DefuzzMethod='centroid'
+
+[Input1]
+Name='temperature'
+Range=[0 40]
+NumMFs=3
+MF1='cold':'trapmf',[-5 0 8 18]
+MF2='warm':'trimf',[12 22 32]
+MF3='hot':'trapmf',[26 34 45 50]
+
+[Input2]
+Name='humidity'
+Range=[0 100]
+NumMFs=2
+MF1='dry':'trapmf',[-10 0 20 50]
+MF2='humid':'trapmf',[40 70 110 120]
+
+[Output1]
+Name='speed'
+Range=[0 100]
+NumMFs=3
+MF1='slow':'trimf',[0 15 40]
+MF2='medium':'trimf',[25 50 75]
+MF3='fast':'trimf',[60 85 100]
+
+[Rules]
+3 2, 3 (1) : 1
+2 2, 2 (1) : 1
+1 1, 1 (1) : 2
+-1 -1, 2 (0.8) : 1
+0 2, 3 (0.5) : 1
+2 -2, 1 (1) : 2

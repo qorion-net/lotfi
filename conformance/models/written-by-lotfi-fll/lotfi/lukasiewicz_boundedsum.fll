@@ -1,0 +1,83 @@
+Engine: lukasiewicz
+InputVariable: pressure
+  enabled: true
+  range: 0 10
+  lock-range: false
+  term: low Trapezoid -inf -inf 2 5
+  term: mid Triangle 2 5 8
+  term: high Trapezoid 5 8 inf inf
+InputVariable: flow
+  enabled: true
+  range: 0 1
+  lock-range: true
+  term: weak Ramp 0.6 0
+  term: strong Ramp 0.4 1
+OutputVariable: valve_centroid
+  enabled: true
+  range: 0 100
+  lock-range: false
+  aggregation: BoundedSum
+  # lotfi: integration Exact
+  defuzzifier: Centroid 1000
+  default: -1
+  lock-previous: false
+  term: shut Trapezoid -inf -inf 10 30
+  term: notch Rectangle 20 35 0.9
+  term: half Discrete 30 0 45 1 55 1 70 0
+  term: wide Triangle 60 60 85
+  term: open Triangle 75 100 125
+OutputVariable: valve_bisector
+  enabled: true
+  range: 0 100
+  lock-range: false
+  aggregation: BoundedSum
+  # lotfi: integration Exact
+  defuzzifier: Bisector 1000
+  default: -1
+  lock-previous: false
+  term: shut Trapezoid -inf -inf 10 30
+  term: notch Rectangle 20 35 0.9
+  term: half Discrete 30 0 45 1 55 1 70 0
+  term: wide Triangle 60 60 85
+  term: open Triangle 75 100 125
+OutputVariable: valve_som
+  enabled: true
+  range: 0 100
+  lock-range: false
+  aggregation: BoundedSum
+  # lotfi: integration Exact
+  defuzzifier: SmallestOfMaximum 1000
+  default: -1
+  lock-previous: false
+  term: shut Trapezoid -inf -inf 10 30
+  term: notch Rectangle 20 35 0.9
+  term: half Discrete 30 0 45 1 55 1 70 0
+  term: wide Triangle 60 60 85
+  term: open Triangle 75 100 125
+OutputVariable: valve_lom
+  enabled: true
+  range: 0 100
+  lock-range: false
+  aggregation: BoundedSum
+  # lotfi: integration Exact
+  defuzzifier: LargestOfMaximum 1000
+  default: -1
+  lock-previous: false
+  term: shut Trapezoid -inf -inf 10 30
+  term: notch Rectangle 20 35 0.9
+  term: half Discrete 30 0 45 1 55 1 70 0
+  term: wide Triangle 60 60 85
+  term: open Triangle 75 100 125
+RuleBlock: mamdani
+  enabled: true
+  conjunction: AlgebraicProduct
+  disjunction: AlgebraicSum
+  implication: BoundedDifference
+  activation: General
+  rule: if pressure is low then valve_centroid is shut and valve_bisector is shut and valve_som is shut and valve_lom is shut
+  rule: if pressure is low and flow is strong then valve_centroid is notch and valve_bisector is notch and valve_som is notch and valve_lom is notch with 0.9
+  rule: if pressure is mid then valve_centroid is half and valve_bisector is half and valve_som is half and valve_lom is half
+  rule: if pressure is mid and flow is weak then valve_centroid is notch and valve_bisector is notch and valve_som is notch and valve_lom is notch
+  rule: if pressure is high or flow is strong then valve_centroid is wide and valve_bisector is wide and valve_som is wide and valve_lom is wide with 0.8
+  rule: if pressure is high and flow is strong then valve_centroid is open and valve_bisector is open and valve_som is open and valve_lom is open
+  rule: if pressure is not low and flow is somewhat weak then valve_centroid is half and valve_bisector is half and valve_som is half and valve_lom is half with 0.6

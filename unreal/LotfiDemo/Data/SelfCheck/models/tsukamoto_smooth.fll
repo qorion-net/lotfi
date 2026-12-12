@@ -1,0 +1,35 @@
+# Tsukamoto with Sigmoid and Concave consequents. Gaussian inputs keep every activation strictly
+# positive and rule weights keep it below 1 for the Sigmoid terms (their inverse diverges at 0 and at 1).
+Engine: tsukamoto_smooth
+description: Every rule fires everywhere in the input range.
+InputVariable: x
+  description: single input
+  enabled: true
+  range: 0.000 10.000
+  lock-range: false
+  term: lo Gaussian 2.000 3.000
+  term: hi Gaussian 8.000 3.000
+OutputVariable: y
+  description: output
+  enabled: true
+  range: 0.000 100.000
+  lock-range: false
+  aggregation: none
+  defuzzifier: WeightedAverage
+  default: nan
+  lock-previous: false
+  term: s_up Sigmoid 50.000 0.120
+  term: s_down Sigmoid 40.000 -0.100
+  term: c_up Concave 30.000 80.000
+  term: r_up Ramp 10.000 90.000
+RuleBlock: tsukamoto
+  description:
+  enabled: true
+  conjunction: Minimum
+  disjunction: Maximum
+  implication: none
+  activation: General
+  rule: if x is lo then y is s_up with 0.9
+  rule: if x is hi then y is s_down with 0.9
+  rule: if x is lo or x is hi then y is c_up
+  rule: if x is hi then y is r_up

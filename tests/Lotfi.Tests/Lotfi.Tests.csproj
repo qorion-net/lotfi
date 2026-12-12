@@ -1,0 +1,43 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <TargetFrameworks>net10.0;net8.0</TargetFrameworks>
+    <OutputType>Exe</OutputType>
+    <RootNamespace>Lotfi.Tests</RootNamespace>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <IsPackable>false</IsPackable>
+    <IsTestProject>true</IsTestProject>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <PackageReference Include="Microsoft.NET.Test.Sdk" />
+    <PackageReference Include="xunit.v3" />
+    <PackageReference Include="xunit.runner.visualstudio" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <Using Include="Xunit" />
+  </ItemGroup>
+
+  <!--
+    The conformance models, linked (not copied into the repository) for the IO smoke tests. The source folder is
+    recorded too, so a test can check that the output holds every model (CallerFilePath is path-mapped on CI).
+  -->
+  <ItemGroup>
+    <None Include="..\..\conformance\models\**\*.fll;..\..\conformance\models\**\*.fis" LinkBase="conformance\models" CopyToOutputDirectory="PreserveNewest" Visible="false" />
+    <AssemblyMetadata Include="ConformanceModelsSource" Value="$([System.IO.Path]::GetFullPath('$(MSBuildThisFileDirectory)..\..\conformance\models'))" />
+  </ItemGroup>
+
+  <!--
+    By default the tests run against the library build that matches the test target framework.
+    `dotnet test -p:LotfiTestNetStandard=true` runs the same suite against the netstandard2.1 build
+    (the polyfilled assembly that Unity consumes).
+  -->
+  <ItemGroup Condition="'$(LotfiTestNetStandard)' == 'true'">
+    <ProjectReference Include="..\..\src\Lotfi\Lotfi.csproj" SetTargetFramework="TargetFramework=netstandard2.1" />
+  </ItemGroup>
+  <ItemGroup Condition="'$(LotfiTestNetStandard)' != 'true'">
+    <ProjectReference Include="..\..\src\Lotfi\Lotfi.csproj" />
+  </ItemGroup>
+
+</Project>

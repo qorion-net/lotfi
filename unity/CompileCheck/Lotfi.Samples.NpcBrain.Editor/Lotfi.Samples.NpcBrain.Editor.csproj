@@ -1,0 +1,16 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <!--
+    Mirrors Samples~/NpcBrain/Editor/Lotfi.Samples.NpcBrain.Editor.asmdef (Editor only; references:
+    Lotfi.Samples.NpcBrain and, through "overrideReferences": false, every auto-referenced precompiled assembly,
+    which includes Lotfi.dll).
+  -->
+  <Import Project="..\UnityCompileCheck.props" />
+
+  <ItemGroup>
+    <Compile Include="$(UnityPackageRoot)Samples~\NpcBrain\Editor\**\*.cs" />
+    <ProjectReference Include="$(LotfiProject)" />
+    <ProjectReference Include="..\Lotfi.Samples.NpcBrain\Lotfi.Samples.NpcBrain.csproj" />
+  </ItemGroup>
+
+</Project>

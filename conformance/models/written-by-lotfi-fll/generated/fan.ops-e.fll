@@ -1,0 +1,35 @@
+Engine: fan
+InputVariable: temperature
+  enabled: true
+  range: 0 40
+  lock-range: false
+  term: cold Trapezoid 0 0 8 18
+  term: warm Triangle 12 22 32
+  term: hot Trapezoid 26 34 40 40
+InputVariable: humidity
+  enabled: true
+  range: 0 100
+  lock-range: false
+  term: dry Trapezoid 0 0 20 50
+  term: humid Trapezoid 40 70 100 100
+OutputVariable: speed
+  enabled: true
+  range: 0 100
+  lock-range: false
+  aggregation: AlgebraicSum
+  defuzzifier: Centroid 500
+  default: nan
+  lock-previous: false
+  term: slow Triangle 0 15 40
+  term: medium Triangle 25 50 75
+  term: fast Triangle 60 85 100
+RuleBlock: mamdani
+  enabled: true
+  conjunction: HamacherProduct
+  disjunction: HamacherSum
+  implication: AlgebraicProduct
+  activation: General
+  rule: if temperature is hot and humidity is humid then speed is fast
+  rule: if temperature is warm and humidity is humid then speed is medium
+  rule: if temperature is cold or humidity is dry then speed is slow
+  rule: if temperature is warm or temperature is hot then speed is medium

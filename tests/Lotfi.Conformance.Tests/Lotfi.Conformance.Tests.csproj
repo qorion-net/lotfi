@@ -1,0 +1,51 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <TargetFrameworks>net10.0;net8.0</TargetFrameworks>
+    <OutputType>Exe</OutputType>
+    <RootNamespace>Lotfi.Conformance.Tests</RootNamespace>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <IsPackable>false</IsPackable>
+    <IsTestProject>true</IsTestProject>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <PackageReference Include="Microsoft.NET.Test.Sdk" />
+    <PackageReference Include="xunit.v3" />
+    <PackageReference Include="xunit.runner.visualstudio" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <Using Include="Xunit" />
+  </ItemGroup>
+
+  <!--
+    The conformance data (golden files, models, deviation list) is linked from /conformance into the output, never
+    copied into this project. The source folder is recorded too, so a test can check that the output is complete.
+  -->
+  <ItemGroup>
+    <None Include="..\..\conformance\golden\*.json" LinkBase="conformance\golden" CopyToOutputDirectory="PreserveNewest" Visible="false" />
+    <None Include="..\..\conformance\models\**\*.fll;..\..\conformance\models\**\*.fis" LinkBase="conformance\models" CopyToOutputDirectory="PreserveNewest" Visible="false" />
+    <!--
+      The Unity sample's NPC brain stays single-sourced: lotfi-unity-npc-brain.json names it as
+      ../unity/net.qorion.lotfi/Samples~/NpcBrain/Resources/npc-brain.fll (relative to conformance/), so it is linked to
+      the same place relative to the conformance folder in the output.
+    -->
+    <None Include="..\..\unity\net.qorion.lotfi\Samples~\NpcBrain\Resources\npc-brain.fll" Link="unity\net.qorion.lotfi\Samples~\NpcBrain\Resources\npc-brain.fll" CopyToOutputDirectory="PreserveNewest" Visible="false" />
+    <None Include="..\..\conformance\deviations.json" Link="conformance\deviations.json" CopyToOutputDirectory="PreserveNewest" Visible="false" />
+    <AssemblyMetadata Include="ConformanceSource" Value="$([System.IO.Path]::GetFullPath('$(MSBuildThisFileDirectory)..\..\conformance'))" />
+  </ItemGroup>
+
+  <!--
+    By default the tests run against the library build that matches the test target framework.
+    `dotnet test -p:LotfiTestNetStandard=true` runs the same suites against the netstandard2.1 build
+    (the polyfilled assembly that Unity consumes).
+  -->
+  <ItemGroup Condition="'$(LotfiTestNetStandard)' == 'true'">
+    <ProjectReference Include="..\..\src\Lotfi\Lotfi.csproj" SetTargetFramework="TargetFramework=netstandard2.1" />
+  </ItemGroup>
+  <ItemGroup Condition="'$(LotfiTestNetStandard)' != 'true'">
+    <ProjectReference Include="..\..\src\Lotfi\Lotfi.csproj" />
+  </ItemGroup>
+
+</Project>

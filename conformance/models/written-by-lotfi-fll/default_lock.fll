@@ -1,0 +1,63 @@
+Engine: default_lock
+InputVariable: x
+  enabled: true
+  range: 0 10
+  lock-range: true
+  term: low Trapezoid 0 0 1 3
+  term: high Trapezoid 7 9 10 10
+InputVariable: y
+  enabled: true
+  range: 0 10
+  lock-range: false
+  term: near Trapezoid 0 0 2 4
+  term: far Trapezoid 6 8 10 10
+OutputVariable: out1
+  enabled: true
+  range: 0 100
+  lock-range: true
+  aggregation: Maximum
+  defuzzifier: Centroid 300
+  default: 42
+  lock-previous: false
+  term: lo Triangle 10 25 40
+  term: hi Triangle 60 75 90
+OutputVariable: out2
+  enabled: true
+  range: 0 100
+  lock-range: false
+  aggregation: Maximum
+  defuzzifier: Centroid 300
+  default: nan
+  lock-previous: false
+  term: lo Triangle 10 25 40
+  term: hi Triangle 60 75 90
+OutputVariable: out3
+  enabled: true
+  range: 0 100
+  lock-range: true
+  aggregation: Maximum
+  defuzzifier: Centroid 300
+  default: 150
+  lock-previous: false
+  term: hi Triangle 60 75 90
+OutputVariable: out4
+  enabled: true
+  range: 0 100
+  lock-range: false
+  aggregation: Maximum
+  defuzzifier: Centroid 300
+  default: -20
+  lock-previous: false
+  term: lo Triangle 10 25 40
+RuleBlock: mamdani
+  enabled: true
+  conjunction: Minimum
+  disjunction: Maximum
+  implication: Minimum
+  activation: General
+  rule: if x is low then out1 is lo
+  rule: if x is high then out1 is hi
+  rule: if y is near then out2 is lo
+  rule: if y is far then out2 is hi
+  rule: if x is low and y is near then out3 is hi
+  rule: if x is high or y is far then out4 is lo

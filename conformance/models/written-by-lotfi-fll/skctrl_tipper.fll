@@ -1,0 +1,36 @@
+Engine: skctrl_tipper
+InputVariable: service
+  enabled: true
+  range: 0 10
+  lock-range: true
+  term: poor Trapezoid 0 0 2 4
+  term: good Triangle 2 5 8
+  term: excellent Trapezoid 6 8 10 10
+InputVariable: food
+  enabled: true
+  range: 0 10
+  lock-range: true
+  term: rancid Trapezoid 0 0 1 4
+  term: decent Triangle 2 5 8
+  term: delicious Trapezoid 6 9 10 10
+OutputVariable: tip
+  enabled: true
+  range: 0 25
+  lock-range: false
+  aggregation: Maximum
+  defuzzifier: Centroid 1000
+  default: nan
+  lock-previous: false
+  term: cheap Triangle 0 5 10
+  term: average Triangle 8 13 18
+  term: generous Triangle 15 20 25
+RuleBlock: mamdani
+  enabled: true
+  conjunction: Minimum
+  disjunction: Maximum
+  implication: Minimum
+  activation: General
+  rule: if service is poor or food is rancid then tip is cheap
+  rule: if service is good then tip is average
+  rule: if service is excellent or food is delicious then tip is generous
+  rule: if service is excellent and food is rancid then tip is average
