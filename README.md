@@ -131,8 +131,8 @@ Reference values were produced by running each tool; Lotfi's matching sampling s
   excluded and counted in the [report](conformance/REPORT.md).
 - 1,072 unit tests and 415 conformance tests run on .NET 10, .NET 8 and the `netstandard2.1` build. The C++ port
   replays the reference files it can read (81 of the 182 suites; it has no `.fis` reader) on GCC, Clang and MSVC.
-- The .NET and C++ tests pass on Windows x64, Linux x64 and Linux ARM64 (emulated); the .NET tests also pass on
-  macOS ARM64.
+- The .NET tests pass on Windows x64, Linux x64, Linux ARM64 and macOS ARM64; the C++ tests on Windows x64, Linux x64
+  and Linux ARM64 (emulated).
 
 ## Performance
 

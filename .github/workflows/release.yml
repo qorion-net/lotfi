@@ -19,6 +19,10 @@ jobs:
     name: Build, test, pack
     runs-on: ubuntu-latest
     timeout-minutes: 30
+    permissions:
+      contents: read
+      id-token: write       # signs the build provenance
+      attestations: write   # stores it with the repository
     steps:
       - uses: actions/checkout@v7
 
@@ -126,6 +130,16 @@ jobs:
             exit 1
           fi
           cat release-notes.md
+
+      # A signed statement of which workflow run and commit built each package; check one with
+      #   gh attestation verify <file> --repo qorion-net/lotfi
+      - name: Attest the packages
+        uses: actions/attest-build-provenance@v4
+        with:
+          subject-path: |
+            nupkg/*.nupkg
+            unity-dist/net.qorion.lotfi-*.tgz
+            unreal-dist/Lotfi-Unreal-*.zip
 
       - uses: actions/upload-artifact@v7
         with:

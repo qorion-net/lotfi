@@ -135,8 +135,8 @@ próbkowania:
 - 1072 testy jednostkowe i 415 testów zgodności działają na .NET 10, .NET 8 i kompilacji `netstandard2.1`. Port C++
   odtwarza te pliki referencyjne, które potrafi wczytać (81 ze 182 zestawów; nie ma czytnika `.fis`), na GCC, Clangu
   i MSVC.
-- Testy .NET i C++ przechodzą na Windowsie x64, Linuksie x64 i Linuksie ARM64 (emulowanym); testy .NET także na
-  macOS ARM64.
+- Testy .NET przechodzą na Windowsie x64, Linuksie x64, Linuksie ARM64 i macOS ARM64; testy C++ na Windowsie x64,
+  Linuksie x64 i Linuksie ARM64 (emulowanym).
 
 ## Wydajność
 
