@@ -1,0 +1,571 @@
+/*
+ * The Lotfi Model Editor. Colours come from the editor theme's variables, so light and dark skins both work; only the
+ * plots (drawn in C#) and the error accent use Lotfi's own tokens. Spacing follows the inspector: 18-20 px rows, 2-4 px
+ * gaps, 12 px text, 11 px secondary text.
+ */
+
+.lotfi-model-editor {
+    flex-grow: 1;
+    background-color: var(--unity-colors-window-background);
+}
+
+.lotfi--dark { --lotfi-error: #FF6464; --lotfi-error-background: rgba(255, 100, 100, 0.1); --lotfi-soft: #9DA3AA; }
+.lotfi--light { --lotfi-error: #B30000; --lotfi-error-background: rgba(179, 0, 0, 0.08); --lotfi-soft: #555A60; }
+
+/* Toolbar ----------------------------------------------------------------------------------------------------------- */
+
+.lotfi-toolbar {
+    flex-shrink: 0;
+}
+
+.lotfi-toolbar__title {
+    -unity-font-style: bold;
+    -unity-text-align: middle-left;
+    padding-left: 6px;
+    padding-right: 4px;
+}
+
+.lotfi-toolbar__kind {
+    -unity-text-align: middle-left;
+    color: var(--lotfi-soft);
+    padding-right: 8px;
+}
+
+.lotfi-toolbar__status {
+    min-width: 96px;
+}
+
+.lotfi-status-icon {
+    width: 16px;
+    height: 16px;
+    margin-right: 2px;
+    align-self: center;
+    flex-shrink: 0;
+}
+
+.lotfi-banner {
+    flex-shrink: 0;
+    margin: 4px 6px 0 6px;
+}
+
+/* Columns ----------------------------------------------------------------------------------------------------------- */
+
+.lotfi-columns {
+    flex-direction: row;
+    flex-grow: 1;
+    flex-shrink: 1;
+}
+
+.lotfi-outline {
+    width: 200px;
+    flex-shrink: 0;
+    padding-top: 4px;
+}
+
+.lotfi-detail {
+    flex-grow: 1;
+    flex-shrink: 1;
+    min-width: 320px;
+}
+
+.lotfi-tryit {
+    width: 380px;
+    flex-shrink: 0;
+}
+
+.lotfi-splitter {
+    width: 5px;
+    flex-shrink: 0;
+    cursor: resize-horizontal;
+    align-items: center;
+}
+
+.lotfi-splitter__line {
+    width: 1px;
+    flex-grow: 1;
+    background-color: var(--unity-colors-default-border);
+}
+
+.lotfi-column__header {
+    -unity-font-style: bold;
+    height: 22px;
+    padding-left: 8px;
+    -unity-text-align: middle-left;
+    flex-shrink: 0;
+}
+
+.lotfi-page {
+    padding: 8px 12px 12px 12px;
+}
+
+.lotfi-page__title {
+    -unity-font-style: bold;
+    font-size: 14px;
+    margin-bottom: 6px;
+    -unity-text-align: middle-left;
+}
+
+.lotfi-page__subtitle {
+    color: var(--lotfi-soft);
+    font-size: 11px;
+    -unity-font-style: normal;
+    margin-left: 6px;
+}
+
+.lotfi-section {
+    -unity-font-style: bold;
+    margin-top: 12px;
+    margin-bottom: 4px;
+}
+
+.lotfi-empty {
+    color: var(--lotfi-soft);
+    white-space: normal;
+    margin: 4px 0;
+}
+
+/* Outline ----------------------------------------------------------------------------------------------------------- */
+
+.lotfi-outline__header {
+    flex-direction: row;
+    align-items: center;
+    height: 22px;
+    padding-left: 8px;
+    padding-right: 4px;
+    margin-top: 4px;
+}
+
+.lotfi-outline__header-label {
+    -unity-font-style: bold;
+    flex-grow: 1;
+    -unity-text-align: middle-left;
+}
+
+.lotfi-outline__row {
+    flex-direction: row;
+    align-items: center;
+    height: 20px;
+    padding-left: 20px;
+    padding-right: 6px;
+}
+
+.lotfi-outline__row--page {
+    padding-left: 8px;
+    margin-top: 4px;
+}
+
+.lotfi-outline__row:hover {
+    background-color: var(--unity-colors-highlight-background-hover);
+}
+
+.lotfi-outline__row--selected,
+.lotfi-outline__row--selected:hover {
+    background-color: var(--unity-colors-highlight-background-inactive);
+}
+
+.lotfi-outline--focused .lotfi-outline__row--selected {
+    background-color: var(--unity-colors-highlight-background);
+    color: var(--unity-colors-highlight-text);
+}
+
+.lotfi-outline__label {
+    flex-grow: 1;
+    -unity-text-align: middle-left;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.lotfi-outline__row--page .lotfi-outline__label {
+    -unity-font-style: bold;
+}
+
+.lotfi-outline__rename {
+    flex-grow: 1;
+    margin: 0;
+}
+
+.lotfi-outline__drop {
+    height: 2px;
+    margin-left: 16px;
+    background-color: var(--unity-colors-highlight-background);
+    display: none;
+}
+
+.lotfi-icon-button {
+    width: 18px;
+    height: 18px;
+    margin: 0;
+    padding: 0;
+    border-width: 0;
+    background-color: rgba(0, 0, 0, 0);
+    -unity-background-scale-mode: scale-to-fit;
+    flex-shrink: 0;
+}
+
+.lotfi-icon-button:hover {
+    background-color: var(--unity-colors-button-background-hover);
+}
+
+.lotfi-problem-mark {
+    width: 14px;
+    height: 14px;
+    flex-shrink: 0;
+    margin-left: 2px;
+    -unity-background-scale-mode: scale-to-fit;
+}
+
+/* Fields ------------------------------------------------------------------------------------------------------------ */
+
+.lotfi-field-row {
+    flex-direction: row;
+    align-items: center;
+    min-height: 20px;
+    margin-bottom: 2px;
+}
+
+.lotfi-field-row__label {
+    width: 112px;
+    flex-shrink: 0;
+    -unity-text-align: middle-left;
+    padding-left: 1px;
+}
+
+.lotfi-field-row__fields {
+    flex-direction: row;
+    align-items: center;
+    flex-grow: 1;
+    flex-shrink: 1;
+}
+
+.lotfi-field-row__between {
+    margin: 0 4px;
+    color: var(--lotfi-soft);
+    -unity-text-align: middle-center;
+}
+
+.lotfi-field-row__note {
+    margin-left: 8px;
+    color: var(--lotfi-soft);
+    font-size: 11px;
+    -unity-text-align: middle-left;
+}
+
+.lotfi-text {
+    flex-grow: 1;
+    margin: 0;
+    min-width: 60px;
+}
+
+.lotfi-number {
+    width: 72px;
+    min-width: 0;
+    margin: 0;
+    flex-shrink: 0;
+}
+
+.lotfi-popup {
+    margin: 0;
+    width: 180px;
+    flex-shrink: 0;
+}
+
+.lotfi-popup--wide {
+    width: 240px;
+}
+
+.lotfi-toggle {
+    margin: 0;
+}
+
+.lotfi-field--error .unity-base-text-field__input,
+.lotfi-field--error .unity-base-popup-field__input {
+    border-color: var(--lotfi-error);
+}
+
+.lotfi-message {
+    color: var(--lotfi-error);
+    white-space: normal;
+    font-size: 11px;
+    margin: 1px 0 4px 0;
+}
+
+.lotfi-message--field {
+    margin-left: 113px;
+}
+
+/* Plots ------------------------------------------------------------------------------------------------------------- */
+
+.lotfi-plot {
+    overflow: visible;
+}
+
+.lotfi-variable-plot {
+    height: 230px;
+    margin: 8px 0 4px 0;
+    flex-shrink: 0;
+}
+
+.lotfi-plot--over-handle {
+    cursor: resize-horizontal;
+}
+
+.lotfi-output-plot {
+    height: 124px;
+    margin: 0 0 6px 0;
+    flex-shrink: 0;
+}
+
+.lotfi-plot__tick {
+    font-size: 11px;
+    padding: 0;
+    margin: 0;
+}
+
+.lotfi-plot__tick--x {
+    -unity-text-align: upper-center;
+}
+
+.lotfi-plot__tick--y {
+    -unity-text-align: middle-right;
+    height: 16px;
+}
+
+.lotfi-plot__term {
+    font-size: 11px;
+    -unity-text-align: lower-center;
+    height: 16px;
+    padding: 0;
+    margin: 0;
+}
+
+.lotfi-plot__term--selected {
+    -unity-font-style: bold;
+}
+
+.lotfi-plot__value {
+    font-size: 11px;
+    padding: 0;
+    margin: 0;
+    -unity-text-align: upper-center;
+}
+
+/* Tables (terms, rules) --------------------------------------------------------------------------------------------- */
+
+.lotfi-table__header {
+    flex-direction: row;
+    align-items: center;
+    height: 20px;
+    border-bottom-width: 1px;
+    border-color: var(--unity-colors-default-border);
+    margin-top: 6px;
+}
+
+.lotfi-table__header Label {
+    -unity-font-style: bold;
+    font-size: 11px;
+    color: var(--lotfi-soft);
+    -unity-text-align: middle-left;
+}
+
+.lotfi-table__row {
+    padding: 3px 0 3px 0;
+    border-bottom-width: 1px;
+    border-color: var(--unity-colors-default-border);
+}
+
+.lotfi-table__row--selected {
+    background-color: var(--unity-colors-highlight-background-inactive);
+}
+
+.lotfi-table__cells {
+    flex-direction: row;
+    align-items: flex-start;
+}
+
+.lotfi-table__drop {
+    height: 2px;
+    background-color: var(--unity-colors-highlight-background);
+    display: none;
+}
+
+.lotfi-table__cells .lotfi-col-name { flex-grow: 0; }
+.lotfi-col-marker { width: 24px; flex-shrink: 0; height: 20px; justify-content: center; align-items: center; }
+.lotfi-col-name { width: 120px; flex-shrink: 0; margin-right: 6px; }
+.lotfi-col-type { width: 128px; flex-shrink: 0; margin-right: 10px; }
+.lotfi-col-parameters { flex-grow: 1; flex-shrink: 1; flex-direction: row; flex-wrap: wrap; align-items: center; }
+.lotfi-col-remove { width: 22px; flex-shrink: 0; align-items: flex-end; }
+.lotfi-col-handle { width: 18px; flex-shrink: 0; height: 20px; justify-content: center; align-items: center; cursor: pan; }
+.lotfi-col-number { width: 26px; flex-shrink: 0; -unity-text-align: middle-right; padding-right: 6px; height: 20px; color: var(--lotfi-soft); }
+.lotfi-col-rule { flex-grow: 1; flex-shrink: 1; margin-right: 6px; }
+.lotfi-col-weight { width: 56px; flex-shrink: 0; margin-right: 8px; }
+.lotfi-col-activation { width: 96px; flex-shrink: 0; flex-direction: row; align-items: center; height: 20px; margin-right: 4px; }
+
+.lotfi-col-weight.lotfi-number { width: 56px; }
+
+.lotfi-swatch {
+    width: 16px;
+    height: 10px;
+}
+
+.lotfi-parameter {
+    flex-direction: row;
+    align-items: center;
+    margin: 0 8px 2px 0;
+}
+
+.lotfi-parameter__label {
+    font-size: 11px;
+    color: var(--lotfi-soft);
+    margin-right: 3px;
+    -unity-text-align: middle-right;
+}
+
+.lotfi-parameter .lotfi-number {
+    width: 56px;
+}
+
+.lotfi-grip {
+    width: 10px;
+    height: 8px;
+    border-top-width: 1px;
+    border-bottom-width: 1px;
+    border-color: var(--lotfi-soft);
+}
+
+.lotfi-add-button {
+    align-self: flex-start;
+    margin: 6px 0 0 0;
+}
+
+.lotfi-rule-text {
+    flex-grow: 1;
+    margin: 0;
+}
+
+.lotfi-rule-row__message {
+    margin-left: 44px;
+}
+
+/* Activation bars --------------------------------------------------------------------------------------------------- */
+
+.lotfi-bar {
+    width: 52px;
+    height: 8px;
+    flex-shrink: 0;
+    background-color: var(--unity-colors-default-border);
+}
+
+.lotfi-bar__fill {
+    height: 100%;
+}
+
+.lotfi-bar__value {
+    font-size: 11px;
+    width: 40px;
+    -unity-text-align: middle-left;
+    margin-left: 4px;
+    padding: 0;
+}
+
+/* Try it ------------------------------------------------------------------------------------------------------------ */
+
+.lotfi-tryit__content {
+    padding: 0 12px 12px 12px;
+}
+
+.lotfi-tryit__note {
+    color: var(--lotfi-soft);
+    font-size: 11px;
+    white-space: normal;
+    margin: 0 0 4px 0;
+}
+
+.lotfi-input-row {
+    flex-direction: row;
+    align-items: center;
+    height: 20px;
+    margin-bottom: 2px;
+}
+
+.lotfi-input-row__label {
+    width: 96px;
+    flex-shrink: 0;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    -unity-text-align: middle-left;
+}
+
+.lotfi-input-row__slider {
+    flex-grow: 1;
+    margin: 0 6px 0 0;
+}
+
+.lotfi-input-row .lotfi-number {
+    width: 64px;
+}
+
+.lotfi-output__title {
+    flex-direction: row;
+    margin-top: 6px;
+}
+
+.lotfi-output__name {
+    -unity-font-style: bold;
+}
+
+.lotfi-output__value {
+    margin-left: 4px;
+}
+
+.lotfi-firing-row {
+    flex-direction: row;
+    align-items: center;
+    min-height: 18px;
+}
+
+.lotfi-firing-row__text {
+    flex-grow: 1;
+    flex-shrink: 1;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+    font-size: 11px;
+    margin-left: 2px;
+}
+
+/* Error page -------------------------------------------------------------------------------------------------------- */
+
+.lotfi-error-page {
+    padding: 16px 20px;
+}
+
+.lotfi-error-page__location {
+    -unity-font-style: bold;
+    margin: 8px 0 4px 0;
+}
+
+.lotfi-error-page__source {
+    padding: 6px 8px;
+    margin: 4px 0 10px 0;
+    border-width: 1px;
+    border-color: var(--unity-colors-default-border);
+    background-color: var(--unity-colors-input_field-background);
+}
+
+.lotfi-error-page__buttons {
+    flex-direction: row;
+}
+
+.lotfi-error-page__buttons Button {
+    margin: 0 6px 0 0;
+}
+
+.lotfi-start-page {
+    padding: 24px;
+    align-items: flex-start;
+}
+
+.lotfi-start-page ObjectField {
+    width: 360px;
+    margin: 8px 0;
+}

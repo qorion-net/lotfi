@@ -1,0 +1,37 @@
+{
+    "name": "Lotfi.Unity.ModelEditor.Tests.UI",
+    "rootNamespace": "Lotfi.Unity.Editor.Tests.ModelEditor",
+    "references": [
+        "Lotfi.Unity",
+        "Lotfi.Unity.Editor",
+        "Lotfi.Unity.ModelEditor",
+        "Lotfi.Unity.Tests",
+        "UnityEngine.TestRunner",
+        "UnityEditor.TestRunner",
+        "Unity.UI.TestFramework.Runtime",
+        "Unity.UI.TestFramework.Editor"
+    ],
+    "includePlatforms": [
+        "Editor"
+    ],
+    "excludePlatforms": [],
+    "allowUnsafeCode": false,
+    "overrideReferences": true,
+    "precompiledReferences": [
+        "Lotfi.dll",
+        "nunit.framework.dll"
+    ],
+    "autoReferenced": false,
+    "defineConstraints": [
+        "UNITY_INCLUDE_TESTS",
+        "LOTFI_UI_TEST_FRAMEWORK"
+    ],
+    "versionDefines": [
+        {
+            "name": "com.unity.ui.test-framework",
+            "expression": "6.3.0",
+            "define": "LOTFI_UI_TEST_FRAMEWORK"
+        }
+    ],
+    "noEngineReferences": false
+}

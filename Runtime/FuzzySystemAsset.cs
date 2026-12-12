@@ -1,0 +1,232 @@
+using System;
+using Lotfi.IO;
+using UnityEngine;
+
+namespace Lotfi.Unity
+{
+    /// <summary>
+    /// A fuzzy model stored as <c>.fll</c> or <c>.fis</c> text. Dropping a <c>.fll</c> or <c>.fis</c> file into the
+    /// project imports it as one of these; you can also create one with <c>Assets › Create › Lotfi › Fuzzy System</c>
+    /// and paste the text. The text is compiled into an immutable <see cref="FuzzySystem"/> the first time
+    /// <see cref="System"/> or <see cref="TryGetSystem"/> is used.
+    /// </summary>
+    /// <remarks>
+    /// A model that does not compile never throws during loading: <see cref="IsValid"/> is <c>false</c> and
+    /// <see cref="Error"/> and <see cref="ErrorLine"/> describe the problem. Use the asset from the main thread; the
+    /// <see cref="FuzzySystem"/> it returns is immutable and can then be evaluated from any thread.
+    /// </remarks>
+    [CreateAssetMenu(fileName = "FuzzySystem", menuName = "Lotfi/Fuzzy System", order = 400)]
+    [HelpURL("https://github.com/qorion-net/lotfi/blob/main/unity/net.qorion.lotfi/Documentation~/index.md#fuzzy-system-assets")]
+    public sealed class FuzzySystemAsset : ScriptableObject
+    {
+        /// <summary>The model a new asset starts with: one input, one output, two rules, ready to try in the Inspector.</summary>
+        public const string TemplateSource =
+            "# A starting point: edit the variables, terms and rules, then try it below.\n" +
+            "Engine: guard\n" +
+            "InputVariable: distance\n" +
+            "  range: 0.000 30.000\n" +
+            "  lock-range: true\n" +
+            "  term: close Trapezoid 0.000 0.000 3.000 8.000\n" +
+            "  term: far Trapezoid 5.000 15.000 30.000 30.000\n" +
+            "OutputVariable: alertness\n" +
+            "  range: 0.000 1.000\n" +
+            "  lock-range: true\n" +
+            "  aggregation: Maximum\n" +
+            "  defuzzifier: Centroid 100\n" +
+            "  default: 0.000\n" +
+            "  # lotfi: integration Auto\n" +
+            "  term: relaxed Triangle 0.000 0.000 0.600\n" +
+            "  term: alarmed Triangle 0.400 1.000 1.000\n" +
+            "RuleBlock: rules\n" +
+            "  conjunction: Minimum\n" +
+            "  disjunction: Maximum\n" +
+            "  implication: Minimum\n" +
+            "  rule: if distance is close then alertness is alarmed\n" +
+            "  rule: if distance is far then alertness is relaxed\n";
+
+        [SerializeField]
+        [Tooltip("The text format of the model: FuzzyLite Language (.fll) or MATLAB (.fis).")]
+        private FuzzyModelFormat format = FuzzyModelFormat.Fll;
+
+        [SerializeField]
+        [Tooltip("As Written reproduces the source tool's sampling (unless the file has a 'lotfi: integration' directive); Auto and Exact defuzzify piecewise-linear outputs exactly.")]
+        private FuzzyIntegrationMode integrationMode = FuzzyIntegrationMode.AsWritten;
+
+        [SerializeField]
+        [TextArea(12, 40)]
+        [Tooltip("The model text in the selected format.")]
+        private string source = TemplateSource;
+
+        [NonSerialized]
+        private bool _compiled;
+
+        [NonSerialized]
+        private FuzzySystem _system;
+
+        [NonSerialized]
+        private string _error;
+
+        [NonSerialized]
+        private int _errorLine;
+
+        /// <summary>The text format of <see cref="Source"/>.</summary>
+        public FuzzyModelFormat Format => format;
+
+        /// <summary>How Mamdani outputs are defuzzified.</summary>
+        public FuzzyIntegrationMode IntegrationMode => integrationMode;
+
+        /// <summary>The model text.</summary>
+        public string Source => source;
+
+        /// <summary>Whether the model compiles.</summary>
+        public bool IsValid => TryGetSystem(out _);
+
+        /// <summary>Why the model does not compile, or <c>null</c> when it is valid.</summary>
+        public string Error
+        {
+            get
+            {
+                EnsureCompiled();
+                return _error;
+            }
+        }
+
+        /// <summary>The 1-based line of <see cref="Source"/> that <see cref="Error"/> refers to, or 0 when it is not tied to a line.</summary>
+        public int ErrorLine
+        {
+            get
+            {
+                EnsureCompiled();
+                return _errorLine;
+            }
+        }
+
+        /// <summary>The compiled system.</summary>
+        /// <exception cref="InvalidOperationException">The model does not compile (see <see cref="Error"/>).</exception>
+        public FuzzySystem System
+        {
+            get
+            {
+                if (!TryGetSystem(out var system))
+                {
+                    throw new InvalidOperationException($"The fuzzy model '{name}' does not compile: {_error}");
+                }
+
+                return system;
+            }
+        }
+
+        /// <summary>Creates an asset at run time, for example from text downloaded or generated by a script.</summary>
+        /// <param name="text">The model text.</param>
+        /// <param name="format">The text format.</param>
+        /// <param name="integrationMode">How Mamdani outputs are defuzzified.</param>
+        /// <returns>A new asset; destroy it with <see cref="UnityEngine.Object.Destroy(UnityEngine.Object)"/> when it is no longer needed.</returns>
+        public static FuzzySystemAsset Create(string text, FuzzyModelFormat format, FuzzyIntegrationMode integrationMode = FuzzyIntegrationMode.AsWritten)
+        {
+            var asset = CreateInstance<FuzzySystemAsset>();
+            asset.SetSource(text, format, integrationMode);
+            return asset;
+        }
+
+        /// <summary>Compiles model text without creating an asset.</summary>
+        /// <param name="text">The model text.</param>
+        /// <param name="format">The text format.</param>
+        /// <param name="integrationMode">How Mamdani outputs are defuzzified.</param>
+        /// <param name="system">The compiled system, or <c>null</c> when the text does not compile.</param>
+        /// <param name="error">Why the text does not compile, or <c>null</c>.</param>
+        /// <param name="errorLine">The 1-based line of the problem, or 0 when it is not tied to a line.</param>
+        /// <returns><c>true</c> when the text compiles.</returns>
+        public static bool TryCompile(string text, FuzzyModelFormat format, FuzzyIntegrationMode integrationMode, out FuzzySystem system, out string error, out int errorLine)
+        {
+            system = null;
+            error = null;
+            errorLine = 0;
+            if (string.IsNullOrWhiteSpace(text))
+            {
+                error = "The model is empty.";
+                return false;
+            }
+
+            var integration = integrationMode switch
+            {
+                FuzzyIntegrationMode.Auto => Lotfi.Integration.Auto,
+                FuzzyIntegrationMode.Exact => Lotfi.Integration.Exact,
+                _ => null,
+            };
+
+            try
+            {
+                system = format == FuzzyModelFormat.Fis
+                    ? FisFormat.Read(text, new FisReadOptions { Integration = integration })
+                    : FllFormat.Read(text, new FllReadOptions { Integration = integration });
+                return true;
+            }
+            catch (FuzzyFormatException exception)
+            {
+                error = exception.Message;
+                errorLine = exception.Line;
+            }
+            catch (FuzzyException exception)
+            {
+                error = exception.Message;
+            }
+            catch (ArgumentException exception)
+            {
+                error = exception.Message;
+            }
+#pragma warning disable CA1031 // Loading a model must never throw: an unexpected failure is reported like a syntax error.
+            catch (Exception exception)
+#pragma warning restore CA1031
+            {
+                error = $"Unexpected {exception.GetType().Name} while reading the model: {exception.Message}";
+            }
+
+            return false;
+        }
+
+        /// <summary>Compiles the model on first use and returns it.</summary>
+        /// <param name="system">The compiled system, or <c>null</c> when the model does not compile.</param>
+        /// <returns><c>true</c> when the model compiles.</returns>
+        public bool TryGetSystem(out FuzzySystem system)
+        {
+            EnsureCompiled();
+            system = _system;
+            return system != null;
+        }
+
+        /// <summary>Replaces the model text; the next use compiles it again.</summary>
+        /// <param name="text">The model text.</param>
+        /// <param name="newFormat">The text format.</param>
+        /// <param name="newIntegrationMode">How Mamdani outputs are defuzzified.</param>
+        public void SetSource(string text, FuzzyModelFormat newFormat, FuzzyIntegrationMode newIntegrationMode = FuzzyIntegrationMode.AsWritten)
+        {
+            source = text ?? string.Empty;
+            format = newFormat;
+            integrationMode = newIntegrationMode;
+            Invalidate();
+        }
+
+        private void OnEnable() => Invalidate();
+
+        private void OnValidate() => Invalidate();
+
+        private void Invalidate()
+        {
+            _compiled = false;
+            _system = null;
+            _error = null;
+            _errorLine = 0;
+        }
+
+        private void EnsureCompiled()
+        {
+            if (_compiled)
+            {
+                return;
+            }
+
+            TryCompile(source, format, integrationMode, out _system, out _error, out _errorLine);
+            _compiled = true;
+        }
+    }
+}

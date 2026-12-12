@@ -1,0 +1,38 @@
+{
+  "name": "net.qorion.lotfi",
+  "version": "0.1.0",
+  "displayName": "Lotfi Fuzzy Logic",
+  "description": "Exact fuzzy logic for Unity. Mamdani, Sugeno and Tsukamoto inference with analytic, sampling-free defuzzification, a readable rule language, and import of FuzzyLite (.fll) and MATLAB (.fis) models as assets. Includes a FuzzyBrain component with an allocation-free evaluation path, inspectors that plot membership functions and rule activations live, and an NPC brain sample. IL2CPP-safe, no dependencies.",
+  "unity": "6000.3",
+  "license": "MIT",
+  "keywords": [
+    "fuzzy",
+    "fuzzy logic",
+    "ai",
+    "game ai",
+    "decision making",
+    "npc",
+    "mamdani",
+    "sugeno",
+    "fuzzylite",
+    "matlab"
+  ],
+  "author": {
+    "name": "Qorion",
+    "url": "https://qorion.net"
+  },
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/qorion-net/lotfi.git"
+  },
+  "documentationUrl": "https://github.com/qorion-net/lotfi/blob/main/unity/net.qorion.lotfi/Documentation~/index.md",
+  "changelogUrl": "https://github.com/qorion-net/lotfi/blob/main/unity/net.qorion.lotfi/CHANGELOG.md",
+  "licensesUrl": "https://github.com/qorion-net/lotfi/blob/main/unity/net.qorion.lotfi/LICENSE.md",
+  "samples": [
+    {
+      "displayName": "NPC Brain",
+      "description": "An NPC whose fuzzy brain smoothly decides between attacking, circling and fleeing, in a light studio scene with a live figure panel: its inputs on their membership functions, the aggregated output set with its exact centroid, and the rules that fire. Builds itself at run time from primitives; for the Built-in pipeline and URP.",
+      "path": "Samples~/NpcBrain"
+    }
+  ]
+}
